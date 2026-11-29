@@ -58,6 +58,7 @@ fi
 
 echo "==> Start"
 "${SSH[@]}" "cat > ~/kos-events/docker-compose.yml" < docker-compose.yml
+"${SSH[@]}" "cat > ~/kos-events/backup.sh && chmod 700 ~/kos-events/backup.sh" < deploy/backup.sh
 "${SSH[@]}" "cd ~/kos-events && sed -i '/^IMAGE_TAG=/d' .env && echo IMAGE_TAG=$REF >> .env"
 retry "${SSH[@]}" "cd ~/kos-events && docker compose up -d --no-build" || echo "Start meldet Fehler, prüfe Zustand..." >&2
 

@@ -615,119 +615,245 @@
   title_de: Datenschutz
   title_en: Privacy policy
   body_de: |
-    > Entwurf: Diese Erklärung beschreibt die tatsächliche Datenverarbeitung dieser Webseite und App. Sie wird vom Verband noch rechtlich geprüft.
+    Hier erfährst du, welche personenbezogenen Daten wir auf dieser Webseite, in der App und bei unseren Veranstaltungen verarbeiten (Information nach Art. 13 und 14 DSGVO).
 
     ## Verantwortlicher
 
-    Österreichischer Skate Cross Verband (ZVR 070488464), Wiener Straße 58/1, 8020 Graz, [info@ice-cross.at](mailto:info@ice-cross.at). Weitere Angaben im [Impressum](/impressum).
+    Österreichischer Skate Cross Verband (Verein, ZVR 070488464), vertreten durch den Obmann
+    Wiener Straße 58/1, 8020 Graz, Österreich
+    E-Mail: [info@ice-cross.at](mailto:info@ice-cross.at), Telefon: 0664 92 32 384
+
+    Ein Datenschutzbeauftragter ist nicht bestellt. Für alle Fragen zum Datenschutz schreib an die oben genannte Adresse. Weitere Angaben findest du im [Impressum](/impressum).
 
     ## Besuch der Webseite
 
-    Beim Aufruf verarbeitet der Server IP-Adresse, Zeitpunkt, aufgerufene Seite und Angaben zum Browser, um die Seiten auszuliefern, Fehler zu finden und Angriffe abzuwehren (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Die Protokolle des Webservers werden nach 14 Tagen gelöscht. Die Protokolle der Anwendung sind in der Größe begrenzt, ältere Einträge werden laufend überschrieben.
+    - **Daten:** IP-Adresse, Zeitpunkt, aufgerufene Adresse, Angaben zum Browser und Gerät
+    - **Zweck:** Auslieferung der Seiten, Fehlersuche, Abwehr von Angriffen
+    - **Rechtsgrundlage:** berechtigtes Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO)
+    - **Speicherdauer:** Protokolle des Webservers 14 Tage. Die Protokolle der Anwendung sind in der Größe begrenzt, ältere Einträge werden laufend überschrieben.
 
-    Wir verwenden keine Tracking-, Analyse- oder Werbedienste. Schriften und Bilder kommen von unserem eigenen Server. Zu den Cookies siehe [Cookies](/cookies).
+    Wir verwenden keine Tracking-, Analyse- oder Werbedienste. Schriften und Bilder kommen von unserem eigenen Server.
 
-    ## Zugang und Anmeldung (Login)
+    ## Cookies
 
-    Zugänge gibt es nur auf Einladung. Gespeichert werden E-Mail-Adresse, Passwort (nur als nicht umkehrbarer Prüfwert), Rolle (Fahrer, Helfer, Besucher, Organisation) und Sprache. Bei jeder Anmeldung speichern wir IP-Adresse und Browser-Kennung, bis du dich abmeldest oder dein Zugang entfernt wird. Rechtsgrundlage: Bereitstellung deines Zugangs (Art. 6 Abs. 1 lit. b DSGVO) und Sicherheit (lit. f).
+    Wir speichern nur technisch notwendige Cookies und Einstellungen, die du selbst wählst (§ 165 Abs. 3 TKG 2021, Art. 6 Abs. 1 lit. f DSGVO). Namen und Laufzeiten stehen auf der Seite [Cookies](/cookies).
+
+    ## Zugang und Anmeldung
+
+    Zugänge gibt es nur auf Einladung.
+
+    - **Daten:** E-Mail-Adresse, Passwort (nur als nicht umkehrbarer Prüfwert), Rolle, Sprache. Bei jeder Anmeldung IP-Adresse und Browser-Kennung.
+    - **Zweck und Rechtsgrundlage:** Bereitstellung deines Zugangs (Art. 6 Abs. 1 lit. b DSGVO), Schutz vor Missbrauch (lit. f)
+    - **Speicherdauer:** Der Zugang bleibt, bis er entfernt wird oder du die Löschung verlangst. Anmeldedaten werden beim Abmelden gelöscht, spätestens nach 12 Monaten. Nicht angenommene Einladungen löschen wir spätestens nach 12 Monaten.
 
     ## Fahrerprofil
 
-    Vorname, Nachname, Spitzname, Geschlecht, Nation, Geburtsdatum, Team oder Organisation, E-Mail-Adresse, freie Angaben über dich und deine Sprache. Wir brauchen diese Daten für die Organisation von Trainings und Rennen (Art. 6 Abs. 1 lit. b DSGVO). Das Geburtsdatum dient der Einteilung und dem Schutz Minderjähriger. Du kannst dein Profil im Fahrerlager ansehen und ändern.
+    - **Daten:** Vor- und Nachname, Spitzname, Geschlecht, Nation, Geburtsdatum, Team oder Organisation, E-Mail-Adresse, freie Angaben über dich, Sprache
+    - **Zweck und Rechtsgrundlage:** Organisation von Trainings und Rennen, Einteilung in Kategorien und Schutz Minderjähriger (Art. 6 Abs. 1 lit. b DSGVO)
+    - **Speicherdauer:** solange du bei uns trainierst oder startest. Danach löschen wir die Daten auf Wunsch, soweit sie nicht für Ergebnisse oder gesetzliche Pflichten benötigt werden.
 
-    ## Anmeldungen, Zeiten und Ergebnisse
+    Spitzname, Team und freie Angaben sind freiwillig. Name, E-Mail-Adresse, Geburtsdatum und Nation brauchen wir für die Teilnahme; ohne diese Angaben können wir dich nicht zu Rennen anmelden.
 
-    Zu jedem Rennen speichern wir Kategorie, Startnummer, Zeiten, Heats, Platzierungen, Check-in und Verzichtserklärung. Ergebnisse mit Name und Nation werden veröffentlicht, weil sie zu einem sportlichen Wettbewerb gehören (Art. 6 Abs. 1 lit. b und f DSGVO).
+    ## Anmeldungen zu Rennen, Zeiten und Ergebnisse
 
-    **Unter 18 Jahren** (oder ohne bekanntes Geburtsdatum) zeigen wir ohne Zustimmung nur die Initialen und keine Nation.
+    - **Daten:** Kategorie, Startnummer, Zeiten, Heats, Platzierungen, Punkte, Check-in, Verzichtserklärung
+    - **Zweck und Rechtsgrundlage:** Durchführung des Wettbewerbs (Art. 6 Abs. 1 lit. b DSGVO); Veröffentlichung der Ergebnisse und Dokumentation der Sportgeschichte (berechtigtes Interesse, lit. f)
+    - **Veröffentlichung:** Ergebnisse mit Name und Nation sind im Internet für alle abrufbar.
+    - **Speicherdauer:** Ergebnisse bewahren wir dauerhaft auf, solange du nicht wirksam widersprichst. Nachweise wie Verzichtserklärungen bewahren wir auf, solange daraus Ansprüche geltend gemacht werden können.
 
-    Ergebnisse früherer Rennen (2022 bis 2026) haben wir aus unserem bisherigen Rennverwaltungssystem übernommen. Ergebnisse bleiben zur Dokumentation der Sportgeschichte gespeichert, solange du nicht aus Gründen deiner besonderen Situation widersprichst.
+    ## Minderjährige
 
-    ## Zustimmung zur Veröffentlichung
+    Bei Personen unter 18 Jahren oder ohne bekanntes Geburtsdatum zeigen wir in den Ergebnissen ohne Zustimmung nur die Initialen und keine Nation. Bei Personen unter 14 Jahren braucht jede Einwilligung die Zustimmung der Erziehungsberechtigten.
 
-    Im Fahrerlager kannst du zustimmen, dass dein voller Name, deine Nation und dein Profil öffentlich angezeigt werden (Art. 6 Abs. 1 lit. a DSGVO). Wir speichern den Zeitpunkt. Du kannst die Zustimmung jederzeit mit Wirkung für die Zukunft zurücknehmen. Bei Personen unter 14 Jahren braucht es die Zustimmung der Erziehungsberechtigten.
+    ## Veröffentlichung mit Einwilligung
+
+    Im Fahrerlager kannst du einwilligen, dass dein voller Name, deine Nation und dein Profil öffentlich angezeigt werden (Art. 6 Abs. 1 lit. a DSGVO). Wir speichern den Zeitpunkt. Du kannst die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, im Fahrerlager oder per E-Mail.
 
     ## Chat
 
-    Der Chat dient der Koordination rund um die Veranstaltungen (Art. 6 Abs. 1 lit. b und f DSGVO). Gespeichert werden deine Nachrichten mit Zeitpunkt sowie, welche Nachrichten du bereits gelesen hast. Fahrer erscheinen mit Vorname und abgekürztem Nachnamen. Eine Nachricht sehen alle, die Zugang zum jeweiligen Kanal haben, sowie die Organisation. Du kannst eigene Nachrichten löschen, die Organisation kann alle Nachrichten löschen. Nachrichten bleiben gespeichert, bis sie oder der Kanal gelöscht werden. Wird dein Zugang entfernt, bleiben sie ohne deinen Namen erhalten. Schreib in den Chat keine sensiblen Daten.
+    - **Daten:** deine Nachrichten mit Zeitpunkt und welche Nachrichten du gelesen hast. Fahrer erscheinen mit Vorname und abgekürztem Nachnamen.
+    - **Zweck und Rechtsgrundlage:** Koordination rund um unsere Veranstaltungen (Art. 6 Abs. 1 lit. b und f DSGVO)
+    - **Sichtbar für:** alle mit Zugang zum jeweiligen Kanal und die Organisatoren
+    - **Speicherdauer:** 12 Monate, danach werden Nachrichten automatisch gelöscht. Eigene Nachrichten kannst du jederzeit selbst löschen, die Organisatoren können alle Nachrichten löschen. Wird dein Zugang entfernt, bleiben Nachrichten bis zum Ablauf der Frist ohne deinen Namen erhalten.
 
-    ## E-Mails
+    Bitte schreib keine sensiblen Daten, etwa zur Gesundheit, in den Chat.
 
-    Einladungen und Nachrichten zum Zurücksetzen des Passworts verschicken wir an deine E-Mail-Adresse. Wenn du uns schreibst, verarbeiten wir deine Angaben, um dein Anliegen zu beantworten.
+    ## Fotos und Videos von Veranstaltungen
+
+    Bei unseren Veranstaltungen entstehen Fotos und Videos. Wir veröffentlichen sie auf dieser Webseite und auf unseren Social-Media-Kanälen, um über den Sport zu berichten (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Wenn du auf einer Aufnahme nicht erscheinen möchtest, sag es uns vor Ort oder schreib uns. Wir berücksichtigen dabei besonders die Interessen von Kindern.
+
+    ## Mitgliedschaft
+
+    Wenn du Mitglied wirst, verarbeiten wir die Daten, die du uns dafür gibst, und die Zahlungen (Art. 6 Abs. 1 lit. b DSGVO). Wir speichern sie für die Dauer der Mitgliedschaft; Unterlagen zur Buchhaltung gemäß den gesetzlichen Pflichten in der Regel sieben Jahre (lit. c).
+
+    ## E-Mails und Anfragen
+
+    Einladungen und Nachrichten zum Zurücksetzen des Passworts schicken wir an deine E-Mail-Adresse (Art. 6 Abs. 1 lit. b DSGVO). Wenn du uns schreibst, verarbeiten wir deine Angaben, um dein Anliegen zu beantworten (lit. b und f). Wir löschen den Schriftverkehr, sobald er erledigt ist und keine gesetzlichen Pflichten oder möglichen Ansprüche entgegenstehen.
+
+    ## Woher wir Daten bekommen
+
+    Die meisten Daten erhalten wir von dir. Außerdem:
+
+    - Die Organisatoren legen Fahrer und Anmeldungen selbst an.
+    - Beim Ticketkauf erhalten wir vom Ticketshop Entrello die für die Anmeldung nötigen Angaben.
+    - Vom internationalen Verband ATSX können wir Anmelde-, Lizenz- und Ranglistendaten erhalten.
+    - Ergebnisse und Fahrerdaten früherer Rennen (2022 bis 2026) haben wir aus unserem bisherigen Rennverwaltungssystem übernommen.
 
     ## Empfänger
 
-    Für Betrieb und E-Mail-Versand setzen wir Dienstleister ein, die Daten nur in unserem Auftrag verarbeiten: IONOS SE, Elgendorfer Straße 57, 56410 Montabaur, Deutschland. Darüber hinaus geben wir Daten nur weiter, wenn wir dazu gesetzlich verpflichtet sind.
+    - **IONOS SE**, Elgendorfer Straße 57, 56410 Montabaur, Deutschland: Betrieb des Servers und E-Mail, in unserem Auftrag
+    - **ATSX (internationaler Ice-Cross-Verband):** Namen, Geburtsdatum oder Kategorie, Nation und Ergebnisse, soweit für Anmeldung, Lizenz und Rangliste nötig (Art. 6 Abs. 1 lit. b DSGVO). ATSX veröffentlicht Ergebnisse und Ranglisten unter data.atsx.org und verarbeitet die Daten in eigener Verantwortung.
+    - **Öffentlichkeit:** veröffentlichte Ergebnisse, Fotos und Videos
+    - **Behörden, Versicherungen, Rechtsvertretung:** nur wenn gesetzlich vorgeschrieben oder zur Durchsetzung oder Abwehr von Ansprüchen nötig
+
+    ## Übermittlung außerhalb der EU
+
+    Soweit ATSX Daten außerhalb der EU und des EWR verarbeitet, übermitteln wir sie, weil das für deine Teilnahme am internationalen Wettbewerb erforderlich ist (Art. 49 Abs. 1 lit. b DSGVO). In solchen Staaten kann das Datenschutzniveau niedriger sein als in der EU.
 
     ## Links zu anderen Diensten
 
-    Tickets und Anmeldungen laufen über den Ticketshop Entrello, Ranglisten und Lizenzen über den internationalen Verband ATSX (data.atsx.org). Wir verlinken außerdem auf Google Maps, Instagram und Facebook. Diese Inhalte sind nicht eingebettet: Daten fließen erst, wenn du einen Link anklickst. Dann gelten die Datenschutzregeln des jeweiligen Anbieters.
+    Wir verlinken auf den Ticketshop Entrello, auf data.atsx.org, Google Maps, Instagram und Facebook. Diese Inhalte sind nicht eingebettet. Daten fließen erst, wenn du einen Link anklickst; dann gelten die Datenschutzregeln des jeweiligen Anbieters.
 
-    ## Sicherungskopien
+    ## Sicherheit und Sicherungskopien
 
-    Vor Aktualisierungen sichern wir die Datenbank. Diese Kopien werden nach höchstens 30 Tagen bei der nächsten Aktualisierung gelöscht.
+    Die Verbindung ist verschlüsselt, Passwörter werden nicht im Klartext gespeichert, und Zugriff haben nur berechtigte Personen. Wir sichern die Datenbank täglich und vor Aktualisierungen. Diese Kopien werden nach 30 Tagen gelöscht.
+
+    ## Keine automatisierten Entscheidungen
+
+    Wir treffen keine automatisierten Entscheidungen und erstellen keine Profile im Sinne von Art. 22 DSGVO.
 
     ## Deine Rechte
 
-    Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreib dazu an [info@ice-cross.at](mailto:info@ice-cross.at). Du kannst dich außerdem bei der österreichischen Datenschutzbehörde beschweren: Barichgasse 40–42, 1030 Wien, [dsb.gv.at](https://www.dsb.gv.at).
+    Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20 DSGVO). Eine erteilte Einwilligung kannst du jederzeit widerrufen; die Verarbeitung bis dahin bleibt rechtmäßig. Schreib dazu an [info@ice-cross.at](mailto:info@ice-cross.at).
+
+    ## Widerspruchsrecht
+
+    **Verarbeiten wir Daten aufgrund eines berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO), kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).** Das gilt zum Beispiel für veröffentlichte Ergebnisse, Fotos und Videos.
+
+    ## Beschwerderecht
+
+    Wenn du meinst, dass wir deine Daten nicht rechtmäßig verarbeiten, kannst du dich bei der Aufsichtsbehörde beschweren: Österreichische Datenschutzbehörde, Barichgasse 40–42, 1030 Wien, [dsb@dsb.gv.at](mailto:dsb@dsb.gv.at), [dsb.gv.at](https://www.dsb.gv.at).
 
     Stand: November 2026
   body_en: |
-    > Draft: this policy describes how this website and app actually process data. The association has not yet completed its legal review.
+    This page explains which personal data we process on this website, in the app and at our events (information under Art. 13 and 14 GDPR).
 
     ## Controller
 
-    Österreichischer Skate Cross Verband (Austrian Skate Cross Association, ZVR 070488464), Wiener Straße 58/1, 8020 Graz, Austria, [info@ice-cross.at](mailto:info@ice-cross.at). See also the [legal notice](/impressum).
+    Österreichischer Skate Cross Verband (Austrian Skate Cross Association, registered association, ZVR 070488464), represented by its chairman
+    Wiener Straße 58/1, 8020 Graz, Austria
+    Email: [info@ice-cross.at](mailto:info@ice-cross.at), phone: +43 664 92 32 384
+
+    We have not appointed a data protection officer. Please send any privacy question to the address above. See also the [legal notice](/impressum).
 
     ## Visiting the website
 
-    When you open a page, the server processes your IP address, the time, the page requested and browser details in order to deliver the pages, find errors and fend off attacks (legitimate interest, Art. 6(1)(f) GDPR). Web server logs are deleted after 14 days. Application logs are limited in size and older entries are continuously overwritten.
+    - **Data:** IP address, time, requested address, browser and device details
+    - **Purpose:** delivering the pages, finding errors, fending off attacks
+    - **Legal basis:** legitimate interest in secure operation (Art. 6(1)(f) GDPR)
+    - **Retention:** web server logs for 14 days. Application logs are limited in size and older entries are continuously overwritten.
 
-    We use no tracking, analytics or advertising services. Fonts and images come from our own server. See [Cookies](/cookies).
+    We use no tracking, analytics or advertising services. Fonts and images come from our own server.
+
+    ## Cookies
+
+    We only store technically necessary cookies and settings you choose yourself (§ 165(3) Austrian Telecommunications Act 2021, Art. 6(1)(f) GDPR). Names and durations are listed on the [Cookies](/cookies) page.
 
     ## Access and sign-in
 
-    Accounts are by invitation only. We store your email address, password (only as a non-reversible hash), role (rider, volunteer, visitor, organizer) and language. With each sign-in we store your IP address and browser identifier until you sign out or your access is removed. Legal basis: providing your account (Art. 6(1)(b) GDPR) and security (f).
+    Accounts are by invitation only.
+
+    - **Data:** email address, password (only as a non-reversible hash), role, language. With each sign-in your IP address and browser identifier.
+    - **Purpose and legal basis:** providing your account (Art. 6(1)(b) GDPR), protection against misuse (f)
+    - **Retention:** the account remains until it is removed or you ask for deletion. Sign-in records are deleted when you sign out, and after 12 months at the latest. Invitations that were not accepted are deleted after 12 months at the latest.
 
     ## Rider profile
 
-    First name, last name, nickname, gender, nation, date of birth, team or organization, email address, anything you write about yourself and your language. We need this data to organize training and races (Art. 6(1)(b) GDPR). The date of birth is used for categories and to protect minors. You can view and change your profile in the paddock.
+    - **Data:** first and last name, nickname, gender, nation, date of birth, team or organization, email address, anything you write about yourself, language
+    - **Purpose and legal basis:** organizing training and races, categories and the protection of minors (Art. 6(1)(b) GDPR)
+    - **Retention:** as long as you train or race with us. Afterwards we delete the data on request, unless it is needed for results or legal obligations.
 
-    ## Registrations, times and results
+    Nickname, team and free text are optional. We need your name, email address, date of birth and nation for you to take part; without them we cannot register you for races.
 
-    For each race we store category, start number, times, heats, placings, check-in and waiver. Results with name and nation are published because they belong to a sporting competition (Art. 6(1)(b) and (f) GDPR).
+    ## Race registrations, times and results
 
-    **Under 18** (or without a known date of birth), only initials and no nation are shown unless consent is given.
+    - **Data:** category, start number, times, heats, placings, points, check-in, waiver
+    - **Purpose and legal basis:** running the competition (Art. 6(1)(b) GDPR); publishing results and documenting the history of the sport (legitimate interest, f)
+    - **Publication:** results with name and nation are available to everyone on the internet.
+    - **Retention:** results are kept permanently unless you validly object. Records such as waivers are kept as long as claims may be based on them.
 
-    Results of earlier races (2022 to 2026) were transferred from our previous race management system. Results are kept to document the history of the sport unless you object on grounds relating to your particular situation.
+    ## Minors
 
-    ## Consent to publication
+    For persons under 18, or without a known date of birth, results show only initials and no nation unless consent is given. Any consent by a person under 14 requires the consent of a parent or guardian.
 
-    In the paddock you can consent to your full name, nation and profile being shown publicly (Art. 6(1)(a) GDPR). We record when you did so. You can withdraw consent at any time with effect for the future. Persons under 14 need the consent of a parent or guardian.
+    ## Publication with your consent
+
+    In the paddock you can consent to your full name, nation and profile being shown publicly (Art. 6(1)(a) GDPR). We record when you did so. You can withdraw consent at any time with effect for the future, in the paddock or by email.
 
     ## Chat
 
-    The chat is for coordination around our events (Art. 6(1)(b) and (f) GDPR). We store your messages with their time and which messages you have already read. Riders appear with their first name and last initial. A message is visible to everyone with access to that channel and to the organizers. You can delete your own messages; organizers can delete any message. Messages are kept until they or the channel are deleted. If your access is removed, they remain without your name. Please do not post sensitive data.
+    - **Data:** your messages with their time and which messages you have read. Riders appear with their first name and last initial.
+    - **Purpose and legal basis:** coordination around our events (Art. 6(1)(b) and (f) GDPR)
+    - **Visible to:** everyone with access to the channel and the organizers
+    - **Retention:** 12 months, after which messages are deleted automatically. You can delete your own messages at any time; organizers can delete any message. If your access is removed, messages remain without your name until the period ends.
 
-    ## Email
+    Please do not post sensitive data, such as health information, in the chat.
 
-    We send invitations and password reset messages to your email address. If you write to us, we process your details to answer you.
+    ## Photos and videos of events
+
+    Photos and videos are taken at our events. We publish them on this website and our social media channels to report on the sport (legitimate interest, Art. 6(1)(f) GDPR). If you do not want to appear in a picture, tell us on site or write to us. We take the interests of children into particular account.
+
+    ## Membership
+
+    If you become a member, we process the data you give us for this and your payments (Art. 6(1)(b) GDPR). We keep them for the duration of the membership; accounting records as required by law, usually seven years (c).
+
+    ## Email and enquiries
+
+    We send invitations and password reset messages to your email address (Art. 6(1)(b) GDPR). If you write to us, we process your details to answer you (b and f). We delete correspondence once the matter is closed and no legal obligations or possible claims require keeping it.
+
+    ## Where we get data from
+
+    We receive most data from you. In addition:
+
+    - The organizers create riders and registrations themselves.
+    - When you buy a ticket, the Entrello ticket shop passes us the details needed for the registration.
+    - We may receive registration, licence and ranking data from the international federation ATSX.
+    - We transferred results and rider data of earlier races (2022 to 2026) from our previous race management system.
 
     ## Recipients
 
-    For hosting and email we use a service provider that processes data only on our behalf: IONOS SE, Elgendorfer Straße 57, 56410 Montabaur, Germany. Otherwise we only pass on data where the law requires it.
+    - **IONOS SE**, Elgendorfer Straße 57, 56410 Montabaur, Germany: server operation and email, on our behalf
+    - **ATSX (international ice cross federation):** names, date of birth or category, nation and results, as far as needed for registration, licence and ranking (Art. 6(1)(b) GDPR). ATSX publishes results and rankings on data.atsx.org and processes the data under its own responsibility.
+    - **The public:** published results, photos and videos
+    - **Authorities, insurers, legal representatives:** only where required by law or needed to assert or defend claims
+
+    ## Transfers outside the EU
+
+    Where ATSX processes data outside the EU and EEA, we transfer it because this is necessary for you to take part in the international competition (Art. 49(1)(b) GDPR). Data protection in such countries may be weaker than in the EU.
 
     ## Links to other services
 
-    Tickets and registrations run through the Entrello ticket shop; rankings and licences through the international federation ATSX (data.atsx.org). We also link to Google Maps, Instagram and Facebook. None of this content is embedded: data only flows once you follow a link, and the provider's privacy rules then apply.
+    We link to the Entrello ticket shop, data.atsx.org, Google Maps, Instagram and Facebook. None of this content is embedded. Data only flows once you follow a link; the provider's privacy rules then apply.
 
-    ## Backups
+    ## Security and backups
 
-    We back up the database before updates. These copies are deleted at the next update after 30 days at the latest.
+    The connection is encrypted, passwords are not stored in plain text and only authorized persons have access. We back up the database daily and before updates. These copies are deleted after 30 days.
+
+    ## No automated decisions
+
+    We make no automated decisions and do no profiling within the meaning of Art. 22 GDPR.
 
     ## Your rights
 
-    You have the right of access, rectification, erasure, restriction, data portability and objection. Write to [info@ice-cross.at](mailto:info@ice-cross.at). You may also complain to the Austrian Data Protection Authority: Barichgasse 40–42, 1030 Vienna, [dsb.gv.at](https://www.dsb.gv.at).
+    You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20 GDPR). You can withdraw consent at any time; processing up to then remains lawful. Write to [info@ice-cross.at](mailto:info@ice-cross.at).
+
+    ## Right to object
+
+    **Where we process data on the basis of a legitimate interest (Art. 6(1)(f) GDPR), you may object at any time on grounds relating to your particular situation (Art. 21 GDPR).** This applies, for example, to published results, photos and videos.
+
+    ## Right to complain
+
+    If you believe we are not processing your data lawfully, you can complain to the supervisory authority: Austrian Data Protection Authority (Österreichische Datenschutzbehörde), Barichgasse 40–42, 1030 Vienna, Austria, [dsb@dsb.gv.at](mailto:dsb@dsb.gv.at), [dsb.gv.at](https://www.dsb.gv.at).
 
     As of November 2026
 

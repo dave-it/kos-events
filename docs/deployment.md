@@ -49,3 +49,24 @@ neue Nachrichten erst beim Neuladen an:
     }
 
 Nach dem ersten Deploy mit Chat einmal `bin/rails db:seed` ausführen (legt die Start-Kanäle an).
+
+## Datensicherung
+- Täglich 03:17 UTC per cron (Benutzer `deploy`): `~/kos-events/backup.sh` (Quelle: `deploy/backup.sh`).
+- Zusätzlich vor jedem Deploy (`vor-<commit>.sql.gz`).
+- Ablage: `~/kos-events/backups/`, Protokoll `backup.log`. Nach 30 Tagen wird gelöscht.
+- Schlägt ein Lauf fehl, liegt dort die Datei `LETZTER-FEHLER`.
+- **Die Sicherungen liegen auf demselben Server.** Gegen einen Serverausfall hilft nur eine Kopie anderswo.
+  `.env` (mit Master-Key und Datenbank-Passwort) ist nicht enthalten und gehört in den Passwortmanager.
+
+Eintrag in `crontab -e`:
+
+    17 3 * * * /bin/sh /home/deploy/kos-events/backup.sh >/dev/null 2>&1
+
+### Wiederherstellen
+Überschreibt den aktuellen Stand, vorher mit `sh backup.sh` sichern. In `~/kos-events` auf dem Server:
+
+    docker compose stop web
+    docker compose exec -T db dropdb -U kos_events kos_events_production
+    docker compose exec -T db createdb -U kos_events kos_events_production
+    gunzip -c backups/<datei>.sql.gz | docker compose exec -T db psql -v ON_ERROR_STOP=1 -q -U kos_events -d kos_events_production
+    docker compose start web
