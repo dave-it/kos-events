@@ -30,7 +30,12 @@ class ChatRoom < ApplicationRecord
     user.chat_organizer? || (audience.include?(user.role) && (!restricted? || memberships.exists?(user_id: user.id)))
   end
 
-  def writable_by?(user) = readable_by?(user) && (user.chat_organizer? || !organizers_only?)
+  def writable_by?(user) = readable_by?(user) && (user.chat_organizer? || !organizers_only? || led_by?(user))
+
+  # Teamleiter dieser Gruppe: schreiben immer, löschen Nachrichten und verwalten die Mitglieder.
+  def led_by?(user) = user.present? && lead_user_ids.include?(user.id)
+
+  def lead_user_ids = @lead_user_ids ||= memberships.where(lead: true).pluck(:user_id)
 
   def name(locale = I18n.locale) = locale.to_s == "de" ? name_de : name_en
 

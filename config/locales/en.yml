@@ -26,6 +26,7 @@ en:
     send: Send
     manage: Manage channels
     no_rooms: No channels yet.
+    lead: Team lead
     unread:
       one: 1 unread message
       other: "%{count} unread messages"
@@ -36,6 +37,7 @@ en:
     show:
       back: All channels
       organizers_only: Only the organizers post here
+      members: Members
       read_only: Only the organizers can write here.
       empty: No messages yet.
       older: "Showing the latest %{count} messages."
@@ -315,6 +317,12 @@ en:
       your_file: Your uploaded file
       view: View
 
+  chat_members:
+    show:
+      title: Group members
+      intro: Choose who belongs to this group. Team leads stay in the group.
+      none: There are no accounts that could join this group yet.
+      save: Save members
   hub:
     show:
       title: Ice Cross Austria Hub
@@ -386,6 +394,7 @@ en:
         restricted: Group channel (only selected members see it)
         restricted_hint: For subgroups such as the video team. Organizers always see every channel.
         members: Members
+        lead: Team lead
         no_candidates: No accounts in the selected audience yet.
         members_after_save: After saving you can select the members of this group.
         position: Order
@@ -604,6 +613,9 @@ en:
       chat:
         name: Chat
         hint: Read all channels, write announcements, manage channels and groups.
+      helpers:
+        name: Volunteers
+        hint: Invite volunteers and visitors and revoke their access.
     lineup:
       title: Lineup
       categories: Categories
@@ -670,6 +682,8 @@ en:
   flash:
     notifications:
       saved: Notification settings saved.
+    chat_members:
+      saved: Members saved.
     chat_rooms:
       created: Channel created.
       saved: Channel saved.

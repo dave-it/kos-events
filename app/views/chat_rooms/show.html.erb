@@ -7,7 +7,7 @@
   </div>
 
   <section class="flex h-dvh min-w-0 flex-col" data-controller="chat"
-           data-chat-user-value="<%= current_user.id %>" data-chat-staff-value="<%= current_user.chat_organizer? %>"
+           data-chat-user-value="<%= current_user.id %>" data-chat-staff-value="<%= current_user.chat_organizer? || @room.led_by?(current_user) %>"
            data-chat-read-url-value="<%= read_chat_room_path(@room) %>" data-chat-confirm-value="<%= t(".confirm_delete") %>">
     <%= turbo_stream_from @room, channel: ChatStreamsChannel %>
 
@@ -17,6 +17,9 @@
         <h1 class="truncate font-semibold"><%= @room.name %></h1>
         <p class="truncate text-xs text-white/50"><%= @room.organizers_only? ? t(".organizers_only") : @room.description %></p>
       </div>
+      <% if @room.restricted? && (@room.led_by?(current_user) || current_user.can?(:chat)) %>
+        <%= link_to chat_room_members_path(@room), class: "ml-auto shrink-0 rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold hover:bg-white/10" do %><%= t(".members") %><% end %>
+      <% end %>
     </header>
 
     <div class="flex-1 overflow-y-auto overscroll-contain px-4 py-4" data-chat-target="scroll">

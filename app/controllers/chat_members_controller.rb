@@ -1,0 +1,29 @@
+# Mitglieder einer Gruppe verwalten: für Teamleiter der Gruppe und Organisatoren mit Chat-Recht.
+# Teamleiter ernennen oder entfernen nur Admins im Team-Bereich.
+class ChatMembersController < ApplicationController
+  layout "app"
+  before_action :require_app_user
+  before_action :set_room
+
+  def show
+    @candidates = candidates
+    @member_ids = @room.member_ids
+  end
+
+  def update
+    wanted = candidates.where(id: Array(params[:member_ids]).compact_blank).pluck(:id)
+    keep = @room.lead_user_ids # Teamleiter bleiben Mitglied
+    @room.memberships.where.not(user_id: wanted + keep).delete_all
+    (wanted - @room.member_ids).each { |user_id| @room.memberships.create!(user_id: user_id) }
+    redirect_to chat_room_members_path(@room), notice: t("flash.chat_members.saved")
+  end
+
+  private
+    def set_room
+      @room = ChatRoom.readable_by(current_user).find(params[:chat_room_id])
+      head :forbidden unless @room.restricted? && (@room.led_by?(current_user) || current_user.can?(:chat))
+    end
+
+    # Konten, die dem Kanal angehören können: die Rollen der Zielgruppe, ohne das Team.
+    def candidates = User.where(role: @room.audience - %w[staff subadmin]).order(:email_address)
+end

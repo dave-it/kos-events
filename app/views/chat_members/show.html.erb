@@ -1,0 +1,35 @@
+<% content_for :title, "#{@room.name} · #{t(".title")}" %>
+<div class="mx-auto max-w-3xl space-y-5 px-4 py-6">
+  <header>
+    <%= link_to chat_room_path(@room), class: "inline-flex items-center gap-1 text-sm text-white/60 hover:text-white" do %>
+      <%= app_icon :back, "h-4 w-4" %><%= @room.name %>
+    <% end %>
+    <p class="eyebrow mt-4"><%= t(".title") %></p>
+    <h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= @room.name %></h1>
+    <p class="mt-2 text-sm text-white/60"><%= t(".intro") %></p>
+  </header>
+
+  <% if @candidates.empty? %>
+    <p class="card text-white/60"><%= t(".none") %></p>
+  <% else %>
+    <%= form_with url: chat_room_members_path(@room), method: :patch, class: "card space-y-4" do %>
+      <ul class="divide-y divide-white/10">
+        <% @candidates.each do |user| %>
+          <% lead = @room.lead_user_ids.include?(user.id) %>
+          <li>
+            <label class="flex items-center gap-3 py-3">
+              <%= check_box_tag "member_ids[]", user.id, @member_ids.include?(user.id), id: "member_#{user.id}", disabled: lead, class: "h-5 w-5 accent-[var(--color-signal)]" %>
+              <% if lead %><%= hidden_field_tag "member_ids[]", user.id, id: nil %><% end %>
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-semibold"><%= user.display_name %></span>
+                <span class="block truncate text-sm text-white/50"><%= user.email_address %></span>
+              </span>
+              <% if lead %><span class="rounded bg-white/20 px-2 py-0.5 text-xs font-semibold uppercase"><%= t("chat.lead") %></span><% end %>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+      <%= button_tag t(".save"), type: "submit", class: "btn-primary w-full sm:w-auto" %>
+    <% end %>
+  <% end %>
+</div>

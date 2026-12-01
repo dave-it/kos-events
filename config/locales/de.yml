@@ -26,6 +26,7 @@ de:
     send: Senden
     manage: Kanäle verwalten
     no_rooms: Noch keine Kanäle.
+    lead: Teamleiter
     unread:
       one: 1 ungelesene Nachricht
       other: "%{count} ungelesene Nachrichten"
@@ -36,6 +37,7 @@ de:
     show:
       back: Alle Kanäle
       organizers_only: Nur die Organisatoren schreiben hier
+      members: Mitglieder
       read_only: Hier schreiben nur die Organisatoren.
       empty: Noch keine Nachrichten.
       older: "Angezeigt werden die letzten %{count} Nachrichten."
@@ -315,6 +317,12 @@ de:
       your_file: Deine hochgeladene Datei
       view: Ansehen
 
+  chat_members:
+    show:
+      title: Gruppenmitglieder
+      intro: Wähle, wer zu dieser Gruppe gehört. Teamleiter bleiben in der Gruppe.
+      none: Es gibt noch keine Konten, die dieser Gruppe beitreten könnten.
+      save: Mitglieder speichern
   hub:
     show:
       title: Ice Cross Austria Hub
@@ -386,6 +394,7 @@ de:
         restricted: Gruppenkanal (nur ausgewählte Mitglieder sehen ihn)
         restricted_hint: Für Untergruppen wie das Videoteam. Organisatoren sehen immer jeden Kanal.
         members: Mitglieder
+        lead: Teamleiter
         no_candidates: In der gewählten Zielgruppe gibt es noch keine Konten.
         members_after_save: Nach dem Speichern kannst du die Mitglieder dieser Gruppe auswählen.
         position: Reihenfolge
@@ -604,6 +613,9 @@ de:
       chat:
         name: Chat
         hint: Alle Kanäle lesen, Ankündigungen schreiben, Kanäle und Gruppen verwalten.
+      helpers:
+        name: Helfer
+        hint: Helfer und Besucher einladen und ihren Zugang entziehen.
     lineup:
       title: Aufstellung
       categories: Kategorien
@@ -670,6 +682,8 @@ de:
   flash:
     notifications:
       saved: Einstellungen für Benachrichtigungen gespeichert.
+    chat_members:
+      saved: Mitglieder gespeichert.
     chat_rooms:
       created: Kanal angelegt.
       saved: Kanal gespeichert.

@@ -20,8 +20,9 @@ class User < ApplicationRecord
 
   # Rechte eines Subadmins: lineup = Aufstellung, Check-in und ATSX-Abgleich; waivers = Verzichtserklärungen prüfen;
   # events = Events und Kategorien bearbeiten; riders = Fahrer verwalten und einladen; pages = Webseiten-Texte;
-  # chat = alle Chat-Kanäle lesen, Ankündigungen schreiben, Kanäle verwalten.
-  PERMISSIONS = %w[lineup waivers events riders pages chat].freeze
+  # chat = alle Chat-Kanäle lesen, Ankündigungen schreiben, Kanäle verwalten;
+  # helpers = Helfer (und Besucher) einladen und entziehen.
+  PERMISSIONS = %w[lineup waivers events riders pages chat helpers].freeze
   SUBADMIN_DEFAULTS = %w[lineup waivers].freeze
 
   normalizes :permissions, with: ->(list) { Array(list).compact_blank.uniq }

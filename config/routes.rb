@@ -25,6 +25,7 @@ Rails.application.routes.draw do
   resources :chat_rooms, path: "chat", only: %i[index show] do
     patch :read, on: :member
     resources :messages, controller: "chat_messages", only: %i[create destroy]
+    resource :members, controller: "chat_members", only: %i[show update]
   end
 
   # Benachrichtigungen: Einstellungen und Push-Geräte

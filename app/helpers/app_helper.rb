@@ -42,6 +42,7 @@ module AppHelper
     return admin_riders_path if user.can?(:riders)
     return admin_pages_path if user.can?(:pages)
     return admin_chat_rooms_path if user.can?(:chat)
+    return admin_users_path if user.can?(:helpers)
 
     admin_settings_path
   end

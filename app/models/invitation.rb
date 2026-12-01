@@ -6,6 +6,7 @@ class Invitation < ApplicationRecord
   belongs_to :invited_by, class_name: "User"
 
   has_secure_token :token
+  normalizes :chat_room_ids, with: ->(ids) { Array(ids).compact_blank.map(&:to_i) }
 
   before_validation :set_expiry, on: :create
 
