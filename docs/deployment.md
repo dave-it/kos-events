@@ -7,11 +7,27 @@ und `.env` (Secrets, nicht im Git).
 ## Deploy
 1. `git push` auf `main`. GitHub Actions (Workflow "CI") prüft und baut das Image nach
    `ghcr.io/dave-it/kos-events:<commit>`.
-2. `bin/deploy-sirius` wartet auf das Image, probiert den Containerstart, sichert die Datenbank
-   (`~/kos-events/backups/`), startet und prüft `/up`.
+2. `bin/deploy-sirius` wartet auf das Image, lädt es unter Aufsicht (siehe unten), probiert den
+   Containerstart, sichert die Datenbank (`~/kos-events/backups/`), startet und prüft `/up`.
 
 Zurück auf einen älteren Stand: `git checkout <commit> && bin/deploy-sirius`
-(Datenbank-Migrationen werden dabei nicht zurückgenommen).
+(Datenbank-Migrationen werden dabei nicht zurückgenommen). Dabei läuft das Skript aus dem alten
+Commit. Stände bis einschließlich `7085a98` haben noch keinen Wächter.
+
+### Wächter beim Laden des Images
+Auf sirius hing bei einem `docker pull` schon einmal der ganze Server samt der anderen Seiten.
+Deshalb lädt `deploy/pull-watch.sh` das Image und bricht ab,
+
+- sobald die Last (`/proc/loadavg`) 12 erreicht,
+- wenn skate-cross.at (`127.0.0.1:3010`) dreimal hintereinander nicht antwortet,
+- oder nach 20 Minuten.
+
+Ist Last oder Nachbarseite schon vorher auffällig, beginnt der Download gar nicht. Nach einem
+Abbruch endet das Deploy, die laufende App bleibt unverändert. Erst den Server prüfen, dann erneut
+starten. Protokolle: `~/kos-events/pull-watch.log` und `pull.log`.
+
+Der Wächter läuft auf dem Server weiter, auch wenn die SSH-Verbindung abreißt. Er verringert das
+Risiko, garantiert aber nichts: Hängt der Server selbst, kann auch der Wächter nicht mehr eingreifen.
 
 ### Einmalig: Zugriff von sirius auf das Image
 Auf GitHub unter Settings > Developer settings > Personal access tokens > Tokens (classic) ein

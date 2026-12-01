@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-SSH=(ssh ${SSH_CONFIG:+-F "$SSH_CONFIG"} sirius)
+SSH=(ssh ${SSH_CONFIG:+-F "$SSH_CONFIG"} -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 sirius)
 REF=$(git rev-parse HEAD)
 IMAGE="ghcr.io/dave-it/kos-events:$REF"
 
@@ -19,10 +19,41 @@ if ! git merge-base --is-ancestor "$REF" origin/main; then
   exit 1
 fi
 
-echo "==> Warte auf das Image ${REF:0:7} (GitHub Actions)"
+# Startet deploy/pull-watch.sh auf dem Server und wartet auf dessen Ergebnis. Der Wächter läuft
+# unabhängig von der SSH-Verbindung weiter, auch wenn diese oder dieses Skript abbricht.
+pull_watched() {
+  local line last="" deadline
+  "${SSH[@]}" "cd ~/kos-events && rm -f pull-watch.log && (setsid nohup sh pull-watch.sh $IMAGE > pull-watch.log 2>&1 < /dev/null &)" || return 1
+  deadline=$((SECONDS + 1500))
+  while [ "$SECONDS" -lt "$deadline" ]; do
+    line=$("${SSH[@]}" 'tail -n 1 ~/kos-events/pull-watch.log' 2>/dev/null) || line=""
+    case "$line" in "ENDE exit="*) return "${line#ENDE exit=}" ;; esac
+    if [ -n "$line" ] && [ "$line" != "$last" ]; then echo "    $line"; last=$line; fi
+    sleep 5
+  done
+  return 124
+}
+
+echo "==> Image ${REF:0:7} laden (wartet auf GitHub Actions, mit Wächter)"
+"${SSH[@]}" "cat > ~/kos-events/pull-watch.sh" < deploy/pull-watch.sh
 pulled=0
 for _ in $(seq 1 60); do
-  if out=$("${SSH[@]}" "docker pull -q $IMAGE" 2>&1); then pulled=1; break; fi
+  rc=0
+  pull_watched || rc=$?
+  case $rc in
+    0) pulled=1; break ;;
+    75 | 124)
+      if [ "$rc" = 75 ]; then
+        echo "Der Wächter hat abgebrochen. Die laufende App wurde nicht verändert." >&2
+      else
+        echo "Keine Rückmeldung vom Wächter. Die laufende App wurde nicht verändert." >&2
+      fi
+      echo "Erst den Server prüfen, dann erneut versuchen. Protokoll:" >&2
+      "${SSH[@]}" 'tail -n 20 ~/kos-events/pull-watch.log' >&2 || echo "(Server nicht erreichbar)" >&2
+      exit 1
+      ;;
+  esac
+  out=$("${SSH[@]}" 'cat ~/kos-events/pull.log' 2>&1) || true
   if grep -qiE "unauthorized|denied" <<<"$out"; then
     echo "sirius darf das Image nicht laden. Auf dem Server einmal anmelden: docker login ghcr.io" >&2
     echo "$out" >&2
