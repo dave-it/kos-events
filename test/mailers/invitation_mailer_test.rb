@@ -23,6 +23,15 @@ class InvitationMailerTest < ActionMailer::TestCase
     assert_match "/datenschutz", text
   end
 
+  test "Einladungen ohne gewählte Sprache gehen auf Englisch hinaus" do
+    invitation = Invitation.create!(email: "helper@example.com", role: "helper", invited_by: users(:staff))
+    mail = InvitationMailer.invite(invitation)
+
+    assert_equal "en", invitation.locale
+    assert_equal "Invitation to the Ice Cross Austria Hub as a volunteer", mail.subject
+    assert_match "Hello,", mail.text_part.body.to_s
+  end
+
   test "Passwort-Mail nutzt dieselbe Aufmachung" do
     mail = PasswordsMailer.reset(users(:staff))
     assert_includes mail.html_part.body.to_s, "Ice Cross Austria Hub"

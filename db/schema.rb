@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -119,7 +119,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "role", default: "rider", null: false
-    t.string "locale", default: "de", null: false
+    t.string "locale", default: "en", null: false
     t.index ["invited_by_id"], name: "index_invitations_on_invited_by_id"
     t.index ["rider_id"], name: "index_invitations_on_rider_id"
     t.index ["token"], name: "index_invitations_on_token", unique: true

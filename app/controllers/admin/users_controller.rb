@@ -11,7 +11,8 @@ module Admin
     end
 
     def new
-      @invitation = Invitation.new(role: "visitor", locale: I18n.locale.to_s)
+      # Einladungen gehen standardmäßig auf Englisch hinaus, unabhängig von der Sprache des Teams.
+      @invitation = Invitation.new(role: "visitor", locale: "en")
     end
 
     def create
