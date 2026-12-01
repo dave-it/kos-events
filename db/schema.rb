@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_210000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -150,6 +150,82 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_210000) do
     t.index ["category_id", "round", "number", "lcq"], name: "index_heats_on_category_id_and_round_and_number_and_lcq"
     t.index ["category_id"], name: "index_heats_on_category_id"
     t.index ["legacy_id"], name: "index_heats_on_legacy_id", unique: true, where: "(legacy_id IS NOT NULL)"
+  end
+
+  create_table "helper_areas", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_helper_areas_on_name", unique: true
+  end
+
+  create_table "helper_assignments", force: :cascade do |t|
+    t.bigint "event_id", null: false
+    t.bigint "helper_position_id", null: false
+    t.bigint "helper_contact_id"
+    t.string "day"
+    t.datetime "meeting_at"
+    t.string "meeting_point"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id", "helper_position_id"], name: "index_helper_assignments_on_event_id_and_helper_position_id"
+    t.index ["event_id"], name: "index_helper_assignments_on_event_id"
+    t.index ["helper_contact_id"], name: "index_helper_assignments_on_helper_contact_id"
+    t.index ["helper_position_id"], name: "index_helper_assignments_on_helper_position_id"
+  end
+
+  create_table "helper_contacts", force: :cascade do |t|
+    t.string "title"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "phone"
+    t.string "email"
+    t.string "category"
+    t.string "own_crampons", default: "unknown", null: false
+    t.string "crampon_size"
+    t.text "notes"
+    t.boolean "needs_review", default: false, null: false
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((email)::text)", name: "index_helper_contacts_on_lower_email", unique: true, where: "(email IS NOT NULL)"
+    t.index ["user_id"], name: "index_helper_contacts_on_user_id"
+  end
+
+  create_table "helper_participations", force: :cascade do |t|
+    t.bigint "event_id", null: false
+    t.bigint "helper_contact_id", null: false
+    t.string "request_status", default: "open", null: false
+    t.string "friday_status"
+    t.string "saturday_status"
+    t.text "notes"
+    t.bigint "contacted_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contacted_by_id"], name: "index_helper_participations_on_contacted_by_id"
+    t.index ["event_id", "helper_contact_id"], name: "index_helper_participations_on_event_id_and_helper_contact_id", unique: true
+    t.index ["event_id"], name: "index_helper_participations_on_event_id"
+    t.index ["helper_contact_id"], name: "index_helper_participations_on_helper_contact_id"
+  end
+
+  create_table "helper_positions", force: :cascade do |t|
+    t.bigint "helper_area_id", null: false
+    t.string "name", null: false
+    t.string "section"
+    t.text "description"
+    t.text "starter_pack"
+    t.text "equipment"
+    t.string "default_day"
+    t.string "default_meeting_time"
+    t.integer "position", default: 0, null: false
+    t.boolean "active", default: true, null: false
+    t.string "legacy_title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["helper_area_id"], name: "index_helper_positions_on_helper_area_id"
+    t.index ["legacy_title"], name: "index_helper_positions_on_legacy_title", unique: true, where: "(legacy_title IS NOT NULL)"
   end
 
   create_table "invitations", force: :cascade do |t|
@@ -303,6 +379,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_210000) do
   add_foreign_key "heat_entries", "heats"
   add_foreign_key "heat_entries", "registrations"
   add_foreign_key "heats", "categories"
+  add_foreign_key "helper_assignments", "events"
+  add_foreign_key "helper_assignments", "helper_contacts"
+  add_foreign_key "helper_assignments", "helper_positions"
+  add_foreign_key "helper_contacts", "users"
+  add_foreign_key "helper_participations", "events"
+  add_foreign_key "helper_participations", "helper_contacts"
+  add_foreign_key "helper_participations", "users", column: "contacted_by_id"
+  add_foreign_key "helper_positions", "helper_areas"
   add_foreign_key "invitations", "riders"
   add_foreign_key "invitations", "users", column: "invited_by_id"
   add_foreign_key "push_subscriptions", "users"

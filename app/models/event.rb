@@ -1,6 +1,8 @@
 class Event < ApplicationRecord
   # Reihenfolge ist wichtig: Anmeldungen zuerst entfernen, denn Kategorien mit Anmeldungen lassen sich nicht löschen.
   has_many :waiver_uploads, dependent: :destroy
+  has_many :helper_participations, dependent: :destroy
+  has_many :helper_assignments, dependent: :destroy
   has_many :registrations, dependent: :destroy
   has_many :categories, -> { order(:position, :name) }, dependent: :destroy
   has_many :riders, through: :registrations

@@ -1,0 +1,106 @@
+<%
+  admin = current_user.team?
+  ui = admin ? { page: "mx-auto max-w-[90rem] px-5 py-6", card: "rounded-xl border border-slate-200 bg-white shadow-sm", head: "bg-ink text-white", row: "border-t border-slate-100 even:bg-slate-50",
+                 muted: "text-slate-500", link: "underline underline-offset-4", input: "rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-ink",
+                 chip: "border-slate-300 bg-white hover:border-ink", chip_on: "border-ink bg-ink text-white", btn: "rounded-lg bg-signal px-4 py-2.5 font-semibold text-white hover:bg-signal-dark",
+                 ghost: "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold hover:border-ink", h1: "text-ink" }
+             : { page: "mx-auto max-w-5xl px-4 py-6", card: "card !p-0 overflow-hidden", head: "bg-white/10 text-white", row: "border-t border-white/10",
+                 muted: "text-white/50", link: "text-signal underline underline-offset-4", input: "field", chip: "border-white/20 hover:bg-white/10", chip_on: "border-white bg-white text-ink",
+                 btn: "btn-primary", ghost: "rounded-lg border border-white/30 px-3 py-1.5 text-sm font-semibold hover:bg-white/10", h1: "" }
+%>
+<% content_for :wide, true %>
+<% content_for :title, t(".title") %>
+<div class="<%= ui[:page] %> space-y-5">
+  <header class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <% unless admin %><%= link_to guest_path, class: "inline-flex items-center gap-1 text-sm #{ui[:muted]} hover:text-white" do %><%= app_icon :back, "h-4 w-4" %><%= t(".back") %><% end %><% end %>
+      <h1 class="mt-1 font-display text-5xl uppercase leading-none <%= ui[:h1] %>"><%= t(".title") %></h1>
+      <p class="mt-2 text-sm <%= ui[:muted] %>"><%= t(".count", count: @contacts.size) %> · <%= t(".privacy") %></p>
+    </div>
+    <% if @manager %>
+      <%= link_to new_helper_contact_path, class: "inline-flex items-center gap-1.5 #{ui[:btn]}" do %><%= app_icon :plus, "h-4 w-4" %><%= t(".new") %><% end %>
+    <% end %>
+  </header>
+
+  <%= form_with url: helper_contacts_path, method: :get, class: "flex flex-wrap items-center gap-3" do %>
+    <input type="search" name="q" value="<%= @q %>" placeholder="<%= t(".search") %>" aria-label="<%= t(".search") %>" class="min-w-60 flex-1 sm:max-w-md <%= ui[:input] %>">
+    <% if @category %><%= hidden_field_tag :category, @category, id: nil %><% end %>
+    <% if @manager && @event %><%= hidden_field_tag :event_id, @event.id, id: nil %><% end %>
+    <button type="submit" class="<%= ui[:ghost] %>"><%= t(".search_button") %></button>
+  <% end %>
+
+  <nav class="flex flex-wrap gap-2" aria-label="<%= t(".categories") %>">
+    <% chip = ->(active) { "inline-flex rounded-full border-2 px-3.5 py-1 text-sm font-semibold #{active ? ui[:chip_on] : ui[:chip]}" } %>
+    <%= link_to t(".all"), helper_contacts_path(q: @q.presence, event_id: @event&.id), class: chip.(@category.nil?) %>
+    <% @categories.each do |category| %>
+      <%= link_to category, helper_contacts_path(q: @q.presence, category: category, event_id: @event&.id), class: chip.(@category == category) %>
+    <% end %>
+  </nav>
+
+  <% if @manager && @events.any? %>
+    <%= form_with url: helper_contacts_path, method: :get, class: "flex flex-wrap items-center gap-2 text-sm" do %>
+      <% if @q.present? %><%= hidden_field_tag :q, @q, id: nil %><% end %>
+      <% if @category %><%= hidden_field_tag :category, @category, id: nil %><% end %>
+      <label for="event_id" class="<%= ui[:muted] %>"><%= t(".event") %></label>
+      <%= select_tag :event_id, options_for_select(@events.map { |e| [ e.name, e.id ] }, @event&.id), id: "event_id", onchange: "this.form.requestSubmit()", class: ui[:input] %>
+      <noscript><button type="submit" class="<%= ui[:ghost] %>">OK</button></noscript>
+    <% end %>
+  <% end %>
+
+  <div class="<%= ui[:card] %>">
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[40rem] text-left text-sm">
+        <thead class="<%= ui[:head] %> text-xs font-semibold uppercase tracking-wider">
+          <tr>
+            <th scope="col" class="px-4 py-3"><%= t(".name") %></th>
+            <th scope="col" class="px-4 py-3"><%= t(".category") %></th>
+            <th scope="col" class="px-4 py-3"><%= t(".phone") %></th>
+            <th scope="col" class="px-4 py-3"><%= t(".email") %></th>
+            <th scope="col" class="px-4 py-3"><%= t(".account") %></th>
+            <% if @manager %>
+              <th scope="col" class="hidden px-4 py-3 lg:table-cell"><%= t(".crampons") %></th>
+              <th scope="col" class="hidden px-4 py-3 lg:table-cell"><%= t(".request") %></th>
+              <th scope="col" class="hidden px-4 py-3 text-center lg:table-cell"><%= t(".friday") %></th>
+              <th scope="col" class="hidden px-4 py-3 text-center lg:table-cell"><%= t(".saturday") %></th>
+              <th scope="col" class="px-4 py-3"><span class="sr-only"><%= t(".actions") %></span></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% @contacts.each do |contact| %>
+            <% participation = @participations && @participations[contact.id] %>
+            <tr class="<%= ui[:row] %>">
+              <td class="px-4 py-3">
+                <span class="font-semibold"><%= contact.name %></span>
+                <% if @manager && contact.needs_review? %><span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800"><%= t(".review") %></span><% end %>
+                <% if @manager && contact.notes.present? %><span class="block text-xs <%= ui[:muted] %>"><%= contact.notes %></span><% end %>
+              </td>
+              <td class="px-4 py-3 <%= ui[:muted] %>"><%= contact.category %></td>
+              <td class="px-4 py-3 whitespace-nowrap"><% if contact.phone %><%= link_to contact.phone, "tel:#{contact.phone.gsub(/[^\d+]/, '')}", class: ui[:link] %><% end %></td>
+              <td class="px-4 py-3"><% if contact.email %><%= link_to contact.email, "mailto:#{contact.email}", class: "#{ui[:link]} break-all" %><% end %></td>
+              <td class="px-4 py-3">
+                <% if contact.account? %>
+                  <span class="inline-flex items-center gap-1 text-emerald-600"><%= app_icon :check, "h-4 w-4" %><%= t(".has_account") %></span>
+                <% elsif @manager && contact.email %>
+                  <%= button_to t(".invite"), invite_helper_contact_path(contact), method: :post, form: { data: { turbo_confirm: t(".invite_confirm", name: contact.name) } }, class: "#{ui[:link]} cursor-pointer" %>
+                <% else %>
+                  <span class="<%= ui[:muted] %>">–</span>
+                <% end %>
+              </td>
+              <% if @manager %>
+                <td class="hidden px-4 py-3 lg:table-cell"><%= t(".own_crampons.#{contact.own_crampons}") %><%= " · #{contact.crampon_size}" if contact.crampon_size %></td>
+                <td class="hidden px-4 py-3 lg:table-cell"><%= participation ? t("admin.helpers.request_status.#{participation.request_status}") : "–" %></td>
+                <td class="hidden px-4 py-3 text-center lg:table-cell"><%= participation&.friday_status ? t("admin.helpers.day_status.#{participation.friday_status}") : "–" %></td>
+                <td class="hidden px-4 py-3 text-center lg:table-cell"><%= participation&.saturday_status ? t("admin.helpers.day_status.#{participation.saturday_status}") : "–" %></td>
+                <td class="px-4 py-3 text-right whitespace-nowrap">
+                  <%= link_to t(".edit"), edit_helper_contact_path(contact), class: ui[:link] %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <% if @contacts.empty? %><p class="p-8 text-center <%= ui[:muted] %>"><%= t(".empty") %></p><% end %>
+  </div>
+</div>

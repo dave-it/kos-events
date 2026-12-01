@@ -35,6 +35,7 @@ class Invitation < ApplicationRecord
       user.save!
       rider&.update!(user: user)
       join_chat_groups(user)
+      HelperContact.link_accounts!(HelperContact.where(email: user.email_address.downcase, user_id: nil))
       update!(accepted_at: Time.current)
       user
     end

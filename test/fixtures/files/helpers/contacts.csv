@@ -1,0 +1,7 @@
+﻿"Titel","Position zugeteilt","Kategorie","Vorname","Nachname","Telefonnummer","Email ","Status Freitag","Status Samstag","Angefragt","Anfragenotizen","Hat selbst Steigeisen","Steigeisengröße","Zusatzinformationen","Position","Neue Daten","Kontaktiert von"
+"Max Muster","True","Helfer","Max","Muster","+43 664 1111111","Max.Muster@example.com ","Ja","Ja","Zugesagt","","NEIN","L","Fährt mit dem Auto","","False",""
+"Erika Beispiel","False","Stream","Erika","Beispiel","+43 664 2222222","erika@example.com","","Vielleicht","Kontaktiert","Über Max gefragt","JA","43 - XL","","","True",""
+"Beispiel Verein","False","Subunternehmer","","","+43 1 3333333","","","","","","Keine Angaben","","Firma","","False",""
+"Ohne Name","False","Helfer","","","","","","","","","","","","","False",""
+"","","","","","","","","","","","","","","","",""
+"","False","Helfer","","","+43 1 9999999","","","","","","","","","","False",""

@@ -262,6 +262,9 @@ de:
       notifications: Benachrichtigungen
       notifications_text: Neuigkeiten und Chat-Nachrichten als Mitteilung aufs Handy.
       notifications_link: Einrichten
+      contacts: Kontakte
+      contacts_text: Telefonnummern und E-Mail-Adressen der Helfer.
+      contacts_link: Öffnen
   invitations:
     show:
       title_generic: Willkommen!
@@ -323,6 +326,59 @@ de:
       intro: Wähle, wer zu dieser Gruppe gehört. Teamleiter bleiben in der Gruppe.
       none: Es gibt noch keine Konten, die dieser Gruppe beitreten könnten.
       save: Mitglieder speichern
+  helper_contacts:
+    index:
+      title: Helfer-Kontakte
+      back: Zurück
+      count:
+        one: "1 Kontakt"
+        other: "%{count} Kontakte"
+      privacy: Enthält personenbezogene Daten. Bitte nicht weitergeben.
+      new: Neuer Kontakt
+      search: Name, Telefon, E-Mail oder Kategorie suchen
+      search_button: Suchen
+      categories: Kategorien
+      all: Alle
+      event: Stand für
+      name: Name
+      category: Kategorie
+      phone: Telefon
+      email: E-Mail
+      account: Konto
+      crampons: Steigeisen
+      request: Anfrage
+      friday: Fr
+      saturday: Sa
+      actions: Aktionen
+      review: Bitte prüfen
+      has_account: Ja
+      invite: Einladen
+      invite_confirm: "%{name} als Helfer einladen?"
+      edit: Bearbeiten
+      empty: Keine Kontakte gefunden.
+      own_crampons:
+        "yes": Eigene
+        "no": Keine
+        unknown: Unbekannt
+    new:
+      title: Neuer Kontakt
+    edit:
+      title: Kontakt bearbeiten
+    form:
+      first_name: Vorname
+      last_name: Nachname
+      title_field: Angezeigter Name (für Firmen oder wenn Vor- und Nachname fehlen)
+      title_hint: Leer lassen, um Vor- und Nachname anzuzeigen.
+      phone: Telefon
+      email: E-Mail
+      category: Kategorie
+      own_crampons: Eigene Steigeisen
+      crampon_size: Steigeisengröße
+      notes: Hinweise
+      needs_review: Daten müssen geprüft werden
+      save: Speichern
+      delete: Kontakt löschen
+      delete_confirm: "%{name} endgültig löschen?"
   hub:
     show:
       title: Ice Cross Austria Hub
@@ -383,6 +439,7 @@ de:
       chat: Chat
       app: App
       settings: Einstellungen
+      contacts: Helfer-Kontakte
     chat_rooms:
       fields:
         name_de: Name (Deutsch)
@@ -616,6 +673,18 @@ de:
       helpers:
         name: Helfer
         hint: Helfer und Besucher einladen und ihren Zugang entziehen.
+    helpers:
+      request_status:
+        open: Offen
+        contacted: Angefragt
+        maybe: Vielleicht
+        accepted: Zugesagt
+        declined: Abgesagt
+      day_status:
+        "yes": Ja
+        "no": Nein
+        maybe: Vielleicht
+        contacted: Angefragt
     lineup:
       title: Aufstellung
       categories: Kategorien
@@ -749,6 +818,13 @@ de:
       already_done: Deine Verzichtserklärung ist bereits bestätigt.
       confirmed: "Verzichtserklärung von %{name} bestätigt."
       rejected: "Verzichtserklärung von %{name} zurückgeschickt."
+    helper_contacts:
+      created: Kontakt gespeichert.
+      saved: Kontakt gespeichert.
+      deleted: Kontakt gelöscht.
+      no_email: Dieser Kontakt hat keine E-Mail-Adresse.
+      has_account: Dieser Kontakt hat schon ein Konto.
+      invited: "%{name} wurde eingeladen."
     registrations:
       created: Fahrer angemeldet.
       saved: Gespeichert.
@@ -881,6 +957,10 @@ de:
               taken: ist für dieses Event bereits angemeldet
             category:
               wrong_event: gehört nicht zu diesem Event
+        helper_contact:
+          attributes:
+            base:
+              name_missing: braucht einen Namen (Vor- und Nachname oder einen angezeigten Namen)
         waiver_upload:
           attributes:
             file:

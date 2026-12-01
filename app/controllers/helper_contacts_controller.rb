@@ -1,0 +1,84 @@
+# Kontaktliste der Helfer. Sehen dürfen sie Admins, Subadmins mit dem Recht "Helfer" und Teamleiter.
+# Anlegen, ändern, löschen und Einladen dürfen nur Admins und Subadmins mit dem Recht "Helfer".
+class HelperContactsController < ApplicationController
+  layout :layout_for_role
+  before_action :require_contact_access
+  before_action :require_manager, except: :index
+  before_action :set_contact, only: %i[edit update destroy invite]
+
+  def index
+    @q = params[:q].to_s.strip
+    @category = params[:category].presence
+    scope = HelperContact.includes(:user).search(@q)
+    scope = scope.where(category: @category) if @category
+    @contacts = scope.ordered
+    @categories = HelperContact.where.not(category: nil).distinct.order(:category).pluck(:category)
+    @manager = manager?
+    return unless @manager
+
+    @events = Event.order(starts_at: :desc).to_a
+    @event = @events.find { |e| e.id == params[:event_id].to_i } || @events.find { |e| e.helper_participations.exists? }
+    @participations = @event ? @event.helper_participations.where(helper_contact_id: @contacts.map(&:id)).index_by(&:helper_contact_id) : {}
+  end
+
+  def new
+    @contact = HelperContact.new
+  end
+
+  def create
+    @contact = HelperContact.new(contact_params)
+    if @contact.save
+      HelperContact.link_accounts!(HelperContact.where(id: @contact.id, user_id: nil).where.not(email: nil))
+      redirect_to helper_contacts_path, notice: t("flash.helper_contacts.created")
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+  end
+
+  def update
+    if @contact.update(contact_params)
+      redirect_to helper_contacts_path, notice: t("flash.helper_contacts.saved")
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @contact.destroy!
+    redirect_to helper_contacts_path, notice: t("flash.helper_contacts.deleted"), status: :see_other
+  end
+
+  # Lädt den Kontakt als Helfer ein (nur mit E-Mail-Adresse und ohne Konto).
+  def invite
+    return redirect_to helper_contacts_path, alert: t("flash.helper_contacts.no_email") if @contact.email.blank?
+    return redirect_to helper_contacts_path, alert: t("flash.helper_contacts.has_account") if @contact.account? || User.exists?(email_address: @contact.email)
+    return redirect_to helper_contacts_path, alert: t("flash.riders.login_closed") unless Rails.configuration.x.login_open
+
+    Invitation.where(email: @contact.email, accepted_at: nil).update_all(expires_at: Time.current)
+    invitation = Invitation.create!(email: @contact.email, role: "helper", locale: "en", invited_by: current_user)
+    InvitationMailer.invite(invitation).deliver_later
+    redirect_to helper_contacts_path, notice: t("flash.helper_contacts.invited", name: @contact.name)
+  end
+
+  private
+    def layout_for_role = current_user&.team? ? "admin" : "app"
+
+    def manager? = current_user.can?(:helpers)
+
+    def require_contact_access
+      head :forbidden unless current_user&.can_view_helper_contacts?
+    end
+
+    def require_manager
+      head :forbidden unless manager?
+    end
+
+    def set_contact = @contact = HelperContact.find(params[:id])
+
+    def contact_params
+      params.expect(helper_contact: %i[title first_name last_name phone email category own_crampons crampon_size notes needs_review])
+    end
+end

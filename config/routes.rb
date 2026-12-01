@@ -34,6 +34,11 @@ Rails.application.routes.draw do
     post :test, on: :collection
   end
 
+  # Kontaktliste der Helfer (Admins, Subadmins mit Helfer-Recht, Teamleiter)
+  resources :helper_contacts, path: "helfer-kontakte" do
+    post :invite, on: :member
+  end
+
   # Besucher und Helfer
   resource :guest, controller: "guest", only: :show, path: "gast"
 

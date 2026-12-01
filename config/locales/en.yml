@@ -262,6 +262,9 @@ en:
       notifications: Notifications
       notifications_text: Get news and chat messages as a notification on your phone.
       notifications_link: Set up
+      contacts: Contacts
+      contacts_text: Phone numbers and emails of the volunteers.
+      contacts_link: Open
   invitations:
     show:
       title_generic: Welcome!
@@ -323,6 +326,59 @@ en:
       intro: Choose who belongs to this group. Team leads stay in the group.
       none: There are no accounts that could join this group yet.
       save: Save members
+  helper_contacts:
+    index:
+      title: Volunteer contacts
+      back: Back
+      count:
+        one: "1 contact"
+        other: "%{count} contacts"
+      privacy: Contains personal data. Please do not share it.
+      new: New contact
+      search: Search name, phone, email or category
+      search_button: Search
+      categories: Categories
+      all: All
+      event: Status for
+      name: Name
+      category: Category
+      phone: Phone
+      email: Email
+      account: Account
+      crampons: Crampons
+      request: Request
+      friday: Fri
+      saturday: Sat
+      actions: Actions
+      review: Please check
+      has_account: Yes
+      invite: Invite
+      invite_confirm: "Invite %{name} as a volunteer?"
+      edit: Edit
+      empty: No contacts found.
+      own_crampons:
+        "yes": Own
+        "no": None
+        unknown: Unknown
+    new:
+      title: New contact
+    edit:
+      title: Edit contact
+    form:
+      first_name: First name
+      last_name: Last name
+      title_field: Name shown (for companies or if first and last name are missing)
+      title_hint: Leave empty to show first and last name.
+      phone: Phone
+      email: Email
+      category: Category
+      own_crampons: Own crampons
+      crampon_size: Crampon size
+      notes: Notes
+      needs_review: Data needs to be checked
+      save: Save
+      delete: Delete contact
+      delete_confirm: "Delete %{name} for good?"
   hub:
     show:
       title: Ice Cross Austria Hub
@@ -383,6 +439,7 @@ en:
       chat: Chat
       app: App
       settings: Settings
+      contacts: Volunteer contacts
     chat_rooms:
       fields:
         name_de: Name (German)
@@ -616,6 +673,18 @@ en:
       helpers:
         name: Volunteers
         hint: Invite volunteers and visitors and revoke their access.
+    helpers:
+      request_status:
+        open: Open
+        contacted: Asked
+        maybe: Maybe
+        accepted: Confirmed
+        declined: Declined
+      day_status:
+        "yes": "Yes"
+        "no": "No"
+        maybe: Maybe
+        contacted: Asked
     lineup:
       title: Lineup
       categories: Categories
@@ -749,6 +818,13 @@ en:
       already_done: Your waiver is already confirmed.
       confirmed: "Waiver of %{name} confirmed."
       rejected: "Waiver of %{name} sent back."
+    helper_contacts:
+      created: Contact saved.
+      saved: Contact saved.
+      deleted: Contact deleted.
+      no_email: This contact has no email address.
+      has_account: This contact already has an account.
+      invited: "%{name} was invited."
     registrations:
       created: Rider registered.
       saved: Saved.
@@ -881,6 +957,10 @@ en:
               taken: is already registered for this event
             category:
               wrong_event: does not belong to this event
+        helper_contact:
+          attributes:
+            base:
+              name_missing: needs a name (first and last name, or a name to show)
         waiver_upload:
           attributes:
             file:

@@ -6,6 +6,7 @@ class User < ApplicationRecord
   has_many :chat_reads, dependent: :delete_all
   has_many :push_subscriptions, dependent: :destroy
   has_many :chat_memberships, dependent: :delete_all
+  has_one :helper_contact, dependent: :nullify
 
   # Eigener ATSX-Zugang von Team-Konten (Benutzername und Passwort für data.atsx.org).
   # Das Passwort liegt verschlüsselt in der Datenbank, siehe config/initializers/active_record_encryption.rb.
@@ -41,6 +42,12 @@ class User < ApplicationRecord
 
   # Darf das Konto dieses Recht nutzen? Admins dürfen alles, Subadmins nur die ausgewählten.
   def can?(permission) = staff_role? || (subadmin_role? && permissions.include?(permission.to_s))
+
+  # Teamleiter: leitet mindestens eine Chat-Gruppe.
+  def team_lead? = chat_memberships.exists?(lead: true)
+
+  # Kontaktliste der Helfer: Admins, Subadmins mit dem Recht "Helfer" und Teamleiter.
+  def can_view_helper_contacts? = can?(:helpers) || team_lead?
 
   # Wie ein Organisator im Chat: alle Kanäle lesen, Ankündigungen schreiben, Nachrichten löschen.
   def chat_organizer? = can?(:chat)
