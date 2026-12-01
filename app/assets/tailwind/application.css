@@ -58,14 +58,16 @@ summary::-webkit-details-marker { display: none; }
 .lineup[data-lineup-filter-value="pending"] tr[data-checked-in="true"],
 .lineup[data-lineup-filter-value="no-fee"] tr[data-fee="true"],
 .lineup[data-lineup-filter-value="no-waiver"] tr[data-waiver="true"],
-.lineup[data-lineup-filter-value="no-license"] tr[data-license="true"] { display: none; }
+.lineup[data-lineup-filter-value="no-license"] tr[data-license="true"],
+.lineup[data-lineup-filter-value="waiver-review"] tr[data-waiver-review="false"] { display: none; }
 
 .lineup[data-lineup-filter-value="all"] [data-chip="all"],
 .lineup[data-lineup-filter-value="checked-in"] [data-chip="checked-in"],
 .lineup[data-lineup-filter-value="pending"] [data-chip="pending"],
 .lineup[data-lineup-filter-value="no-fee"] [data-chip="no-fee"],
 .lineup[data-lineup-filter-value="no-waiver"] [data-chip="no-waiver"],
-.lineup[data-lineup-filter-value="no-license"] [data-chip="no-license"] {
+.lineup[data-lineup-filter-value="no-license"] [data-chip="no-license"],
+.lineup[data-lineup-filter-value="waiver-review"] [data-chip="waiver-review"] {
   border-color: var(--color-ink);
   background-color: var(--color-ink);
   color: #fff;
@@ -75,4 +77,5 @@ summary::-webkit-details-marker { display: none; }
 .lineup[data-lineup-filter-value="pending"] [data-chip="pending"] > span,
 .lineup[data-lineup-filter-value="no-fee"] [data-chip="no-fee"] > span,
 .lineup[data-lineup-filter-value="no-waiver"] [data-chip="no-waiver"] > span,
-.lineup[data-lineup-filter-value="no-license"] [data-chip="no-license"] > span { color: #fff; }
+.lineup[data-lineup-filter-value="no-license"] [data-chip="no-license"] > span,
+.lineup[data-lineup-filter-value="waiver-review"] [data-chip="waiver-review"] > span { color: #fff; }

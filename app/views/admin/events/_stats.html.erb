@@ -6,7 +6,8 @@
      [ "pending", s.pending, false ],
      [ "no-fee", s.total - s.fee_paid, true ],
      [ "no-waiver", s.total - s.waiver, true ],
-     [ "no-license", s.total - s.licensed, true ]
+     [ "no-license", s.total - s.licensed, true ],
+     [ "waiver-review", s.review, true ]
    ] %>
 <div id="lineup_stats" class="flex flex-wrap items-center gap-2 text-sm" role="group" aria-label="<%= t("admin.lineup.filters.label") %>">
   <% chips.each do |name, count, warn| %>

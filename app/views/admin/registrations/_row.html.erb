@@ -1,9 +1,11 @@
 <%# Eine Zeile der Aufstellung (registration:, lineup:). Wird auch per Turbo Stream ersetzt. %>
 <% rider = registration.rider %>
 <% category_param = lineup.category&.id %>
+<% upload = lineup.uploads[registration.rider_id] %>
 <tr id="<%= dom_id(registration) %>" data-lineup-target="row"
     data-checked-in="<%= registration.checked_in? %>" data-fee="<%= registration.fee_paid? %>"
     data-waiver="<%= registration.waiver_signed? %>" data-license="<%= registration.licensed? %>"
+    data-waiver-review="<%= upload&.pending? ? true : false %>"
     data-search="<%= [ rider.name, rider.nickname, rider.nation, rider.atsx_code, registration.category.name, registration.start_number ].compact.join(" ").downcase %>"
     class="border-t border-slate-100 bg-white even:bg-slate-50 data-[checked-in=true]:bg-emerald-50 data-[checked-in=true]:even:bg-emerald-50">
   <td class="px-3 py-2">
@@ -37,8 +39,23 @@
           label: t("admin.lineup.columns.fee"), size: "h-9 w-9" %>
   </td>
   <td class="px-3 py-2 text-center">
-    <%= render "admin/registrations/status", registration: registration, lineup: lineup, field: "waiver", on: registration.waiver_signed?,
-          label: t("admin.lineup.columns.waiver"), size: "h-9 w-9" %>
+    <div class="inline-flex items-center gap-1.5">
+      <% if upload&.pending? && !registration.waiver_signed? %>
+        <%= link_to admin_event_waiver_path(registration.event, upload), title: t("admin.lineup.waiver_review"), "aria-label": t("admin.lineup.waiver_review"),
+              class: "inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-amber-500 bg-amber-100 text-amber-800 hover:bg-amber-200" do %>
+          <%= app_icon :doc, "h-5 w-5" %>
+        <% end %>
+      <% else %>
+        <%= render "admin/registrations/status", registration: registration, lineup: lineup, field: "waiver", on: registration.waiver_signed?,
+              label: t("admin.lineup.columns.waiver"), size: "h-9 w-9" %>
+        <% if upload %>
+          <%= link_to admin_event_waiver_path(registration.event, upload), title: t("admin.lineup.waiver_file"), "aria-label": t("admin.lineup.waiver_file"),
+                class: "inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-ink" do %>
+            <%= app_icon :doc, "h-4 w-4" %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
   </td>
   <td class="hidden px-3 py-2 text-center tabular-nums text-slate-600 lg:table-cell"><%= registration.wr_rank || "–" %></td>
   <td class="hidden px-3 py-2 text-center tabular-nums text-slate-600 lg:table-cell"><%= registration.wc_rank || "–" %></td>

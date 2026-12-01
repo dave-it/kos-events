@@ -23,6 +23,7 @@ module AppHelper
     close: "M6 6l12 12M18 6 6 18",
     check: "M5 12.5l4.5 4.5L19 7",
     plus: "M12 5v14M5 12h14",
+    doc: "M7 3h7l4 4v14H7V3ZM14 3v4h4M10 12h5M10 16h5",
     refresh: "M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5",
     trash: "M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5",
     external: "M14 4h6v6M20 4l-9 9M18 14v5H5V6h5",

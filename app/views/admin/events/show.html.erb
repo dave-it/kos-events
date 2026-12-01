@@ -24,6 +24,10 @@
         <%= app_icon :external, "h-4 w-4" %><%= t(".public_page") %>
       <% end %>
     <% end %>
+    <%= link_to admin_event_waivers_path(@event), class: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" do %>
+      <%= app_icon :doc, "h-4 w-4" %><%= t(".waivers") %>
+      <% if (pending = lineup.pending_waivers_total).positive? %><span class="rounded-full bg-amber-500 px-2 text-xs text-white"><%= pending %></span><% end %>
+    <% end %>
     <%= link_to t(".edit"), edit_admin_event_path(@event), class: "rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" %>
     <%= button_to t(".delete"), admin_event_path(@event), method: :delete, form: { data: { turbo_confirm: t(".delete_confirm") } },
           class: "cursor-pointer rounded-lg border border-red-200 bg-white px-3 py-2 text-red-700 hover:bg-red-50" %>

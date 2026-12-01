@@ -1,0 +1,36 @@
+<% content_for :wide, true %>
+<% content_for :title, "#{t(".title")} · #{@event.name}" %>
+
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+  <%= link_to @event.name, admin_event_path(@event), class: "hover:underline" %> · <%= t(".title") %>
+</p>
+<h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+<p class="mt-2 text-sm text-slate-600"><%= t(".intro") %></p>
+
+<div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-ink text-xs font-semibold uppercase tracking-wider text-white">
+      <tr>
+        <th scope="col" class="px-4 py-3"><%= t(".rider") %></th>
+        <th scope="col" class="hidden px-4 py-3 sm:table-cell"><%= t(".uploaded") %></th>
+        <th scope="col" class="px-4 py-3"><%= t(".status") %></th>
+        <th scope="col" class="px-4 py-3"><span class="sr-only"><%= t(".open") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @uploads.each do |upload| %>
+        <tr class="border-t border-slate-100 even:bg-slate-50">
+          <td class="px-4 py-3 font-semibold"><%= upload.rider.name %></td>
+          <td class="hidden px-4 py-3 tabular-nums text-slate-600 sm:table-cell"><%= l upload.updated_at, format: :short %></td>
+          <td class="px-4 py-3">
+            <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold <%= { "pending" => "bg-amber-100 text-amber-800", "confirmed" => "bg-emerald-100 text-emerald-800", "rejected" => "bg-red-100 text-red-800" }[upload.status] %>">
+              <%= t("admin.waivers.status.#{upload.status}") %>
+            </span>
+          </td>
+          <td class="px-4 py-3 text-right"><%= link_to t(".open"), admin_event_waiver_path(@event, upload), class: "font-semibold underline underline-offset-4" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @uploads.empty? %><p class="p-8 text-center text-slate-500"><%= t(".empty") %></p><% end %>
+</div>

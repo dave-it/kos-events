@@ -3,7 +3,7 @@ require "csv"
 # Aufstellung eines Events für die Verwaltung: alle Anmeldungen oder die einer Kategorie,
 # mit Zählern und CSV-Export. Ohne Kategorie (nil) sind alle Kategorien gemeint.
 class Lineup
-  Stats = Data.define(:total, :checked_in, :fee_paid, :waiver, :licensed) do
+  Stats = Data.define(:total, :checked_in, :fee_paid, :waiver, :licensed, :review) do
     def pending = total - checked_in
   end
 
@@ -26,6 +26,13 @@ class Lineup
     end
   end
 
+  # Hochgeladene Waiver der Fahrer dieses Events, nach Fahrer-ID.
+  def uploads
+    @uploads ||= event.waiver_uploads.index_by(&:rider_id)
+  end
+
+  def pending_waivers_total = event.waiver_uploads.pending.count
+
   def counts_by_category
     @counts_by_category ||= event.registrations.group(:category_id).count
   end
@@ -35,7 +42,8 @@ class Lineup
   def stats
     regs = registrations
     Stats.new(total: regs.size, checked_in: regs.count(&:checked_in?), fee_paid: regs.count(&:fee_paid?),
-              waiver: regs.count(&:waiver_signed?), licensed: regs.count(&:licensed?))
+              waiver: regs.count(&:waiver_signed?), licensed: regs.count(&:licensed?),
+              review: regs.count { |r| uploads[r.rider_id]&.pending? })
   end
 
   # Fahrer des Events, die noch in keiner Kategorie angemeldet sind, für das Auswahlfeld.

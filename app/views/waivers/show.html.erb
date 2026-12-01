@@ -1,0 +1,63 @@
+<% content_for :title, "#{t(".title")} · #{@event.name}" %>
+<%
+  tone = { done: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30", review: "bg-amber-500/15 text-amber-200 border-amber-400/30",
+           rejected: "bg-signal/15 text-red-200 border-signal/40", open: "bg-white/5 text-white/80 border-white/15" }
+%>
+<div class="mx-auto max-w-3xl space-y-5 px-4 py-6">
+  <header>
+    <%= link_to profile_hub_path, class: "inline-flex items-center gap-1 text-sm text-white/60 hover:text-white" do %>
+      <%= app_icon :back, "h-4 w-4" %><%= t(".back") %>
+    <% end %>
+    <p class="eyebrow mt-4"><%= t(".title") %></p>
+    <h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= @event.name %></h1>
+    <p class="mt-2 text-sm text-white/60"><%= l @event.starts_at.to_date, format: :long %><%= " · #{@event.location}" if @event.location.present? %></p>
+  </header>
+
+  <section class="rounded-2xl border p-5 <%= tone[@state] %>" role="status">
+    <h2 class="font-semibold"><%= t(".state.#{@state}.title") %></h2>
+    <p class="mt-1 text-sm opacity-90"><%= t(".state.#{@state}.text") %></p>
+    <% if @state == :rejected && @upload&.note.present? %>
+      <p class="mt-3 rounded-lg bg-black/20 p-3 text-sm"><span class="font-semibold"><%= t(".note") %></span> <%= @upload.note %></p>
+    <% end %>
+  </section>
+
+  <% unless @state == :done %>
+    <section class="card">
+      <h2 class="eyebrow"><%= t(".step1") %></h2>
+      <% if @template %>
+        <p class="mt-2 text-sm text-white/70"><%= t(".step1_text", category: @registrations.map { |r| r.category.name }.to_sentence) %></p>
+        <%= link_to waiver_template_path(@event), class: "btn-ghost mt-4", target: "_blank", rel: "noopener" do %>
+          <%= app_icon :download, "h-5 w-5" %><%= t(".download") %>
+        <% end %>
+      <% else %>
+        <p class="mt-2 text-sm text-white/70"><%= t(".no_template") %></p>
+      <% end %>
+    </section>
+
+    <section class="card">
+      <h2 class="eyebrow"><%= t(".step2") %></h2>
+      <p class="mt-2 text-sm text-white/70"><%= t(".step2_text", size: number_to_human_size(WaiverUpload::MAX_SIZE)) %></p>
+      <%= form_with url: waiver_path(@event), method: :post, multipart: true, class: "mt-4 space-y-3" do %>
+        <label class="block">
+          <span class="sr-only"><%= t(".file") %></span>
+          <input type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/*"
+                 class="field file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white/15 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white">
+        </label>
+        <%= button_tag type: "submit", class: "btn-primary w-full sm:w-auto", data: { turbo_submits_with: t(".uploading") } do %>
+          <%= app_icon :send, "h-5 w-5" %><%= @upload ? t(".replace") : t(".upload") %>
+        <% end %>
+      <% end %>
+      <p class="mt-3 text-xs text-white/50"><%= t(".privacy") %></p>
+    </section>
+  <% end %>
+
+  <% if @upload %>
+    <section class="card flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h2 class="eyebrow"><%= t(".your_file") %></h2>
+        <p class="mt-2 truncate text-sm"><%= @upload.file.filename %> · <%= number_to_human_size(@upload.file.byte_size) %> · <%= l @upload.updated_at, format: :short %></p>
+      </div>
+      <%= link_to t(".view"), waiver_file_path(@event), class: "text-sm font-semibold text-signal underline underline-offset-4", target: "_blank", rel: "noopener" %>
+    </section>
+  <% end %>
+</div>

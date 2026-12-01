@@ -22,6 +22,28 @@
     </dl>
   </section>
 
+  <section class="card">
+    <h2 class="eyebrow"><%= t(".waiver_title") %></h2>
+    <% if @waiver_events.any? %>
+      <ul class="mt-3 divide-y divide-white/10">
+        <% @waiver_events.each do |event| %>
+          <% state = @waiver_states[event.id] %>
+          <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+            <div class="min-w-0">
+              <p class="font-semibold"><%= event.name %></p>
+              <p class="text-sm text-white/60"><%= l event.starts_at.to_date, format: :long %></p>
+            </div>
+            <%= link_to waiver_path(event), class: "rounded-full px-3 py-1.5 text-sm font-semibold #{state == :done ? 'bg-white text-ink' : 'border border-white/40 hover:bg-white/10'}" do %>
+              <%= t("hub.show.waiver.#{state}") %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="mt-2 text-sm text-white/60"><%= t(".waiver_none") %></p>
+    <% end %>
+  </section>
+
   <%= render "shared/install" %>
 
   <section class="card flex flex-wrap items-center justify-between gap-3">

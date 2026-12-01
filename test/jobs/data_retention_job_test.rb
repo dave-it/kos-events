@@ -19,6 +19,25 @@ class DataRetentionJobTest < ActiveJob::TestCase
     assert Invitation.exists?(invitations(:pending).id)
   end
 
+  test "löscht hochgeladene Waiver drei Jahre nach dem Event samt Datei" do
+    old_event = Event.create!(name: "Altes Rennen", starts_at: 4.years.ago, ends_at: 4.years.ago + 1.day)
+    recent_event = events(:summer)
+    make = lambda do |event, rider|
+      WaiverUpload.new(rider: rider, event: event).tap do |upload|
+        upload.file.attach(io: file_fixture("waiver.pdf").open, filename: "w.pdf", content_type: "application/pdf")
+      end.tap(&:save!)
+    end
+    old_upload = make.call(old_event, riders(:anna))
+    recent_upload = make.call(recent_event, riders(:anna))
+    blob = old_upload.file.blob
+
+    perform_enqueued_jobs { DataRetentionJob.perform_now }
+
+    assert_not WaiverUpload.exists?(old_upload.id)
+    assert_not ActiveStorage::Blob.exists?(blob.id), "Die Datei selbst wird auch gelöscht"
+    assert WaiverUpload.exists?(recent_upload.id)
+  end
+
   test "ist täglich eingeplant" do
     config = YAML.safe_load_file(Rails.root.join("config/recurring.yml"))
     assert_equal "DataRetentionJob", config.dig("production", "data_retention", "class")

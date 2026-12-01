@@ -268,6 +268,38 @@ en:
       birthday: Date of birth
       locale: Language
 
+  waivers:
+    show:
+      title: Waiver
+      back: Back to profile
+      note: "Note from the organizers:"
+      state:
+        done:
+          title: Waiver confirmed
+          text: The organizers have confirmed your waiver. Nothing more to do.
+        review:
+          title: Waiver is being checked
+          text: Thanks! The organizers will check your document shortly. You can upload a different file until then.
+        rejected:
+          title: Please upload your waiver again
+          text: The organizers could not accept your document. Please sign the form again and upload it.
+        open:
+          title: Waiver still missing
+          text: Without a signed waiver you cannot start. Download the form, sign it and upload it here.
+      step1: 1. Download the form
+      step1_text: "The form for your category (%{category}), as a PDF. Print it, sign it (parents or guardians sign for riders under 18)."
+      download: Download waiver (PDF)
+      no_template: The waiver form has not been published for this race yet. We will let you know.
+      step2: 2. Upload the signed form
+      step2_text: "A PDF or a clear photo of the signed form, up to %{size}."
+      file: Signed waiver
+      upload: Upload
+      replace: Replace file
+      uploading: Uploading …
+      privacy: Only the organizers can see your document. It is deleted three years after the event.
+      your_file: Your uploaded file
+      view: View
+
   hub:
     show:
       title: Ice Cross Austria Hub
@@ -280,8 +312,11 @@ en:
       number_open: Start number pending
       checked_in: Checked in
       check_in_open: Check-in pending
-      waiver_done: Waiver ✓
-      waiver_open: Waiver pending
+      waiver:
+        done: Waiver ✓
+        review: Waiver in review
+        rejected: Upload waiver again
+        open: Upload waiver
       not_registered: You are not registered yet.
       tiles:
         schedule: Schedule
@@ -297,6 +332,8 @@ en:
       notify_prompt_text: Get news from the organizers and chat messages as a notification on your phone.
       notify_prompt_link: Set up notifications
     profile:
+      waiver_title: Waiver
+      waiver_none: Your waiver appears here as soon as you are registered for a race.
       details: Your details
       edit: Edit
       name: Name
@@ -451,6 +488,13 @@ en:
         registration_url: Registration link (ticket shop)
         registration_deadline: Registration deadline
         atsx_event_id: ATSX event ID
+        waiver_title: Waiver forms
+        waiver_hint: "PDF forms riders download, sign and upload again. Riders in junior categories get the under-18 form, everyone gets their own language where available."
+        waiver_adult_de: Waiver form, adults (German)
+        waiver_adult_en: Waiver form, adults (English)
+        waiver_junior_de: Waiver form, under 18 (German)
+        waiver_junior_en: Waiver form, under 18 (English)
+        remove_file: remove
         info_de: Info for visitors and riders (German, Markdown)
         info_en: Info for visitors and riders (English, Markdown)
         published: Published (publicly visible)
@@ -460,6 +504,7 @@ en:
         delete_confirm: Delete event including categories and registrations?
         location_open: Location open
         public_page: Public page
+        waivers: Waivers
         delete_category: Delete
         category_name: Name (e.g. Pro Men)
         women: Women
@@ -480,6 +525,31 @@ en:
         save: Save
         remove: Remove ATSX access
         remove_confirm: Remove your ATSX username and password?
+    waivers:
+      status:
+        pending: To review
+        confirmed: Confirmed
+        rejected: Sent back
+      index:
+        title: Waivers
+        intro: Signed waivers uploaded by riders. Check each document, then confirm it or send it back.
+        rider: Rider
+        uploaded: Uploaded
+        status: Status
+        open: Open
+        empty: No waivers uploaded yet.
+      show:
+        uploaded: "uploaded %{time}"
+        reviewed_by: "checked by %{name}"
+        document: Uploaded waiver
+        no_preview: No preview for this file type. Please open the file.
+        open_file: Open file
+        check: Check document
+        check_hint: Is it the current form, signed (and by a guardian for riders under 18)?
+        confirm: Confirm waiver
+        note: Note for the rider (when sending back)
+        note_placeholder: e.g. signature missing
+        reject: Send back
     lineup:
       title: Lineup
       categories: Categories
@@ -487,6 +557,8 @@ en:
       all_riders: all riders
       atsx_event: "ATSX event %{id}"
       atsx_synced: "synced %{time}"
+      waiver_review: Check waiver
+      waiver_file: View uploaded waiver
       atsx_sync: Update ATSX data
       atsx_syncing: Syncing …
       atsx_sync_hint: Fetch registrations, licences and rankings from ATSX. Nothing is deleted.
@@ -518,6 +590,7 @@ en:
         no_fee: Fee missing
         no_waiver: Waiver missing
         no_license: Licence missing
+        waiver_review: Waiver to check
       columns:
         number: "#"
         check_in: Check-in
@@ -600,6 +673,12 @@ en:
         unknown_category: category not in this event
         no_email: no email address at ATSX
         invalid: invalid data
+    waivers:
+      uploaded: Thanks, your waiver was uploaded. The organizers will check it.
+      no_file: Please choose a file first.
+      already_done: Your waiver is already confirmed.
+      confirmed: "Waiver of %{name} confirmed."
+      rejected: "Waiver of %{name} sent back."
     registrations:
       created: Rider registered.
       saved: Saved.
@@ -685,6 +764,8 @@ en:
       rider: Rider
       registration: Registration
     attributes:
+      waiver_upload:
+        file: File
       event:
         name: Name
         starts_at: Start
@@ -710,12 +791,30 @@ en:
           attributes:
             ends_at:
               after_start: must be after the start
+            waiver_adult_de:
+              wrong_type: must be a PDF
+              too_large: is too large (maximum 10 MB)
+            waiver_adult_en:
+              wrong_type: must be a PDF
+              too_large: is too large (maximum 10 MB)
+            waiver_junior_de:
+              wrong_type: must be a PDF
+              too_large: is too large (maximum 10 MB)
+            waiver_junior_en:
+              wrong_type: must be a PDF
+              too_large: is too large (maximum 10 MB)
         registration:
           attributes:
             rider_id:
               taken: is already registered for this event
             category:
               wrong_event: does not belong to this event
+        waiver_upload:
+          attributes:
+            file:
+              blank: must be selected
+              too_large: is too large (maximum 10 MB)
+              wrong_type: must be a PDF or an image (JPG, PNG, WebP, HEIC)
         category:
           restrict_dependent_destroy:
             has_many: "Category still has registrations."

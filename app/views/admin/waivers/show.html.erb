@@ -1,0 +1,49 @@
+<% content_for :wide, true %>
+<% content_for :title, "#{@upload.rider.name} · #{t("admin.waivers.index.title")}" %>
+
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+  <%= link_to @event.name, admin_event_path(@event), class: "hover:underline" %> ·
+  <%= link_to t("admin.waivers.index.title"), admin_event_waivers_path(@event), class: "hover:underline" %>
+</p>
+<h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= @upload.rider.name %></h1>
+<p class="mt-2 text-sm text-slate-600">
+  <%= @registrations.map { |r| r.category.name }.to_sentence %> · <%= t(".uploaded", time: l(@upload.updated_at, format: :short)) %>
+  · <span class="font-semibold"><%= t("admin.waivers.status.#{@upload.status}") %></span>
+  <% if @upload.reviewed_by %>· <%= t(".reviewed_by", name: @upload.reviewed_by.display_name) %><% end %>
+</p>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+  <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <% file_url = file_admin_event_waiver_path(@event, @upload) %>
+    <% if @upload.inline? && @upload.file.content_type == "application/pdf" %>
+      <iframe src="<%= file_url %>" title="<%= t(".document") %>" class="h-[75vh] w-full"></iframe>
+    <% elsif @upload.inline? %>
+      <img src="<%= file_url %>" alt="<%= t(".document") %>" class="mx-auto max-h-[75vh] w-auto">
+    <% else %>
+      <p class="p-10 text-center text-slate-600"><%= t(".no_preview") %></p>
+    <% end %>
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 text-sm">
+      <span class="truncate text-slate-600"><%= @upload.file.filename %> · <%= number_to_human_size(@upload.file.byte_size) %></span>
+      <%= link_to t(".open_file"), file_url, target: "_blank", rel: "noopener", class: "font-semibold underline underline-offset-4" %>
+    </div>
+  </section>
+
+  <aside class="space-y-4">
+    <% if @upload.pending? || @upload.rejected? || @upload.confirmed? %>
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="font-semibold"><%= t(".check") %></h2>
+        <p class="mt-1 text-sm text-slate-600"><%= t(".check_hint") %></p>
+        <% unless @upload.confirmed? %>
+          <%= button_to t(".confirm"), confirm_admin_event_waiver_path(@event, @upload), method: :patch,
+                class: "mt-4 w-full cursor-pointer rounded-lg bg-emerald-600 px-4 py-2.5 font-semibold text-white hover:bg-emerald-700" %>
+        <% end %>
+        <%= form_with url: reject_admin_event_waiver_path(@event, @upload), method: :patch, class: "mt-4 space-y-2" do %>
+          <label class="text-sm font-semibold text-slate-700" for="note"><%= t(".note") %></label>
+          <textarea id="note" name="note" rows="3" maxlength="500" placeholder="<%= t(".note_placeholder") %>"
+                    class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"><%= @upload.note %></textarea>
+          <%= button_tag t(".reject"), type: "submit", class: "w-full cursor-pointer rounded-lg border border-red-300 bg-white px-4 py-2.5 font-semibold text-red-700 hover:bg-red-50" %>
+        <% end %>
+      </section>
+    <% end %>
+  </aside>
+</div>

@@ -25,7 +25,7 @@
               <li class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-semibold"><%= reg.category.name %> · <%= reg.start_number ? t(".number", number: reg.start_number) : t(".number_open") %></span>
                 <span class="flex gap-2 text-xs font-semibold">
-                  <span class="rounded-full px-2.5 py-1 <%= reg.waiver_signed? ? 'bg-white text-ink' : 'border border-white/60' %>"><%= reg.waiver_signed? ? t(".waiver_done") : t(".waiver_open") %></span>
+                  <%= link_to waiver_path(reg.event_id), class: "rounded-full px-2.5 py-1 #{@waiver_state == :done ? 'bg-white text-ink' : 'border border-white/60 hover:bg-white/10'}" do %><%= t(".waiver.#{@waiver_state}") %><% end %>
                   <span class="rounded-full px-2.5 py-1 <%= reg.checked_in? ? 'bg-white text-ink' : 'border border-white/60' %>"><%= reg.checked_in? ? t(".checked_in") : t(".check_in_open") %></span>
                 </span>
               </li>

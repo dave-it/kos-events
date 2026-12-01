@@ -34,6 +34,7 @@ module Admin
     end
 
     def update
+      Event::WAIVER_TEMPLATES.each { |name| @event.public_send(name).purge if params["remove_#{name}"] == "1" }
       if @event.update(event_params)
         redirect_to admin_event_path(@event), notice: t("flash.events.saved")
       else
@@ -50,7 +51,7 @@ module Admin
       def set_event = @event = Event.find(params[:id])
 
       def event_params
-        params.expect(event: %i[name location description starts_at ends_at published info_de info_en registration_url registration_deadline atsx_event_id])
+        params.expect(event: %i[name location description starts_at ends_at published info_de info_en registration_url registration_deadline atsx_event_id] + Event::WAIVER_TEMPLATES)
       end
   end
 end

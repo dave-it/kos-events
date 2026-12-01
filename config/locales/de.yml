@@ -268,6 +268,38 @@ de:
       birthday: Geburtstag
       locale: Sprache
 
+  waivers:
+    show:
+      title: Verzichtserklärung
+      back: Zurück zum Profil
+      note: "Hinweis der Organisatoren:"
+      state:
+        done:
+          title: Verzichtserklärung bestätigt
+          text: Die Organisatoren haben deine Verzichtserklärung bestätigt. Du musst nichts mehr tun.
+        review:
+          title: Verzichtserklärung wird geprüft
+          text: Danke! Die Organisatoren prüfen dein Dokument in Kürze. Bis dahin kannst du eine andere Datei hochladen.
+        rejected:
+          title: Bitte lade deine Verzichtserklärung neu hoch
+          text: Die Organisatoren konnten dein Dokument nicht annehmen. Bitte unterschreibe das Formular erneut und lade es hoch.
+        open:
+          title: Verzichtserklärung fehlt noch
+          text: Ohne unterschriebene Verzichtserklärung kannst du nicht starten. Lade das Formular herunter, unterschreibe es und lade es hier hoch.
+      step1: 1. Formular herunterladen
+      step1_text: "Das Formular für deine Kategorie (%{category}) als PDF. Ausdrucken und unterschreiben (bei Fahrern unter 18 Jahren unterschreiben die Eltern oder Erziehungsberechtigten)."
+      download: Verzichtserklärung herunterladen (PDF)
+      no_template: Das Formular für dieses Rennen ist noch nicht veröffentlicht. Wir melden uns.
+      step2: 2. Unterschriebenes Formular hochladen
+      step2_text: "Ein PDF oder ein gut lesbares Foto des unterschriebenen Formulars, bis %{size}."
+      file: Unterschriebene Verzichtserklärung
+      upload: Hochladen
+      replace: Datei ersetzen
+      uploading: Lade hoch …
+      privacy: Nur die Organisatoren sehen dein Dokument. Es wird drei Jahre nach dem Event gelöscht.
+      your_file: Deine hochgeladene Datei
+      view: Ansehen
+
   hub:
     show:
       title: Ice Cross Austria Hub
@@ -280,8 +312,11 @@ de:
       number_open: Startnummer offen
       checked_in: Eingecheckt
       check_in_open: Check-in offen
-      waiver_done: Verzichtserklärung ✓
-      waiver_open: Verzichtserklärung offen
+      waiver:
+        done: Verzichtserklärung ✓
+        review: Verzichtserklärung wird geprüft
+        rejected: Verzichtserklärung neu hochladen
+        open: Verzichtserklärung hochladen
       not_registered: Du bist noch nicht angemeldet.
       tiles:
         schedule: Zeitplan
@@ -297,6 +332,8 @@ de:
       notify_prompt_text: Erhalte Neuigkeiten der Organisatoren und Chat-Nachrichten als Benachrichtigung aufs Handy.
       notify_prompt_link: Benachrichtigungen einrichten
     profile:
+      waiver_title: Verzichtserklärung
+      waiver_none: Deine Verzichtserklärung erscheint hier, sobald du für ein Rennen angemeldet bist.
       details: Deine Daten
       edit: Bearbeiten
       name: Name
@@ -451,6 +488,13 @@ de:
         registration_url: Anmelde-Link (Ticketshop)
         registration_deadline: Anmeldeschluss
         atsx_event_id: ATSX-Event-ID
+        waiver_title: Formulare zur Verzichtserklärung
+        waiver_hint: "PDF-Formulare, die Fahrer herunterladen, unterschreiben und wieder hochladen. Fahrer in Junioren-Kategorien bekommen das Formular für unter 18, jeder die eigene Sprache, soweit vorhanden."
+        waiver_adult_de: Formular Verzichtserklärung, Erwachsene (Deutsch)
+        waiver_adult_en: Formular Verzichtserklärung, Erwachsene (Englisch)
+        waiver_junior_de: Formular Verzichtserklärung, unter 18 (Deutsch)
+        waiver_junior_en: Formular Verzichtserklärung, unter 18 (Englisch)
+        remove_file: entfernen
         info_de: Infos für Besucher und Fahrer (Deutsch, Markdown)
         info_en: Infos für Besucher und Fahrer (Englisch, Markdown)
         published: Veröffentlicht (öffentlich sichtbar)
@@ -460,6 +504,7 @@ de:
         delete_confirm: Event samt Kategorien und Anmeldungen löschen?
         location_open: Ort offen
         public_page: Öffentliche Seite
+        waivers: Verzichtserklärungen
         delete_category: Löschen
         category_name: Name (z. B. Pro Men)
         women: Frauen
@@ -480,6 +525,31 @@ de:
         save: Speichern
         remove: ATSX-Zugang entfernen
         remove_confirm: ATSX-Benutzername und -Passwort entfernen?
+    waivers:
+      status:
+        pending: Zu prüfen
+        confirmed: Bestätigt
+        rejected: Zurückgeschickt
+      index:
+        title: Verzichtserklärungen
+        intro: Von Fahrern hochgeladene, unterschriebene Verzichtserklärungen. Jedes Dokument prüfen, dann bestätigen oder zurückschicken.
+        rider: Fahrer
+        uploaded: Hochgeladen
+        status: Status
+        open: Öffnen
+        empty: Noch keine Verzichtserklärungen hochgeladen.
+      show:
+        uploaded: "hochgeladen %{time}"
+        reviewed_by: "geprüft von %{name}"
+        document: Hochgeladene Verzichtserklärung
+        no_preview: Für diesen Dateityp gibt es keine Vorschau. Bitte die Datei öffnen.
+        open_file: Datei öffnen
+        check: Dokument prüfen
+        check_hint: Ist es das aktuelle Formular, unterschrieben (bei Fahrern unter 18 von den Eltern)?
+        confirm: Verzichtserklärung bestätigen
+        note: Hinweis an den Fahrer (beim Zurückschicken)
+        note_placeholder: z. B. Unterschrift fehlt
+        reject: Zurückschicken
     lineup:
       title: Aufstellung
       categories: Kategorien
@@ -487,6 +557,8 @@ de:
       all_riders: alle Fahrer
       atsx_event: "ATSX-Event %{id}"
       atsx_synced: "abgeglichen %{time}"
+      waiver_review: Verzichtserklärung prüfen
+      waiver_file: Hochgeladene Verzichtserklärung ansehen
       atsx_sync: ATSX-Daten aktualisieren
       atsx_syncing: Gleiche ab …
       atsx_sync_hint: Anmeldungen, Lizenzen und Ranglisten von ATSX holen. Es wird nichts gelöscht.
@@ -518,6 +590,7 @@ de:
         no_fee: Gebühr offen
         no_waiver: Verzicht fehlt
         no_license: Lizenz fehlt
+        waiver_review: Verzicht prüfen
       columns:
         number: "#"
         check_in: Check-in
@@ -600,6 +673,12 @@ de:
         unknown_category: Kategorie gibt es in diesem Event nicht
         no_email: keine E-Mail-Adresse bei ATSX
         invalid: ungültige Daten
+    waivers:
+      uploaded: Danke, deine Verzichtserklärung wurde hochgeladen. Die Organisatoren prüfen sie.
+      no_file: Bitte wähle zuerst eine Datei aus.
+      already_done: Deine Verzichtserklärung ist bereits bestätigt.
+      confirmed: "Verzichtserklärung von %{name} bestätigt."
+      rejected: "Verzichtserklärung von %{name} zurückgeschickt."
     registrations:
       created: Fahrer angemeldet.
       saved: Gespeichert.
@@ -685,6 +764,8 @@ de:
       rider: Fahrer
       registration: Anmeldung
     attributes:
+      waiver_upload:
+        file: Datei
       event:
         name: Name
         starts_at: Beginn
@@ -710,12 +791,30 @@ de:
           attributes:
             ends_at:
               after_start: muss nach dem Beginn liegen
+            waiver_adult_de:
+              wrong_type: muss ein PDF sein
+              too_large: ist zu groß (höchstens 10 MB)
+            waiver_adult_en:
+              wrong_type: muss ein PDF sein
+              too_large: ist zu groß (höchstens 10 MB)
+            waiver_junior_de:
+              wrong_type: muss ein PDF sein
+              too_large: ist zu groß (höchstens 10 MB)
+            waiver_junior_en:
+              wrong_type: muss ein PDF sein
+              too_large: ist zu groß (höchstens 10 MB)
         registration:
           attributes:
             rider_id:
               taken: ist für dieses Event bereits angemeldet
             category:
               wrong_event: gehört nicht zu diesem Event
+        waiver_upload:
+          attributes:
+            file:
+              blank: muss ausgewählt werden
+              too_large: ist zu groß (höchstens 10 MB)
+              wrong_type: muss ein PDF oder ein Bild sein (JPG, PNG, WebP, HEIC)
         category:
           restrict_dependent_destroy:
             has_many: "Kategorie hat noch Anmeldungen."

@@ -14,6 +14,12 @@ Rails.application.routes.draw do
     get :profile
   end
 
+  # Verzichtserklärung (Waiver): Vorlage laden, unterschrieben hochladen
+  get "waivers/:event_id" => "waivers#show", as: :waiver
+  post "waivers/:event_id" => "waivers#create"
+  get "waivers/:event_id/template" => "waivers#template", as: :waiver_template
+  get "waivers/:event_id/file" => "waivers#file", as: :waiver_file
+
   # App-Bereich für Fahrer und Organisatoren: Infos & Fragen, Chat
   get "info" => "info#show", as: :info
   resources :chat_rooms, path: "chat", only: %i[index show] do
@@ -41,6 +47,13 @@ Rails.application.routes.draw do
     resources :pages, except: :show
     resources :events do
       resource :atsx_sync, only: :create
+      resources :waivers, only: %i[index show] do
+        member do
+          get :file
+          patch :confirm
+          patch :reject
+        end
+      end
       resources :categories, only: %i[create destroy]
       resources :registrations, only: %i[create update destroy] do
         patch :check_in, on: :member

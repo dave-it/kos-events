@@ -656,10 +656,10 @@
 
     ## Anmeldungen zu Rennen, Zeiten und Ergebnisse
 
-    - **Daten:** Kategorie, Startnummer, Zeiten, Heats, Platzierungen, Punkte, Check-in, Verzichtserklärung
+    - **Daten:** Kategorie, Startnummer, Zeiten, Heats, Platzierungen, Punkte, Check-in, Verzichtserklärung (Status und die von dir hochgeladene, unterschriebene Datei als PDF oder Foto; bei Fahrern unter 18 mit der Unterschrift der Erziehungsberechtigten)
     - **Zweck und Rechtsgrundlage:** Durchführung des Wettbewerbs (Art. 6 Abs. 1 lit. b DSGVO); Veröffentlichung der Ergebnisse und Dokumentation der Sportgeschichte (berechtigtes Interesse, lit. f)
     - **Veröffentlichung:** Ergebnisse mit Name und Nation sind im Internet für alle abrufbar.
-    - **Speicherdauer:** Ergebnisse bewahren wir dauerhaft auf, solange du nicht wirksam widersprichst. Nachweise wie Verzichtserklärungen bewahren wir auf, solange daraus Ansprüche geltend gemacht werden können.
+    - **Speicherdauer:** Ergebnisse bewahren wir dauerhaft auf, solange du nicht wirksam widersprichst. Hochgeladene Verzichtserklärungen sehen nur die Organisatoren; wir löschen sie drei Jahre nach dem Event (Durchsetzung und Abwehr von Ansprüchen, Art. 6 Abs. 1 lit. f DSGVO).
 
     ## Minderjährige
 
@@ -725,7 +725,7 @@
 
     ## Sicherheit und Sicherungskopien
 
-    Die Verbindung ist verschlüsselt, Passwörter werden nicht im Klartext gespeichert, und Zugriff haben nur berechtigte Personen. Wir sichern die Datenbank täglich und vor Aktualisierungen. Diese Kopien werden nach 30 Tagen gelöscht.
+    Die Verbindung ist verschlüsselt, Passwörter werden nicht im Klartext gespeichert, und Zugriff haben nur berechtigte Personen. Wir sichern die Datenbank und die hochgeladenen Dateien täglich, die Datenbank zusätzlich vor Aktualisierungen. Diese Kopien werden nach 30 Tagen gelöscht.
 
     ## Keine automatisierten Entscheidungen
 
@@ -786,10 +786,10 @@
 
     ## Race registrations, times and results
 
-    - **Data:** category, start number, times, heats, placings, points, check-in, waiver
+    - **Data:** category, start number, times, heats, placings, points, check-in, waiver (status and the signed file you upload as PDF or photo; for riders under 18 with the signature of the legal guardians)
     - **Purpose and legal basis:** running the competition (Art. 6(1)(b) GDPR); publishing results and documenting the history of the sport (legitimate interest, f)
     - **Publication:** results with name and nation are available to everyone on the internet.
-    - **Retention:** results are kept permanently unless you validly object. Records such as waivers are kept as long as claims may be based on them.
+    - **Retention:** results are kept permanently unless you validly object. Uploaded waivers are visible to the organizers only; we delete them three years after the event (enforcing and defending claims, Art. 6(1)(f) GDPR).
 
     ## Minors
 
@@ -855,7 +855,7 @@
 
     ## Security and backups
 
-    The connection is encrypted, passwords are not stored in plain text and only authorized persons have access. We back up the database daily and before updates. These copies are deleted after 30 days.
+    The connection is encrypted, passwords are not stored in plain text and only authorized persons have access. We back up the database and the uploaded files daily, and the database additionally before updates. These copies are deleted after 30 days.
 
     ## No automated decisions
 

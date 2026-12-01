@@ -8,11 +8,16 @@ class HubController < ApplicationController
     @registrations = @rider.registrations.includes(:event, :category).joins(:event).order("events.starts_at DESC").to_a
     @next_event = Event.published.upcoming.first
     @next_registrations = @registrations.select { |r| r.event_id == @next_event&.id }
+    @waiver_state = WaiverStatus.for(@rider, @next_event, registrations: @next_registrations) if @next_registrations.any?
     @announcements = ChatMessage.joins(:chat_room).merge(ChatRoom.readable_by(current_user).where(organizers_only: true))
                                 .includes(:chat_room, user: :rider).order(id: :desc).limit(3)
   end
 
   def profile
+    # Waiver für kommende Events, bei denen der Fahrer angemeldet ist.
+    @waiver_events = Event.published.where(id: @rider.registrations.select(:event_id))
+                          .where("COALESCE(ends_at, starts_at) >= ?", Time.current.beginning_of_day).order(:starts_at).to_a
+    @waiver_states = @waiver_events.to_h { |event| [ event.id, WaiverStatus.for(@rider, event) ] }
   end
 
   def edit

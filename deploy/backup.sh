@@ -28,15 +28,35 @@ for versuch in 1 2 3; do
   sleep 60
 done
 
+# Datenbank: Rohdatei komprimieren und prüfen.
+db_ok=0
 if [ "$ok" = 1 ] && gzip -c "$RAW" > "$DIR/$NAME" && gzip -t "$DIR/$NAME"; then
+  db_ok=1
   log "OK $NAME $(wc -c < "$DIR/$NAME") Bytes"
-  rm -f "$DIR/.laufend.sql" "$DIR/LETZTER-FEHLER"
-  find "$DIR" -maxdepth 1 -type f -name '*.sql.gz' -mtime +29 -delete
+else
+  rm -f "$DIR/$NAME"
+  log "FEHLER: keine Datenbanksicherung erstellt"
+fi
+rm -f "$RAW"
+
+# Hochgeladene Dateien (z. B. Verzichtserklärungen) liegen im Volume "storage" des Web-Containers.
+STORE_NAME="dateien-$(date +%F-%H%M).tar.gz"
+files_ok=0
+if timeout 300 docker compose exec -T web tar -czf - -C /rails storage > "$DIR/$STORE_NAME" 2>> "$LOG" && gzip -t "$DIR/$STORE_NAME"; then
+  files_ok=1
+  log "OK $STORE_NAME $(wc -c < "$DIR/$STORE_NAME") Bytes"
+else
+  rm -f "$DIR/$STORE_NAME"
+  log "FEHLER: Dateien nicht gesichert"
+fi
+
+# Alte Sicherungen werden nur nach einem vollständig erfolgreichen Lauf gelöscht.
+if [ "$db_ok" = 1 ] && [ "$files_ok" = 1 ]; then
+  rm -f "$DIR/LETZTER-FEHLER"
+  find "$DIR" -maxdepth 1 -type f \( -name '*.sql.gz' -o -name 'dateien-*.tar.gz' \) -mtime +29 -delete
   status=0
 else
-  log "FEHLER: keine Sicherung erstellt"
   date '+%F %T Sicherung fehlgeschlagen, siehe backup.log' > "$DIR/LETZTER-FEHLER"
-  rm -f "$DIR/.laufend.sql"
   status=1
 fi
 

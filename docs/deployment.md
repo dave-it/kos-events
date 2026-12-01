@@ -88,6 +88,8 @@ Geräte nicht mehr, jeder müsste Push neu einschalten. `.env` gehört in den Pa
 - Täglich 03:17 UTC per cron (Benutzer `deploy`): `~/kos-events/backup.sh` (Quelle: `deploy/backup.sh`).
 - Zusätzlich vor jedem Deploy (`vor-<commit>.sql.gz`).
 - Ablage: `~/kos-events/backups/`, Protokoll `backup.log`. Nach 30 Tagen wird gelöscht.
+- Neben der Datenbank (`taeglich-*.sql.gz`) wird das Volume `storage` mit den hochgeladenen Dateien (Verzichtserklärungen)
+  gesichert: `dateien-*.tar.gz`. Alte Sicherungen werden nur nach einem Lauf gelöscht, bei dem beides geklappt hat.
 - Schlägt ein Lauf fehl, liegt dort die Datei `LETZTER-FEHLER`.
 - **Die Sicherungen liegen auf demselben Server.** Gegen einen Serverausfall hilft nur eine Kopie anderswo.
   `.env` (mit Master-Key und Datenbank-Passwort) ist nicht enthalten und gehört in den Passwortmanager.
@@ -104,3 +106,16 @@ Eintrag in `crontab -e`:
     docker compose exec -T db createdb -U kos_events kos_events_production
     gunzip -c backups/<datei>.sql.gz | docker compose exec -T db psql -v ON_ERROR_STOP=1 -q -U kos_events -d kos_events_production
     docker compose start web
+
+Hochgeladene Dateien zurückspielen (ersetzt den Inhalt von `storage`):
+
+    docker compose exec -T web sh -c 'rm -rf /rails/storage/*'
+    docker compose exec -T web tar -xzf - -C /rails < backups/dateien-<datum>.tar.gz
+
+## Uploads (Verzichtserklärungen)
+- Fahrer laden unterschriebene Waiver als PDF oder Foto hoch (bis 10 MB). Die Dateien liegen im Volume `storage` des Web-Containers
+  und werden nur über geprüfte Aktionen ausgeliefert (Fahrer: eigene Datei, Team: alle).
+- nginx muss größere Uploads durchlassen: `client_max_body_size 12m;` im Server-Block von ice-cross.at
+  (steht in `deploy/nginx/ice-cross.at.conf`), danach `sudo nginx -t && sudo systemctl reload nginx`.
+- Aufbewahrung: drei Jahre nach dem Event, dann löscht `DataRetentionJob` die Datei (siehe Datenschutzerklärung).
+- Die Formulare (Erwachsene und unter 18, Deutsch und Englisch) werden pro Event im Event-Formular hochgeladen.
