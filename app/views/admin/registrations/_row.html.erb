@@ -1,0 +1,54 @@
+<%# Eine Zeile der Aufstellung (registration:, lineup:). Wird auch per Turbo Stream ersetzt. %>
+<% rider = registration.rider %>
+<% category_param = lineup.category&.id %>
+<tr id="<%= dom_id(registration) %>" data-lineup-target="row"
+    data-checked-in="<%= registration.checked_in? %>" data-fee="<%= registration.fee_paid? %>"
+    data-waiver="<%= registration.waiver_signed? %>" data-license="<%= registration.licensed? %>"
+    data-search="<%= [ rider.name, rider.nickname, rider.nation, rider.atsx_code, registration.category.name, registration.start_number ].compact.join(" ").downcase %>"
+    class="border-t border-slate-100 bg-white even:bg-slate-50 data-[checked-in=true]:bg-emerald-50 data-[checked-in=true]:even:bg-emerald-50">
+  <td class="px-3 py-2">
+    <%= form_with model: [ :admin, registration.event, registration ], data: { controller: "autosubmit" }, class: "contents" do |f| %>
+      <%= hidden_field_tag :category, category_param, id: nil %>
+      <%= f.number_field :start_number, min: 1, inputmode: "numeric", "aria-label": t("admin.lineup.columns.number"),
+            data: { action: "change->autosubmit#submit" },
+            class: "w-[4.5rem] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-center font-semibold tabular-nums focus:border-ink focus:outline-none" %>
+    <% end %>
+  </td>
+  <td class="px-2 py-2 text-center">
+    <%= render "admin/registrations/status", registration: registration, lineup: lineup, field: "checked_in", on: registration.checked_in?,
+          label: t("admin.lineup.columns.check_in"), size: "h-10 w-10" %>
+  </td>
+  <td class="px-3 py-2">
+    <span><%= rider.firstname %></span> <span class="font-semibold uppercase"><%= rider.lastname %></span>
+    <% if rider.nickname.present? %><span class="text-slate-500">“<%= rider.nickname %>”</span><% end %>
+  </td>
+  <% if lineup.all? %><td class="hidden px-3 py-2 text-slate-600 md:table-cell"><%= registration.category.name %></td><% end %>
+  <td class="px-3 py-2 font-mono text-xs"><%= rider.nation %></td>
+  <td class="px-3 py-2 text-center">
+    <% if registration.atsx_season_license? %>
+      <span class="inline-flex items-center rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-800"><%= t("admin.lineup.season") %></span>
+    <% else %>
+      <%= render "admin/registrations/status", registration: registration, lineup: lineup, field: "license", on: registration.atsx_event_license?,
+            label: t("admin.lineup.columns.atsx"), size: "h-9 w-9" %>
+    <% end %>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <%= render "admin/registrations/status", registration: registration, lineup: lineup, field: "fee", on: registration.fee_paid?,
+          label: t("admin.lineup.columns.fee"), size: "h-9 w-9" %>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <%= render "admin/registrations/status", registration: registration, lineup: lineup, field: "waiver", on: registration.waiver_signed?,
+          label: t("admin.lineup.columns.waiver"), size: "h-9 w-9" %>
+  </td>
+  <td class="hidden px-3 py-2 text-center tabular-nums text-slate-600 lg:table-cell"><%= registration.wr_rank || "–" %></td>
+  <td class="hidden px-3 py-2 text-center tabular-nums text-slate-600 lg:table-cell"><%= registration.wc_rank || "–" %></td>
+  <td class="hidden px-3 py-2 font-mono text-xs text-slate-600 xl:table-cell"><%= rider.atsx_code.presence || "–" %></td>
+  <td class="px-3 py-2 text-right">
+    <%= button_to admin_event_registration_path(registration.event, registration, category: category_param), method: :delete,
+          form: { data: { turbo_confirm: t("admin.lineup.remove_confirm", name: rider.name) } },
+          class: "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700",
+          title: t("admin.lineup.remove"), "aria-label": t("admin.lineup.remove") do %>
+      <%= app_icon :trash, "h-5 w-5" %>
+    <% end %>
+  </td>
+</tr>

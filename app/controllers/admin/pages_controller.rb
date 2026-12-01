@@ -1,6 +1,5 @@
 module Admin
-  class PagesController < ApplicationController
-    before_action :require_staff
+  class PagesController < BaseController
     before_action :set_page, only: %i[edit update destroy]
 
     def index

@@ -316,6 +316,7 @@ en:
       users: Access
       chat: Chat
       app: App
+      settings: Settings
     chat_rooms:
       fields:
         name_de: Name (German)
@@ -436,6 +437,7 @@ en:
         description: Description
         registration_url: Registration link (ticket shop)
         registration_deadline: Registration deadline
+        atsx_event_id: ATSX event ID
         info_de: Info for visitors and riders (German, Markdown)
         info_en: Info for visitors and riders (English, Markdown)
         published: Published (publicly visible)
@@ -444,20 +446,80 @@ en:
         delete: Delete
         delete_confirm: Delete event including categories and registrations?
         location_open: Location open
-        delete_category: Delete category
-        number_short: No.
-        ok: OK
-        checked_in: Checked in ✓
-        check_in: Check in
-        remove: Remove
-        register_prompt: Register rider …
-        register: Register
-        add_category: Add category
+        public_page: Public page
+        delete_category: Delete
         category_name: Name (e.g. Pro Men)
         women: Women
         juniors: Juniors
         add: Add
-        all_events: All events
+    settings:
+      show:
+        title: Settings
+        account: "Signed in as %{email}"
+        atsx_title: ATSX access
+        atsx_hint: Your personal login for data.atsx.org. It is needed for the upcoming sync of lineups and results with ATSX and is stored for your account only.
+        status_saved: Saved
+        status_missing: Not set up
+        atsx_username: ATSX username
+        atsx_password: ATSX password
+        password_keep: "•••••••• (saved, leave empty to keep)"
+        password_hint: The password is stored encrypted and is never shown again.
+        save: Save
+        remove: Remove ATSX access
+        remove_confirm: Remove your ATSX username and password?
+    lineup:
+      title: Lineup
+      categories: Categories
+      all: All
+      all_riders: all riders
+      atsx_event: "ATSX event %{id}"
+      atsx_synced: "synced %{time}"
+      atsx_sync: Update ATSX data
+      atsx_syncing: Syncing …
+      atsx_sync_hint: Fetch registrations, licences and rankings from ATSX. Nothing is deleted.
+      search_label: Search riders
+      search_placeholder: Search by name, nation, code or number …
+      add_rider: Add rider
+      need_category: Create a category first (see "Manage categories" below).
+      rider: Rider
+      rider_prompt: Choose a rider …
+      category: Category
+      register: Register
+      new_rider: New rider
+      check_in_all: Check in all
+      check_in_all_confirm: "Check in all riders (%{target}) who are not checked in yet?"
+      export: Export CSV
+      manage_categories: Manage categories
+      empty: No riders registered yet.
+      no_match: No riders match.
+      remove: Remove
+      remove_confirm: "Remove %{name} from the lineup?"
+      season: Season
+      "yes": "yes"
+      "no": "no"
+      filters:
+        label: Quick filters
+        all: Registered
+        checked_in: Checked in
+        pending: Not checked in
+        no_fee: Fee missing
+        no_waiver: Waiver missing
+        no_license: Licence missing
+      columns:
+        number: "#"
+        check_in: Check-in
+        name: Name
+        category: Category
+        nation: Nation
+        atsx: ATSX
+        fee: Fee
+        waiver: Waiver
+        wr: WR
+        wc: WC
+        code: Code
+    layout:
+      title: Ice Cross Austria Hub – Admin
+      badge: Admin
 
   helpers:
     submit:
@@ -506,11 +568,30 @@ en:
       created: Category created.
       deleted: Category deleted.
       has_registrations: Category still has registrations.
+    settings:
+      atsx_saved: ATSX access saved.
+      atsx_removed: ATSX access removed.
+    atsx:
+      done: "ATSX synced: %{created} new registrations, %{updated} updated, %{riders} new riders, %{skipped} skipped."
+      skipped: "Skipped:"
+      more: "… and %{count} more."
+      need_login: Set up your ATSX username and password first.
+      need_event: Enter the ATSX event ID for this event first.
+      auth_failed: ATSX rejected the login. Please check your username and password.
+      not_found: "ATSX does not know event %{id}. Please check the ATSX event ID."
+      unreachable: ATSX could not be reached. Please try again in a moment.
+      error: ATSX answered with an unexpected response. Please try again later.
+      reasons:
+        unknown_category: category not in this event
+        no_email: no email address at ATSX
+        invalid: invalid data
     registrations:
       created: Rider registered.
-      number_saved: Start number saved.
-      checked_in: Checked in.
-      check_in_undone: Check-in undone.
+      saved: Saved.
+      not_changeable: This value cannot be changed here.
+      checked_in_all:
+        one: "%{count} rider checked in."
+        other: "%{count} riders checked in."
       removed: Registration removed.
 
   invitation_mailer:

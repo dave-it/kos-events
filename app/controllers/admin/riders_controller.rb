@@ -1,6 +1,5 @@
 module Admin
-  class RidersController < ApplicationController
-    before_action :require_staff
+  class RidersController < BaseController
     before_action :set_rider, only: %i[show invite]
 
     def index

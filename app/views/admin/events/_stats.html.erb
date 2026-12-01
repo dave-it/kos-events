@@ -1,0 +1,19 @@
+<%# Zähler und Schnellfilter der Aufstellung (lineup:). Die Auswahl steuert lineup_controller.js über CSS. %>
+<% s = lineup.stats %>
+<% chips = [
+     [ "all", s.total, false ],
+     [ "checked-in", s.checked_in, false ],
+     [ "pending", s.pending, false ],
+     [ "no-fee", s.total - s.fee_paid, true ],
+     [ "no-waiver", s.total - s.waiver, true ],
+     [ "no-license", s.total - s.licensed, true ]
+   ] %>
+<div id="lineup_stats" class="flex flex-wrap items-center gap-2 text-sm" role="group" aria-label="<%= t("admin.lineup.filters.label") %>">
+  <% chips.each do |name, count, warn| %>
+    <button type="button" data-chip="<%= name %>" data-action="lineup#filter" data-lineup-name-param="<%= name %>"
+            class="lineup-chip inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold hover:border-ink">
+      <span class="text-lg tabular-nums leading-none <%= "text-signal" if warn && count.positive? %>"><%= count %></span>
+      <span class="text-slate-600"><%= t("admin.lineup.filters.#{name.tr('-', '_')}") %></span>
+    </button>
+  <% end %>
+</div>

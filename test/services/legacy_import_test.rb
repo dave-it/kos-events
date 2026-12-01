@@ -36,6 +36,20 @@ class LegacyImportTest < ActiveSupport::TestCase
     assert_equal [], Registration.find_by!(legacy_id: 931).qualification_times
   end
 
+  test "Lizenz, Gebühr, Ranglisten, ATSX-Code und ATSX-Event-ID werden übernommen" do
+    LegacyImport.new(DIR).call
+
+    reg = Registration.find_by!(legacy_id: 930)
+    assert reg.fee_paid?
+    assert reg.atsx_season_license?
+    assert_not reg.atsx_event_license?
+    assert_equal [ 12, 340, 5, 210 ], [ reg.wr_rank, reg.wr_points, reg.wc_rank, reg.wc_points ]
+    assert_not Registration.find_by!(legacy_id: 931).fee_paid?
+
+    assert_equal "AUT0001M", Rider.find_by!(email: "max@example.com").atsx_code
+    assert_equal 237, Event.find_by!(legacy_id: 900).atsx_event_id
+  end
+
   test "Fahrer in zwei Kategorien, gleiche Nummer in verschiedenen Kategorien" do
     LegacyImport.new(DIR).call
     max = Rider.find_by!(email: "max@example.com")

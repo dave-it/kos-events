@@ -1,25 +1,37 @@
-<div class="flex items-center justify-between">
-  <h1 class="font-bold text-3xl"><%= t(".title") %></h1>
-  <div class="flex gap-3 items-center">
-    <%= link_to t("admin.nav.riders"), admin_riders_path, class: "underline" %>
-    <%= link_to t("admin.nav.pages"), admin_pages_path, class: "underline" %>
-    <%= link_to t("admin.nav.users"), admin_users_path, class: "underline" %>
-    <%= link_to t("admin.nav.chat"), admin_chat_rooms_path, class: "underline" %>
-    <%= link_to t("admin.nav.app"), (current_user.rider ? hub_path : info_path), class: "underline" %>
-    <%= link_to t(".new"), new_admin_event_path, class: "rounded-md px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
-  </div>
+<% content_for :wide, true %>
+<% content_for :title, "#{t(".title")} · #{t("admin.layout.title")}" %>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <h1 class="font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+  <%= link_to new_admin_event_path, class: "inline-flex items-center gap-1.5 rounded-lg bg-signal px-4 py-2.5 text-sm font-semibold text-white hover:bg-signal-dark" do %>
+    <%= app_icon :plus, "h-4 w-4" %><%= t(".new") %>
+  <% end %>
 </div>
-<table class="mt-6 w-full bg-white rounded-lg border border-gray-200 text-sm">
-  <thead class="text-left text-gray-500"><tr><th class="p-3"><%= t(".name") %></th><th class="p-3"><%= t(".date") %></th><th class="p-3"><%= t(".location") %></th><th class="p-3"><%= t(".status") %></th></tr></thead>
-  <tbody>
-    <% @events.each do |event| %>
-      <tr class="border-t border-gray-100">
-        <td class="p-3"><%= link_to event.name, admin_event_path(event), class: "text-blue-600 underline" %></td>
-        <td class="p-3"><%= l event.starts_at.to_date %></td>
-        <td class="p-3"><%= event.location %></td>
-        <td class="p-3"><%= event.published? ? t("admin.events.published") : t("admin.events.draft") %></td>
+
+<div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-ink text-xs font-semibold uppercase tracking-wider text-white">
+      <tr>
+        <th scope="col" class="px-4 py-3"><%= t(".name") %></th>
+        <th scope="col" class="px-4 py-3"><%= t(".date") %></th>
+        <th scope="col" class="hidden px-4 py-3 sm:table-cell"><%= t(".location") %></th>
+        <th scope="col" class="px-4 py-3"><%= t(".status") %></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
-<% if @events.empty? %><p class="mt-4 text-gray-500"><%= t(".empty") %></p><% end %>
+    </thead>
+    <tbody>
+      <% @events.each do |event| %>
+        <tr class="border-t border-slate-100 even:bg-slate-50">
+          <td class="px-4 py-3 font-semibold"><%= link_to event.name, admin_event_path(event), class: "hover:underline" %></td>
+          <td class="px-4 py-3 tabular-nums"><%= l event.starts_at.to_date %></td>
+          <td class="hidden px-4 py-3 text-slate-600 sm:table-cell"><%= event.location %></td>
+          <td class="px-4 py-3">
+            <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold <%= event.published? ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800" %>">
+              <%= event.published? ? t("admin.events.published") : t("admin.events.draft") %>
+            </span>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @events.empty? %><p class="p-8 text-center text-slate-500"><%= t(".empty") %></p><% end %>
+</div>

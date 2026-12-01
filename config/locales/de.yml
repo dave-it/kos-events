@@ -316,6 +316,7 @@ de:
       users: Zugänge
       chat: Chat
       app: App
+      settings: Einstellungen
     chat_rooms:
       fields:
         name_de: Name (Deutsch)
@@ -436,6 +437,7 @@ de:
         description: Beschreibung
         registration_url: Anmelde-Link (Ticketshop)
         registration_deadline: Anmeldeschluss
+        atsx_event_id: ATSX-Event-ID
         info_de: Infos für Besucher und Fahrer (Deutsch, Markdown)
         info_en: Infos für Besucher und Fahrer (Englisch, Markdown)
         published: Veröffentlicht (öffentlich sichtbar)
@@ -444,20 +446,80 @@ de:
         delete: Löschen
         delete_confirm: Event samt Kategorien und Anmeldungen löschen?
         location_open: Ort offen
-        delete_category: Kategorie löschen
-        number_short: Nr.
-        ok: OK
-        checked_in: Eingecheckt ✓
-        check_in: Einchecken
-        remove: Entfernen
-        register_prompt: Fahrer anmelden …
-        register: Anmelden
-        add_category: Kategorie hinzufügen
+        public_page: Öffentliche Seite
+        delete_category: Löschen
         category_name: Name (z. B. Pro Men)
         women: Frauen
         juniors: Junioren
         add: Hinzufügen
-        all_events: Alle Events
+    settings:
+      show:
+        title: Einstellungen
+        account: "Angemeldet als %{email}"
+        atsx_title: ATSX-Zugang
+        atsx_hint: Dein persönlicher Zugang zu data.atsx.org. Er wird für den geplanten Abgleich von Aufstellung und Ergebnissen mit ATSX gebraucht und nur für dein Konto gespeichert.
+        status_saved: Gespeichert
+        status_missing: Nicht eingerichtet
+        atsx_username: ATSX-Benutzername
+        atsx_password: ATSX-Passwort
+        password_keep: "•••••••• (gespeichert, leer lassen zum Behalten)"
+        password_hint: Das Passwort wird verschlüsselt gespeichert und nie wieder angezeigt.
+        save: Speichern
+        remove: ATSX-Zugang entfernen
+        remove_confirm: ATSX-Benutzername und -Passwort entfernen?
+    lineup:
+      title: Aufstellung
+      categories: Kategorien
+      all: Alle
+      all_riders: alle Fahrer
+      atsx_event: "ATSX-Event %{id}"
+      atsx_synced: "abgeglichen %{time}"
+      atsx_sync: ATSX-Daten aktualisieren
+      atsx_syncing: Gleiche ab …
+      atsx_sync_hint: Anmeldungen, Lizenzen und Ranglisten von ATSX holen. Es wird nichts gelöscht.
+      search_label: Fahrer suchen
+      search_placeholder: Suche nach Name, Nation, Code oder Nummer …
+      add_rider: Fahrer hinzufügen
+      need_category: Lege zuerst eine Kategorie an (unten unter "Kategorien verwalten").
+      rider: Fahrer
+      rider_prompt: Fahrer wählen …
+      category: Kategorie
+      register: Anmelden
+      new_rider: Neuer Fahrer
+      check_in_all: Alle einchecken
+      check_in_all_confirm: "Alle noch nicht eingecheckten Fahrer (%{target}) einchecken?"
+      export: CSV exportieren
+      manage_categories: Kategorien verwalten
+      empty: Noch keine Fahrer angemeldet.
+      no_match: Keine Fahrer gefunden.
+      remove: Entfernen
+      remove_confirm: "%{name} aus der Aufstellung entfernen?"
+      season: Saison
+      "yes": "ja"
+      "no": "nein"
+      filters:
+        label: Schnellfilter
+        all: Angemeldet
+        checked_in: Eingecheckt
+        pending: Nicht eingecheckt
+        no_fee: Gebühr offen
+        no_waiver: Verzicht fehlt
+        no_license: Lizenz fehlt
+      columns:
+        number: "#"
+        check_in: Check-in
+        name: Name
+        category: Kategorie
+        nation: Nation
+        atsx: ATSX
+        fee: Gebühr
+        waiver: Verzicht
+        wr: WR
+        wc: WC
+        code: Code
+    layout:
+      title: Ice Cross Austria Hub – Verwaltung
+      badge: Verwaltung
 
   helpers:
     submit:
@@ -506,11 +568,30 @@ de:
       created: Kategorie angelegt.
       deleted: Kategorie gelöscht.
       has_registrations: Kategorie hat noch Anmeldungen.
+    settings:
+      atsx_saved: ATSX-Zugang gespeichert.
+      atsx_removed: ATSX-Zugang entfernt.
+    atsx:
+      done: "ATSX abgeglichen: %{created} neue Anmeldungen, %{updated} aktualisiert, %{riders} neue Fahrer, %{skipped} übersprungen."
+      skipped: "Übersprungen:"
+      more: "… und %{count} weitere."
+      need_login: Hinterlege zuerst deinen ATSX-Benutzernamen und dein Passwort.
+      need_event: Trage zuerst die ATSX-Event-ID für dieses Event ein.
+      auth_failed: ATSX hat die Anmeldung abgelehnt. Bitte Benutzername und Passwort prüfen.
+      not_found: "ATSX kennt das Event %{id} nicht. Bitte die ATSX-Event-ID prüfen."
+      unreachable: ATSX ist gerade nicht erreichbar. Bitte gleich noch einmal versuchen.
+      error: ATSX hat unerwartet geantwortet. Bitte später noch einmal versuchen.
+      reasons:
+        unknown_category: Kategorie gibt es in diesem Event nicht
+        no_email: keine E-Mail-Adresse bei ATSX
+        invalid: ungültige Daten
     registrations:
       created: Fahrer angemeldet.
-      number_saved: Startnummer gespeichert.
-      checked_in: Eingecheckt.
-      check_in_undone: Check-in zurückgenommen.
+      saved: Gespeichert.
+      not_changeable: Dieser Wert lässt sich hier nicht ändern.
+      checked_in_all:
+        one: "%{count} Fahrer eingecheckt."
+        other: "%{count} Fahrer eingecheckt."
       removed: Anmeldung entfernt.
 
   invitation_mailer:

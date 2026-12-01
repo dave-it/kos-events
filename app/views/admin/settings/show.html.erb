@@ -1,0 +1,39 @@
+<% content_for :title, "#{t(".title")} · #{t("admin.layout.title")}" %>
+
+<h1 class="font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+<p class="mt-2 text-sm text-slate-600"><%= t(".account", email: current_user.email_address) %></p>
+
+<section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 class="text-lg font-semibold"><%= t(".atsx_title") %></h2>
+    <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold <%= current_user.atsx_configured? ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800" %>">
+      <%= current_user.atsx_configured? ? t(".status_saved") : t(".status_missing") %>
+    </span>
+  </div>
+  <p class="mt-2 text-sm text-slate-600"><%= t(".atsx_hint") %></p>
+
+  <%= form_with model: current_user, url: admin_settings_path, method: :patch, scope: :user, class: "mt-5 space-y-4" do |f| %>
+    <div>
+      <%= f.label :atsx_username, t(".atsx_username"), class: "text-sm font-semibold text-slate-700" %>
+      <%= f.text_field :atsx_username, autocomplete: "off", autocapitalize: "none", spellcheck: false,
+            class: "mt-1 block w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base focus:border-ink focus:outline-none" %>
+    </div>
+    <div>
+      <%= f.label :atsx_password, t(".atsx_password"), class: "text-sm font-semibold text-slate-700" %>
+      <%# Das gespeicherte Passwort wird nie ausgegeben. %>
+      <%= f.password_field :atsx_password, value: nil, autocomplete: "new-password",
+            placeholder: (current_user.atsx_password.present? ? t(".password_keep") : nil),
+            class: "mt-1 block w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base focus:border-ink focus:outline-none" %>
+      <p class="mt-1 text-xs text-slate-500"><%= t(".password_hint") %></p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <%= f.submit t(".save"), class: "cursor-pointer rounded-lg bg-signal px-5 py-2.5 font-semibold text-white hover:bg-signal-dark" %>
+    </div>
+  <% end %>
+
+  <% if current_user.atsx_username.present? || current_user.atsx_password.present? %>
+    <%= button_to t(".remove"), admin_settings_path, method: :patch, params: { remove_atsx: 1 },
+          form: { data: { turbo_confirm: t(".remove_confirm") } },
+          class: "mt-4 cursor-pointer text-sm text-red-700 underline" %>
+  <% end %>
+</section>

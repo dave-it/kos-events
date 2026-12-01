@@ -1,51 +1,126 @@
-<div class="flex items-center justify-between">
-  <h1 class="font-bold text-3xl"><%= @event.name %></h1>
-  <div class="flex gap-3 items-center text-sm">
-    <%= link_to t(".edit"), edit_admin_event_path(@event), class: "underline" %>
-    <%= button_to t(".delete"), admin_event_path(@event), method: :delete, form: { data: { turbo_confirm: t(".delete_confirm") } }, class: "underline text-red-600 cursor-pointer" %>
-  </div>
-</div>
-<p class="mt-1 text-gray-600 text-sm">
-  <%= l @event.starts_at, format: :short %><%= " – #{l(@event.ends_at, format: :short)}" if @event.ends_at %>
-  · <%= @event.location.presence || t(".location_open") %> · <%= @event.published? ? t("admin.events.published") : t("admin.events.draft") %>
-</p>
+<% content_for :wide, true %>
+<% content_for :title, "#{@event.name} · #{t("admin.lineup.title")}" %>
+<% lineup = @lineup %>
+<% category_param = lineup.category&.id %>
 
-<% @categories.each do |category| %>
-  <section class="mt-6 bg-white rounded-lg border border-gray-200 p-5">
-    <div class="flex items-center justify-between">
-      <h2 class="font-semibold text-lg"><%= category.name %> <span class="text-sm text-gray-500">(<%= category.registrations.size %>)</span></h2>
-      <%= button_to t(".delete_category"), admin_event_category_path(@event, category), method: :delete, class: "text-sm underline text-red-600 cursor-pointer" %>
-    </div>
-    <ul class="mt-3 divide-y divide-gray-100 text-sm">
-      <% category.registrations.sort_by { |r| [r.start_number || 9999, r.rider.lastname] }.each do |reg| %>
-        <li class="py-2 flex items-center gap-3">
-          <%= form_with model: [:admin, @event, reg], class: "flex items-center gap-2" do |f| %>
-            <%= f.number_field :start_number, min: 1, placeholder: t(".number_short"), class: "w-20 rounded border border-gray-400 px-2 py-1" %>
-            <%= f.submit t(".ok"), class: "text-xs underline cursor-pointer" %>
-          <% end %>
-          <span class="flex-1"><%= reg.rider.name %></span>
-          <%= button_to (reg.checked_in? ? t(".checked_in") : t(".check_in")), check_in_admin_event_registration_path(@event, reg), method: :patch, class: "underline cursor-pointer" %>
-          <%= button_to t(".remove"), admin_event_registration_path(@event, reg), method: :delete, class: "underline text-red-600 cursor-pointer" %>
-        </li>
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+      <%= link_to t("admin.nav.events"), admin_events_path, class: "hover:underline" %> · <%= t("admin.lineup.title") %>
+    </p>
+    <h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= @event.name %></h1>
+    <p class="mt-2 text-sm text-slate-600">
+      <%= l @event.starts_at, format: :short %><%= " – #{l(@event.ends_at, format: :short)}" if @event.ends_at %>
+      · <%= @event.location.presence || t(".location_open") %>
+      · <span class="font-semibold <%= @event.published? ? "text-emerald-700" : "text-amber-700" %>"><%= @event.published? ? t("admin.events.published") : t("admin.events.draft") %></span>
+      <% if @event.atsx_event_id %>
+        · <span class="text-slate-500"><%= t("admin.lineup.atsx_event", id: @event.atsx_event_id) %><%= " · #{t("admin.lineup.atsx_synced", time: l(@event.atsx_synced_at, format: :short))}" if @event.atsx_synced_at %></span>
       <% end %>
-    </ul>
-    <% if @available_riders.any? %>
-      <%= form_with model: [:admin, @event, Registration.new], class: "mt-3 flex gap-2" do |f| %>
-        <%= f.hidden_field :category_id, value: category.id %>
-        <%= f.collection_select :rider_id, @available_riders, :id, :name, { prompt: t(".register_prompt") }, { required: true, class: "flex-1 rounded border border-gray-400 px-2 py-1 text-sm" } %>
-        <%= f.submit t(".register"), class: "rounded-md px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer text-sm" %>
+    </p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2 text-sm font-semibold">
+    <% if @event.published? %>
+      <%= link_to event_path(@event), class: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" do %>
+        <%= app_icon :external, "h-4 w-4" %><%= t(".public_page") %>
       <% end %>
     <% end %>
-  </section>
-<% end %>
+    <%= link_to t(".edit"), edit_admin_event_path(@event), class: "rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" %>
+    <%= button_to t(".delete"), admin_event_path(@event), method: :delete, form: { data: { turbo_confirm: t(".delete_confirm") } },
+          class: "cursor-pointer rounded-lg border border-red-200 bg-white px-3 py-2 text-red-700 hover:bg-red-50" %>
+  </div>
+</div>
 
-<section class="mt-6 bg-white rounded-lg border border-gray-200 p-5">
-  <h2 class="font-semibold text-lg"><%= t(".add_category") %></h2>
-  <%= form_with model: [:admin, @event, Category.new], class: "mt-3 flex flex-wrap items-center gap-3" do |f| %>
-    <%= f.text_field :name, required: true, placeholder: t(".category_name"), class: "flex-1 rounded border border-gray-400 px-2 py-1 text-sm" %>
+<div id="lineup" class="lineup mt-6" data-controller="lineup" data-lineup-filter-value="all">
+  <nav class="flex flex-wrap items-center gap-2" aria-label="<%= t("admin.lineup.categories") %>">
+    <% chip = ->(active) { "inline-flex items-center gap-2 rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition #{active ? 'border-ink bg-ink text-white' : 'border-slate-300 bg-white hover:border-ink'}" } %>
+    <%= link_to admin_event_path(@event), class: chip.(lineup.all?), "aria-current": (lineup.all? ? "page" : nil) do %>
+      <%= t("admin.lineup.all") %> <span class="tabular-nums opacity-70"><%= lineup.total_count %></span>
+    <% end %>
+    <% lineup.categories.each do |category| %>
+      <% active = lineup.category == category %>
+      <%= link_to admin_event_path(@event, category: category.id), class: chip.(active), "aria-current": (active ? "page" : nil) do %>
+        <%= category.name %> <span class="tabular-nums opacity-70"><%= lineup.counts_by_category[category.id].to_i %></span>
+      <% end %>
+    <% end %>
+  </nav>
+
+  <div class="mt-4 flex flex-wrap items-center gap-3">
+    <label class="relative min-w-60 flex-1 sm:max-w-md">
+      <span class="sr-only"><%= t("admin.lineup.search_label") %></span>
+      <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><%= app_icon :search, "h-5 w-5" %></span>
+      <input type="search" data-lineup-target="query" data-action="input->lineup#search" autocomplete="off"
+             placeholder="<%= t("admin.lineup.search_placeholder") %>"
+             class="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-base focus:border-ink focus:outline-none">
+    </label>
+
+    <div class="ml-auto flex flex-wrap items-center gap-2 text-sm font-semibold">
+      <details class="relative">
+        <summary class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-signal px-4 py-2.5 text-white hover:bg-signal-dark">
+          <%= app_icon :plus, "h-4 w-4" %><%= t("admin.lineup.add_rider") %>
+        </summary>
+        <div class="absolute right-0 z-20 mt-2 w-[min(28rem,calc(100vw-2.5rem))] rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
+          <% if lineup.categories.empty? %>
+            <p class="text-sm text-slate-600"><%= t("admin.lineup.need_category") %></p>
+          <% else %>
+            <%= form_with model: [ :admin, @event, Registration.new ], class: "space-y-3" do |f| %>
+              <div>
+                <%= f.label :rider_id, t("admin.lineup.rider"), class: "text-xs font-semibold uppercase tracking-wider text-slate-500" %>
+                <%= f.collection_select :rider_id, lineup.available_riders, :id, ->(r) { "#{r.lastname.upcase} #{r.firstname}#{" (#{r.nation})" if r.nation.present?}" },
+                      { prompt: t("admin.lineup.rider_prompt") }, { required: true, class: "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base" } %>
+              </div>
+              <div>
+                <%= f.label :category_id, t("admin.lineup.category"), class: "text-xs font-semibold uppercase tracking-wider text-slate-500" %>
+                <%= f.collection_select :category_id, lineup.categories, :id, :name, { selected: category_param || lineup.categories.first.id },
+                      { class: "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base" } %>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <%= f.submit t("admin.lineup.register"), class: "cursor-pointer rounded-lg bg-ink px-4 py-2.5 text-white hover:bg-ink-soft" %>
+                <%= link_to t("admin.lineup.new_rider"), new_admin_rider_path, class: "text-sm underline" %>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </details>
+
+      <%= button_to check_in_all_admin_event_registrations_path(@event, category: category_param), method: :post,
+            form: { data: { turbo_confirm: t("admin.lineup.check_in_all_confirm", target: (lineup.category&.name || t("admin.lineup.all_riders"))) } },
+            title: t("admin.lineup.check_in_all"), "aria-label": t("admin.lineup.check_in_all"),
+            class: "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" do %>
+        <%= app_icon :check, "h-4 w-4" %><span class="hidden sm:inline"><%= t("admin.lineup.check_in_all") %></span>
+      <% end %>
+
+      <%= button_to admin_event_atsx_sync_path(@event), method: :post, form: { class: "contents" },
+            title: t("admin.lineup.atsx_sync_hint"), "aria-label": t("admin.lineup.atsx_sync"),
+            data: { turbo_submits_with: t("admin.lineup.atsx_syncing") },
+            class: "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" do %>
+        <%= app_icon :refresh, "h-4 w-4" %><span class="hidden sm:inline"><%= t("admin.lineup.atsx_sync") %></span>
+      <% end %>
+
+      <%= link_to admin_event_path(@event, format: :csv, category: category_param), title: t("admin.lineup.export"), "aria-label": t("admin.lineup.export"),
+            class: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" do %>
+        <%= app_icon :download, "h-4 w-4" %><span class="hidden sm:inline"><%= t("admin.lineup.export") %></span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-4"><%= render "admin/events/stats", lineup: lineup %></div>
+  <%= render "admin/events/table", lineup: lineup %>
+</div>
+
+<details class="mt-8 rounded-xl border border-slate-200 bg-white p-5">
+  <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wider text-slate-600"><%= t("admin.lineup.manage_categories") %></summary>
+  <ul class="mt-4 divide-y divide-slate-100 text-sm">
+    <% lineup.categories.each do |category| %>
+      <li class="flex items-center justify-between py-2">
+        <span><%= category.name %> <span class="text-slate-500">(<%= lineup.counts_by_category[category.id].to_i %>)</span></span>
+        <%= button_to t(".delete_category"), admin_event_category_path(@event, category), method: :delete, class: "cursor-pointer text-red-700 underline" %>
+      </li>
+    <% end %>
+  </ul>
+  <%= form_with model: [ :admin, @event, Category.new ], class: "mt-4 flex flex-wrap items-center gap-3" do |f| %>
+    <%= f.text_field :name, required: true, placeholder: t(".category_name"), class: "min-w-52 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
     <label class="text-sm"><%= f.check_box :female %> <%= t(".women") %></label>
     <label class="text-sm"><%= f.check_box :juniors %> <%= t(".juniors") %></label>
-    <%= f.submit t(".add"), class: "rounded-md px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer text-sm" %>
+    <%= f.submit t(".add"), class: "cursor-pointer rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-soft" %>
   <% end %>
-</section>
-<%= link_to t(".all_events"), admin_events_path, class: "mt-6 inline-block underline" %>
+</details>

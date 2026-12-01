@@ -1,6 +1,5 @@
 module Admin
-  class ChatRoomsController < ApplicationController
-    before_action :require_staff
+  class ChatRoomsController < BaseController
     before_action :set_room, only: %i[edit update destroy]
 
     def index

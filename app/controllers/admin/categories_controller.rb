@@ -1,6 +1,5 @@
 module Admin
-  class CategoriesController < ApplicationController
-    before_action :require_staff
+  class CategoriesController < BaseController
     before_action :set_event
 
     def create

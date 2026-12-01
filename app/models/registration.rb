@@ -24,6 +24,26 @@ class Registration < ApplicationRecord
   def checked_in? = checked_in_at.present?
   def waiver_signed? = waiver_signed_at.present?
 
+  # ATSX-Lizenz: Saisonlizenz oder bezahlte Event-Lizenz.
+  def licensed? = atsx_season_license? || atsx_event_license?
+  def license_label = atsx_season_license? ? "season" : (atsx_event_license? ? "event" : "missing")
+
+  # Felder, die das Team in der Aufstellung per Klick umschalten kann.
+  TOGGLES = %w[checked_in fee waiver license].freeze
+
+  def toggle!(field)
+    case field
+    when "checked_in" then update!(checked_in_at: checked_in? ? nil : Time.current)
+    when "fee" then update!(fee_paid: !fee_paid?)
+    when "waiver" then update!(waiver_signed_at: waiver_signed? ? nil : Time.current)
+    when "license"
+      raise ArgumentError, "season license cannot be toggled" if atsx_season_license?
+
+      update!(atsx_event_license: !atsx_event_license?)
+    else raise ArgumentError, "unknown field #{field}"
+    end
+  end
+
   private
     def category_belongs_to_event
       errors.add(:category, :wrong_event) if category && category.event_id != event_id

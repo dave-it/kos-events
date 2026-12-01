@@ -1,0 +1,30 @@
+<%# Tabelle der Aufstellung (lineup:). %>
+<div id="lineup_table" class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <thead class="bg-ink text-xs font-semibold uppercase tracking-wider text-white">
+        <tr>
+          <th scope="col" class="w-24 px-3 py-3"><%= t("admin.lineup.columns.number") %></th>
+          <th scope="col" class="w-16 px-2 py-3 text-center"><span class="sr-only"><%= t("admin.lineup.columns.check_in") %></span><%= app_icon :check, "mx-auto h-5 w-5" %></th>
+          <th scope="col" class="px-3 py-3"><%= t("admin.lineup.columns.name") %></th>
+          <% if lineup.all? %><th scope="col" class="hidden px-3 py-3 md:table-cell"><%= t("admin.lineup.columns.category") %></th><% end %>
+          <th scope="col" class="px-3 py-3"><%= t("admin.lineup.columns.nation") %></th>
+          <th scope="col" class="px-3 py-3 text-center"><%= t("admin.lineup.columns.atsx") %></th>
+          <th scope="col" class="px-3 py-3 text-center"><%= t("admin.lineup.columns.fee") %></th>
+          <th scope="col" class="px-3 py-3 text-center"><%= t("admin.lineup.columns.waiver") %></th>
+          <th scope="col" class="hidden px-3 py-3 text-center lg:table-cell"><%= t("admin.lineup.columns.wr") %></th>
+          <th scope="col" class="hidden px-3 py-3 text-center lg:table-cell"><%= t("admin.lineup.columns.wc") %></th>
+          <th scope="col" class="hidden px-3 py-3 xl:table-cell"><%= t("admin.lineup.columns.code") %></th>
+          <th scope="col" class="w-14 px-3 py-3"><span class="sr-only"><%= t("admin.lineup.remove") %></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "admin/registrations/row", collection: lineup.registrations, as: :registration, locals: { lineup: lineup } %>
+      </tbody>
+    </table>
+  </div>
+  <% if lineup.registrations.empty? %>
+    <p class="p-10 text-center text-slate-500"><%= t("admin.lineup.empty") %></p>
+  <% end %>
+  <p data-lineup-target="empty" hidden class="p-10 text-center text-slate-500"><%= t("admin.lineup.no_match") %></p>
+</div>

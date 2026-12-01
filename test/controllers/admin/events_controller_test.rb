@@ -17,7 +17,8 @@ class Admin::EventsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     get admin_event_path(events(:summer))
     assert_response :success
-    assert_select "h2", /Pro Men/
+    assert_select "nav a", /Pro Men/
+    assert_select "tr#registration_#{registrations(:anna_summer).id}", /Anna/
   end
 
   test "Event anlegen" do

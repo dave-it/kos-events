@@ -1,8 +1,6 @@
 module Admin
   # Zugänge für Mitarbeiter (staff) und Besucher (visitor). Fahrer werden über die Fahrerliste eingeladen.
-  class UsersController < ApplicationController
-    before_action :require_staff
-
+  class UsersController < BaseController
     INVITABLE_ROLES = %w[staff helper visitor].freeze
 
     def index

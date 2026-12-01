@@ -1,0 +1,7 @@
+<%# Umschaltknopf (Check-in, Gebühr, Verzichtserklärung, Lizenz): registration:, lineup:, field:, on:, label:, size:. %>
+<%= button_to toggle_admin_event_registration_path(registration.event, registration, field: field, category: lineup.category&.id),
+      method: :patch, form_class: "contents",
+      class: "inline-flex #{size} cursor-pointer items-center justify-center rounded-full border-2 transition #{on ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700' : 'border-red-300 bg-white text-red-600 hover:bg-red-50'}",
+      "aria-pressed": on, title: label, "aria-label": "#{label}: #{on ? t("admin.lineup.yes") : t("admin.lineup.no")}" do %>
+  <%= app_icon(on ? :check : :close, "h-5 w-5") %>
+<% end %>

@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "lineup_stats", partial: "admin/events/stats", locals: { lineup: @lineup } %>
+<%= turbo_stream.replace "lineup_table", partial: "admin/events/table", locals: { lineup: @lineup } %>
+<%= turbo_stream.update "flash", partial: "shared/flash" %>

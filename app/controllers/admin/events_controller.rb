@@ -1,6 +1,5 @@
 module Admin
-  class EventsController < ApplicationController
-    before_action :require_staff
+  class EventsController < BaseController
     before_action :set_event, only: %i[show edit update destroy]
 
     def index
@@ -8,8 +7,14 @@ module Admin
     end
 
     def show
-      @categories = @event.categories.includes(registrations: :rider)
-      @available_riders = Rider.where.not(id: @event.registrations.select(:rider_id)).order(:lastname, :firstname)
+      @lineup = Lineup.new(@event, params[:category])
+      respond_to do |format|
+        format.html
+        format.csv do
+          scope = @lineup.all? ? "alle" : @lineup.category.name.parameterize
+          send_data @lineup.to_csv, type: "text/csv", filename: "#{@event.name.parameterize}-#{scope}-lineup.csv"
+        end
+      end
     end
 
     def new
@@ -45,7 +50,7 @@ module Admin
       def set_event = @event = Event.find(params[:id])
 
       def event_params
-        params.expect(event: %i[name location description starts_at ends_at published info_de info_en registration_url registration_deadline])
+        params.expect(event: %i[name location description starts_at ends_at published info_de info_en registration_url registration_deadline atsx_event_id])
       end
   end
 end

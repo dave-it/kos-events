@@ -26,6 +26,7 @@ Rails.application.routes.draw do
 
   # Staff
   namespace :admin do
+    resource :settings, only: %i[show update]
     resources :chat_rooms, except: :show
     resources :users, only: %i[index new create destroy]
     resources :riders, only: %i[index show new create] do
@@ -33,9 +34,12 @@ Rails.application.routes.draw do
     end
     resources :pages, except: :show
     resources :events do
+      resource :atsx_sync, only: :create
       resources :categories, only: %i[create destroy]
       resources :registrations, only: %i[create update destroy] do
         patch :check_in, on: :member
+        patch :toggle, on: :member
+        post :check_in_all, on: :collection
       end
     end
   end

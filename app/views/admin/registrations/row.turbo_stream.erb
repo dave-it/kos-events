@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@registration), partial: "admin/registrations/row", locals: { registration: @registration, lineup: @lineup } %>
+<%= turbo_stream.replace "lineup_stats", partial: "admin/events/stats", locals: { lineup: @lineup } %>
+<%= turbo_stream.update "flash", partial: "shared/flash" %>

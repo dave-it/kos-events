@@ -5,6 +5,13 @@ class User < ApplicationRecord
   has_many :chat_messages, dependent: :nullify
   has_many :chat_reads, dependent: :delete_all
 
+  # Eigener ATSX-Zugang von Team-Konten (Benutzername und Passwort für data.atsx.org).
+  # Das Passwort liegt verschlüsselt in der Datenbank, siehe config/initializers/active_record_encryption.rb.
+  encrypts :atsx_password
+  normalizes :atsx_username, with: ->(name) { name.strip.presence }
+
+  def atsx_configured? = atsx_username.present? && atsx_password.present?
+
   # staff = Organisatoren, helper = Helfer beim Weltcup-Event, visitor = Besucher.
   enum :role, { rider: "rider", staff: "staff", helper: "helper", visitor: "visitor" }, default: :rider, suffix: :role
 

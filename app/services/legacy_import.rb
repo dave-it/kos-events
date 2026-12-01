@@ -50,7 +50,8 @@ class LegacyImport
         new_record = event.new_record?
         event.assign_attributes(
           name: r["name"], location: r["location"].presence, description: r["text"].presence,
-          starts_at: utc(r["starts"]) || utc(r["created_at"]), ends_at: utc(r["ends"])
+          starts_at: utc(r["starts"]) || utc(r["created_at"]), ends_at: utc(r["ends"]),
+          atsx_event_id: r["atsx_event_id"].presence
         )
         event.published = @publish if new_record
         save!(event, "Event #{r['id']}")
@@ -80,6 +81,8 @@ class LegacyImport
           female: bool(r["female"]), nation: r["nation"].presence, birthday: r["birthday"].presence,
           email: r["email"], organization: r["organization"].presence, info: r["info"].presence
         )
+        code = r["code"].to_s.strip.upcase.presence
+        rider.atsx_code = code unless code && Rider.where.not(id: rider.id).exists?(atsx_code: code)
         if save!(rider, "Fahrer #{r['id']} (#{r['firstname']} #{r['lastname']})")
           @riders[r["id"]] = rider
           @counts[:riders] += 1
@@ -97,7 +100,11 @@ class LegacyImport
           start_number: r["number"].presence, trial_number: r["trial_number"].presence,
           qualification_times: times(r["qualification_times"]), points: r["points"].presence,
           waiver_signed_at: (utc(r["created_at"]) if bool(r["waiver"])),
-          checked_in_at: (utc(r["updated_at"]) if bool(r["checked_in"]))
+          checked_in_at: (utc(r["updated_at"]) if bool(r["checked_in"])),
+          fee_paid: bool(r["ticketteer_event_fee"]) || r["registration_fee"].to_i.positive?,
+          atsx_season_license: bool(r["atsx_season_license"]), atsx_event_license: bool(r["atsx_event_license"]),
+          wr_rank: r["atsx_wr_rank"].presence, wr_points: r["atsx_wr_points"].presence,
+          wc_rank: r["atsx_wc_rank"].presence, wc_points: r["atsx_wc_points"].presence
         )
         keep_without_number_if_taken(reg, r)
         if save!(reg, "Anmeldung #{r['id']}")
