@@ -9,7 +9,10 @@ class ChatMessage < ApplicationRecord
   validates :body, presence: true, length: { maximum: MAX_LENGTH }
 
   after_create_commit -> { broadcast_append_to chat_room, target: "chat_messages" }
+  after_create_commit -> { ChatNotificationJob.perform_later(self) }
   after_destroy_commit -> { broadcast_remove_to chat_room }
+
+  def author_name = user&.display_name || "–"
 
   def deletable_by?(other) = other.present? && (other.staff_role? || user_id == other.id)
 end

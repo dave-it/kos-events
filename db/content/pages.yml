@@ -678,6 +678,15 @@
 
     Bitte schreib keine sensiblen Daten, etwa zur Gesundheit, in den Chat.
 
+    ## Benachrichtigungen (Push und E-Mail)
+
+    - **Daten:** bei Push die Adresse deines Geräts beim Push-Dienst deines Browsers samt Verschlüsselungsschlüsseln, die Browserkennung und der Zeitpunkt der letzten Nachricht. Bei E-Mail deine Adresse und der Zeitpunkt der letzten Benachrichtigung je Kanal. Dazu deine Einstellungen, welche Mitteilungen du per Push und E-Mail erhältst.
+    - **Zweck und Rechtsgrundlage:** Hinweise auf neue Nachrichten im Chat und auf Ankündigungen. Push nur mit deiner Einwilligung, die du in der Abfrage deines Browsers erteilst (Art. 6 Abs. 1 lit. a DSGVO). E-Mails gehören zum Betrieb deines Zugangs (Art. 6 Abs. 1 lit. b und f DSGVO). Beides kannst du jederzeit unter „Benachrichtigungen“ in der App abschalten.
+    - **Inhalt:** Kanal, Absender und der Anfang der Nachricht.
+    - **Sichtbar für:** die Organisatoren sehen in der Verwaltung, ob und auf wie vielen Geräten du Push eingeschaltet hast. Deine Einstellungen zu Push und E-Mail sehen nur wir.
+    - **Empfänger:** Push-Nachrichten laufen über den Push-Dienst des Herstellers deines Browsers oder Geräts (zum Beispiel Google, Apple, Mozilla oder Microsoft). Der Inhalt ist verschlüsselt, der Dienst erfährt aber, dass und wann dein Gerät eine Nachricht erhält. Diese Anbieter können Daten auch außerhalb der EU verarbeiten; mit dem Einschalten von Push willigst du darin ein.
+    - **Speicherdauer:** bis du Push ausschaltest, sich das Gerät abmeldet oder der Push-Dienst es als ungültig meldet, spätestens mit dem Löschen deines Zugangs.
+
     ## Fotos und Videos von Veranstaltungen
 
     Bei unseren Veranstaltungen entstehen Fotos und Videos. Wir veröffentlichen sie auf dieser Webseite und auf unseren Social-Media-Kanälen, um über den Sport zu berichten (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Wenn du auf einer Aufnahme nicht erscheinen möchtest, sag es uns vor Ort oder schreib uns. Wir berücksichtigen dabei besonders die Interessen von Kindern.
@@ -734,7 +743,7 @@
 
     Wenn du meinst, dass wir deine Daten nicht rechtmäßig verarbeiten, kannst du dich bei der Aufsichtsbehörde beschweren: Österreichische Datenschutzbehörde, Barichgasse 40–42, 1030 Wien, [dsb@dsb.gv.at](mailto:dsb@dsb.gv.at), [dsb.gv.at](https://www.dsb.gv.at).
 
-    Stand: November 2026
+    Stand: Dezember 2026
   body_en: |
     This page explains which personal data we process on this website, in the app and at our events (information under Art. 13 and 14 GDPR).
 
@@ -799,6 +808,15 @@
 
     Please do not post sensitive data, such as health information, in the chat.
 
+    ## Notifications (push and email)
+
+    - **Data:** for push, the address of your device at your browser's push service together with its encryption keys, the browser identifier and the time of the last message. For email, your address and the time of the last notification per channel. Also your settings for which messages you receive by push and email.
+    - **Purpose and legal basis:** alerts about new chat messages and announcements. Push only with your consent, which you give in your browser's prompt (Art. 6(1)(a) GDPR). Emails are part of running your access (Art. 6(1)(b) and (f) GDPR). You can turn both off at any time under "Notifications" in the app.
+    - **Content:** channel, sender and the beginning of the message.
+    - **Visible to:** organizers can see in the admin area whether and on how many devices you have turned on push. Your push and email settings are visible to us only.
+    - **Recipients:** push messages travel through the push service of your browser or device maker (for example Google, Apple, Mozilla or Microsoft). The content is encrypted, but the service learns that and when your device receives a message. These providers may process data outside the EU; by turning on push you consent to this.
+    - **Retention:** until you turn push off, the device signs off or the push service reports it as invalid, at the latest when your access is deleted.
+
     ## Photos and videos of events
 
     Photos and videos are taken at our events. We publish them on this website and our social media channels to report on the sport (legitimate interest, Art. 6(1)(f) GDPR). If you do not want to appear in a picture, tell us on site or write to us. We take the interests of children into particular account.
@@ -855,7 +873,7 @@
 
     If you believe we are not processing your data lawfully, you can complain to the supervisory authority: Austrian Data Protection Authority (Österreichische Datenschutzbehörde), Barichgasse 40–42, 1030 Vienna, Austria, [dsb@dsb.gv.at](mailto:dsb@dsb.gv.at), [dsb.gv.at](https://www.dsb.gv.at).
 
-    As of November 2026
+    As of December 2026
 
 - slug: cookies
   nav: footer

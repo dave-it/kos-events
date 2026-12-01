@@ -6,6 +6,10 @@
   <dt class="text-gray-500"><%= t("riders.fields.organization") %></dt><dd><%= @rider.organization.presence || "–" %></dd>
   <dt class="text-gray-500"><%= t("riders.fields.locale") %></dt><dd><%= t("shared.locale_names.#{@rider.locale}") %></dd>
   <dt class="text-gray-500"><%= t(".access") %></dt><dd><%= @rider.registered? ? t(".access_active") : (Rails.configuration.x.login_open ? t(".access_invited") : "–") %></dd>
+<% if @rider.registered? %>
+  <% devices = @rider.user.push_subscriptions.size %>
+  <dt class="text-gray-500"><%= t(".push") %></dt><dd><%= devices.positive? ? t(".push_on", count: devices) : t(".push_off") %></dd>
+<% end %>
 </dl>
 <% if !Rails.configuration.x.login_open %>
   <p class="mt-5 text-sm text-gray-600"><%= t("flash.riders.login_closed") %></p>

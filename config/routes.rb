@@ -21,6 +21,12 @@ Rails.application.routes.draw do
     resources :messages, controller: "chat_messages", only: %i[create destroy]
   end
 
+  # Benachrichtigungen: Einstellungen und Push-Geräte
+  resource :notification_settings, path: "notifications", only: %i[show update], controller: "notification_settings"
+  resource :push_subscription, only: %i[create destroy] do
+    post :test, on: :collection
+  end
+
   # Besucher und Helfer
   resource :guest, controller: "guest", only: :show, path: "gast"
 

@@ -24,6 +24,14 @@
 
   <%= render "shared/install" %>
 
+  <section class="card flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0 flex-1 basis-56">
+      <h2 class="eyebrow"><%= t(".notifications") %></h2>
+      <p class="mt-2 text-sm text-white/60"><%= t(".notifications_text") %></p>
+    </div>
+    <%= link_to t(".notifications_link"), notification_settings_path, class: "text-sm font-semibold text-signal underline underline-offset-4" %>
+  </section>
+
   <section class="card flex items-center justify-between">
     <h2 class="eyebrow"><%= t("shared.language") %></h2>
     <%= render "shared/locale_switcher" %>

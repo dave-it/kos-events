@@ -293,6 +293,9 @@ de:
       no_announcements: Noch keine Ankündigungen.
       my_events: Meine Events
       no_registrations: Noch keine Anmeldungen.
+      notify_prompt_title: Keine Neuigkeit verpassen
+      notify_prompt_text: Erhalte Neuigkeiten der Organisatoren und Chat-Nachrichten als Benachrichtigung aufs Handy.
+      notify_prompt_link: Benachrichtigungen einrichten
     profile:
       details: Deine Daten
       edit: Bearbeiten
@@ -302,6 +305,9 @@ de:
       birthday: Geburtstag
       organization: Team / Organisation
       public_profile: Öffentliches Profil
+      notifications: Benachrichtigungen
+      notifications_text: Wähle, was dich per Push oder E-Mail erreicht.
+      notifications_link: Einstellungen
     edit:
       title: Profil bearbeiten
       info: Über mich
@@ -400,6 +406,8 @@ de:
         name: Name
         email: E-Mail
         status: Status
+        push: Push
+        push_summary: "Push ist bei %{with} von %{total} registrierten Fahrern an (%{devices} Geräte)."
         active: Aktiv
         invited: Eingeladen
         empty: Noch keine Fahrer.
@@ -413,6 +421,11 @@ de:
         access: Zugang
         access_active: Aktiv
         access_invited: Eingeladen, noch nicht angenommen
+        push: Push-Benachrichtigungen
+        push_on:
+          one: "An, 1 Gerät"
+          other: "An, %{count} Geräte"
+        push_off: Aus
         resend: Einladung erneut senden
     events:
       published: Veröffentlicht
@@ -528,6 +541,8 @@ de:
       submit: Speichern
 
   flash:
+    notifications:
+      saved: Einstellungen für Benachrichtigungen gespeichert.
     chat_rooms:
       created: Kanal angelegt.
       saved: Kanal gespeichert.
@@ -609,6 +624,42 @@ de:
       link: Passwort festlegen
       link_fallback: "Funktioniert der Button nicht? Kopiere diesen Link in den Browser:"
       expires: "Der Link ist bis zum %{date} gültig."
+
+  notification_settings:
+    show:
+      title: Benachrichtigungen
+      device: Dieses Gerät
+      device_intro: Erhalte auf diesem Gerät eine Meldung, wenn etwas Neues passiert, auch bei geschlossener App.
+      loading: Gerät wird geprüft …
+      unsupported: Dieser Browser kann keine Push-Benachrichtigungen anzeigen. Benachrichtigungen per E-Mail funktionieren trotzdem.
+      ios_install: "Auf iPhone und iPad zuerst die App zum Home-Bildschirm hinzufügen (Teilen, dann Zum Home-Bildschirm), von dort öffnen und diese Seite erneut aufrufen."
+      denied: Benachrichtigungen sind für diese Seite blockiert. Erlaube sie in den Einstellungen von Browser oder Handy und lade die Seite neu.
+      unavailable: Push-Benachrichtigungen sind auf dem Server noch nicht eingerichtet.
+      enable: Auf diesem Gerät einschalten
+      disable: Ausschalten
+      active: Benachrichtigungen sind auf diesem Gerät an.
+      test: Test senden
+      test_sent: Test gesendet. Er sollte in wenigen Sekunden ankommen.
+      test_failed: Der Test konnte nicht gesendet werden. Schalte die Benachrichtigungen aus und wieder ein.
+      test_body: Das ist eine Test-Benachrichtigung. Alles funktioniert.
+      preferences: Worüber sollen wir dich informieren?
+      preferences_intro: "Wähle, wie du davon erfährst. E-Mails gehen an %{email}."
+      push: Push
+      email: E-Mail
+      announcements: Ankündigungen
+      announcements_hint: Neuigkeiten und Änderungen der Organisatoren.
+      chat: Chat
+      chat_hint: Neue Nachrichten in den Kanälen, in denen alle schreiben dürfen. Per E-Mail höchstens eine alle 30 Minuten je Kanal.
+      save: Speichern
+      privacy: Was wir dafür speichern
+
+  notification_mailer:
+    chat_message:
+      subject: "Neue Nachricht in %{room}"
+      heading: Neue Nachricht
+      intro: "%{author} hat in %{room} geschrieben:"
+      open: Chat öffnen
+      settings: Einstellen, welche Benachrichtigungen du bekommst
 
   mail_layout:
     brand: Ice Cross Austria Hub

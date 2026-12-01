@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -44,6 +44,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
     t.bigint "last_read_message_id", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "emailed_at"
     t.index ["chat_room_id", "user_id"], name: "index_chat_reads_on_chat_room_id_and_user_id", unique: true
     t.index ["user_id"], name: "index_chat_reads_on_user_id"
   end
@@ -139,6 +140,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
     t.index ["slug"], name: "index_pages_on_slug", unique: true
   end
 
+  create_table "push_subscriptions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.text "endpoint", null: false
+    t.string "p256dh", null: false
+    t.string "auth", null: false
+    t.string "user_agent"
+    t.datetime "last_sent_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["endpoint"], name: "index_push_subscriptions_on_endpoint", unique: true
+    t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
+  end
+
   create_table "registrations", force: :cascade do |t|
     t.bigint "event_id", null: false
     t.bigint "category_id", null: false
@@ -198,6 +212,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "role", default: "rider", null: false
+    t.boolean "notify_announcements_push", default: true, null: false
+    t.boolean "notify_announcements_email", default: true, null: false
+    t.boolean "notify_chat_push", default: true, null: false
+    t.boolean "notify_chat_email", default: false, null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.index ["role"], name: "index_users_on_role"
   end
@@ -212,6 +230,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
   add_foreign_key "heats", "categories"
   add_foreign_key "invitations", "riders"
   add_foreign_key "invitations", "users", column: "invited_by_id"
+  add_foreign_key "push_subscriptions", "users"
   add_foreign_key "registrations", "categories"
   add_foreign_key "registrations", "events"
   add_foreign_key "registrations", "riders"

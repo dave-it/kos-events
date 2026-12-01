@@ -52,6 +52,16 @@
     <% end %>
   </ul>
 
+  <% if Push.enabled? && current_user.push_subscriptions.none? %>
+    <section class="card flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0 flex-1 basis-56">
+        <h2 class="font-semibold"><%= t(".notify_prompt_title") %></h2>
+        <p class="mt-1 text-sm text-white/60"><%= t(".notify_prompt_text") %></p>
+      </div>
+      <%= link_to t(".notify_prompt_link"), notification_settings_path, class: "rounded-xl bg-signal px-4 py-2 text-sm font-semibold hover:bg-signal-dark" %>
+    </section>
+  <% end %>
+
   <section class="card">
     <div class="flex items-center justify-between">
       <h2 class="eyebrow"><%= t(".announcements") %></h2>

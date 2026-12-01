@@ -4,7 +4,7 @@ module Admin
     INVITABLE_ROLES = %w[staff helper visitor].freeze
 
     def index
-      @users = User.where(role: INVITABLE_ROLES).order(:role, :email_address)
+      @users = User.where(role: INVITABLE_ROLES).includes(:push_subscriptions).order(:role, :email_address)
       @invitations = Invitation.pending.where(role: INVITABLE_ROLES).order(created_at: :desc)
     end
 
