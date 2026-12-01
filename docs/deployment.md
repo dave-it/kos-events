@@ -66,6 +66,24 @@ neue Nachrichten erst beim Neuladen an:
 
 Nach dem ersten Deploy mit Chat einmal `bin/rails db:seed` ausführen (legt die Start-Kanäle an).
 
+## Push-Benachrichtigungen
+Chat und Ankündigungen kommen als Push aufs Gerät, wenn der Fahrer es in der App unter
+"Benachrichtigungen" einschaltet (zusätzlich oder statt E-Mail). Dafür braucht der Server ein
+VAPID-Schlüsselpaar in `~/kos-events/.env`. Einmalig auf dem Server erzeugen und direkt in die Datei
+schreiben, damit der private Schlüssel nirgends angezeigt wird:
+
+    cd ~/kos-events
+    docker compose exec -T web bin/rails push:keys >> .env
+    docker compose up -d --no-build
+
+Den Schlüssel danach nicht mehr ändern: Mit einem neuen Schlüssel erreicht der Server bestehende
+Geräte nicht mehr, jeder müsste Push neu einschalten. `.env` gehört in den Passwortmanager.
+
+- Geräte stehen in `push_subscriptions` (Team-Bereich: Fahrerliste und Zugänge zeigen Geräte je Konto).
+- Gesendet wird im Hintergrund (Solid Queue). Abgelaufene Geräte werden automatisch gelöscht.
+- Per E-Mail: Ankündigungen jede, Chat höchstens eine je Kanal und 30 Minuten.
+- iPhone und iPad: Push geht nur, wenn die App zum Home-Bildschirm hinzugefügt wurde (iOS 16.4 oder neuer).
+
 ## Datensicherung
 - Täglich 03:17 UTC per cron (Benutzer `deploy`): `~/kos-events/backup.sh` (Quelle: `deploy/backup.sh`).
 - Zusätzlich vor jedem Deploy (`vor-<commit>.sql.gz`).

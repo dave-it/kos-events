@@ -1,6 +1,11 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
+
+# Schlüssel für Push-Tests (versendet wird nie wirklich, WebPush wird in den Tests ersetzt).
+vapid = WebPush.generate_key
+ENV["VAPID_PUBLIC_KEY"] ||= vapid.public_key
+ENV["VAPID_PRIVATE_KEY"] ||= vapid.private_key
 require_relative "test_helpers/session_test_helper"
 
 module ActiveSupport

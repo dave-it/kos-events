@@ -36,3 +36,35 @@ self.addEventListener("fetch", (event) => {
     )
   }
 })
+
+// Push-Benachrichtigungen (Chat und Ankündigungen). Der Inhalt kommt verschlüsselt vom Server.
+self.addEventListener("push", (event) => {
+  let data = {}
+  try {
+    data = event.data ? event.data.json() : {}
+  } catch {
+    data = { body: event.data ? event.data.text() : "" }
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || "Ice Cross Austria Hub", {
+      body: data.body || "",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      tag: data.tag, // gleiche Kanäle ersetzen sich, statt sich zu stapeln
+      data: { url: data.url || "/start" }
+    })
+  )
+})
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close()
+  const target = new URL(event.notification.data?.url || "/start", self.location.origin).href
+
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+      const open = windows.find((client) => "focus" in client)
+      if (open) return open.focus().then((client) => ("navigate" in client ? client.navigate(target) : client))
+      return self.clients.openWindow(target)
+    })
+  )
+})

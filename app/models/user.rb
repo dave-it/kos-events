@@ -4,6 +4,7 @@ class User < ApplicationRecord
   has_one :rider, dependent: :nullify
   has_many :chat_messages, dependent: :nullify
   has_many :chat_reads, dependent: :delete_all
+  has_many :push_subscriptions, dependent: :destroy
 
   # staff = Organisatoren, helper = Helfer beim Weltcup-Event, visitor = Besucher.
   enum :role, { rider: "rider", staff: "staff", helper: "helper", visitor: "visitor" }, default: :rider, suffix: :role
@@ -15,6 +16,15 @@ class User < ApplicationRecord
 
   # Solange der Login gesperrt ist, kommt nur das Team hinein.
   def login_allowed? = staff_role? || Rails.configuration.x.login_open
+
+  NOTIFICATION_CATEGORIES = %i[announcements chat].freeze
+  NOTIFICATION_CHANNELS = %i[push email].freeze
+
+  # Will der User diese Art Mitteilung (:announcements, :chat) über diesen Kanal (:push, :email)?
+  def wants?(category, channel) = public_send("notify_#{category}_#{channel}")
+
+  # Sprache für Benachrichtigungen: Fahrer nach Profil, sonst die Standardsprache.
+  def notification_locale = rider&.locale || I18n.default_locale
 
   # Fahrer mit Profil und Organisatoren haben den vollen App-Bereich.
   def member? = staff_role? || (rider_role? && rider.present?)

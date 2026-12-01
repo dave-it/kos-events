@@ -293,6 +293,9 @@ en:
       no_announcements: No announcements yet.
       my_events: My events
       no_registrations: No registrations yet.
+      notify_prompt_title: Never miss an update
+      notify_prompt_text: Get news from the organizers and chat messages as a notification on your phone.
+      notify_prompt_link: Set up notifications
     profile:
       details: Your details
       edit: Edit
@@ -302,6 +305,9 @@ en:
       birthday: Date of birth
       organization: Team / organization
       public_profile: Public profile
+      notifications: Notifications
+      notifications_text: Choose what reaches you by push or email.
+      notifications_link: Notification settings
     edit:
       title: Edit profile
       info: About me
@@ -399,6 +405,8 @@ en:
         name: Name
         email: Email
         status: Status
+        push: Push
+        push_summary: "Push is on for %{with} of %{total} registered riders (%{devices} devices)."
         active: Active
         invited: Invited
         empty: No riders yet.
@@ -412,6 +420,11 @@ en:
         access: Access
         access_active: Active
         access_invited: Invited, not accepted yet
+        push: Push notifications
+        push_on:
+          one: "On, 1 device"
+          other: "On, %{count} devices"
+        push_off: Off
         resend: Resend invitation
     events:
       published: Published
@@ -466,6 +479,8 @@ en:
       submit: Save
 
   flash:
+    notifications:
+      saved: Notification settings saved.
     chat_rooms:
       created: Channel created.
       saved: Channel saved.
@@ -528,6 +543,42 @@ en:
       link: Set password
       link_fallback: "Button not working? Copy this link into your browser:"
       expires: "The link is valid until %{date}."
+
+  notification_settings:
+    show:
+      title: Notifications
+      device: This device
+      device_intro: Get a message on this device when something new happens, even if the app is closed.
+      loading: Checking this device …
+      unsupported: This browser can't show push notifications. Email notifications still work.
+      ios_install: "On iPhone and iPad, first add the app to your Home Screen (Share, then Add to Home Screen), open it from there and come back to this page."
+      denied: Notifications are blocked for this site. Allow them in your browser or phone settings, then reload this page.
+      unavailable: Push notifications are not set up on the server yet.
+      enable: Turn on for this device
+      disable: Turn off
+      active: Notifications are on for this device.
+      test: Send a test
+      test_sent: Test sent. It should arrive in a few seconds.
+      test_failed: Could not send the test. Turn notifications off and on again.
+      test_body: This is a test notification. Everything works.
+      preferences: What should we tell you about?
+      preferences_intro: "Choose how you want to hear about it. Emails go to %{email}."
+      push: Push
+      email: Email
+      announcements: Announcements
+      announcements_hint: News and changes from the organizers.
+      chat: Chat
+      chat_hint: New messages in the channels where everyone can write. By email at most one every 30 minutes per channel.
+      save: Save
+      privacy: What we store for this
+
+  notification_mailer:
+    chat_message:
+      subject: "New message in %{room}"
+      heading: New message
+      intro: "%{author} wrote in %{room}:"
+      open: Open chat
+      settings: Change which notifications you get
 
   mail_layout:
     brand: Ice Cross Austria Hub

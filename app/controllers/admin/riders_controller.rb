@@ -4,7 +4,7 @@ module Admin
     before_action :set_rider, only: %i[show invite]
 
     def index
-      @riders = Rider.order(:lastname, :firstname)
+      @riders = Rider.includes(user: :push_subscriptions).order(:lastname, :firstname)
     end
 
     def show

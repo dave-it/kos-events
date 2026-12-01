@@ -1,0 +1,7 @@
+<%= t(".intro", author: @message.author_name, room: @room.name) %>
+
+<%= @message.body.truncate(500) %>
+
+<%= t(".open") %>: <%= chat_room_url(@room) %>
+
+<%= t(".settings") %>: <%= notification_settings_url %>

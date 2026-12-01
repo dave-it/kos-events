@@ -2,7 +2,7 @@
 class Page < ApplicationRecord
   NAVS = %w[header footer none].freeze
   RESERVED_SLUGS = %w[admin events hub session passwords invitations locale start up p rails assets
-                      chat info gast launch manifest service-worker en].freeze
+                      chat info gast launch manifest service-worker en notifications push-subscription].freeze
 
   validates :slug, presence: true, uniqueness: true,
                    format: { with: /\A[a-z0-9]+(-[a-z0-9]+)*\z/ },
