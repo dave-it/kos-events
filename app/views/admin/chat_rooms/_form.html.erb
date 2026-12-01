@@ -21,6 +21,34 @@
   <label class="my-4 flex items-center gap-2">
     <%= form.check_box :organizers_only %> <%= t("admin.chat_rooms.fields.organizers_only") %>
   </label>
+  <label class="my-4 flex items-start gap-2">
+    <%= form.check_box :restricted, class: "mt-1" %>
+    <span><%= t("admin.chat_rooms.fields.restricted") %><span class="block text-xs text-gray-500"><%= t("admin.chat_rooms.fields.restricted_hint") %></span></span>
+  </label>
+  <% if @room.persisted? %>
+    <fieldset class="my-4">
+      <legend class="text-sm text-gray-600"><%= t("admin.chat_rooms.fields.members") %></legend>
+      <input type="hidden" name="chat_room[member_ids][]" value="">
+      <% candidates = User.where(role: @room.audience).order(:role, :email_address) %>
+      <% if candidates.empty? %>
+        <p class="mt-2 text-sm text-gray-500"><%= t("admin.chat_rooms.fields.no_candidates") %></p>
+      <% else %>
+        <ul class="mt-2 grid gap-1 sm:grid-cols-2">
+          <% member_ids = @room.member_ids %>
+          <% candidates.each do |user| %>
+            <li>
+              <label class="inline-flex items-center gap-2 text-sm">
+                <%= check_box_tag "chat_room[member_ids][]", user.id, member_ids.include?(user.id), id: "chat_room_member_#{user.id}" %>
+                <%= user.email_address %> <span class="text-gray-400">· <%= t("admin.users.roles.#{user.role}") %></span>
+              </label>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </fieldset>
+  <% else %>
+    <p class="my-4 text-sm text-gray-500"><%= t("admin.chat_rooms.fields.members_after_save") %></p>
+  <% end %>
   <div class="my-4">
     <%= form.label :position, t("admin.chat_rooms.fields.position"), class: "text-sm text-gray-600" %>
     <%= form.number_field :position, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-32" %>

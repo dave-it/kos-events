@@ -1,10 +1,13 @@
 # Chat-Kanal zur Koordination. Wer ihn sieht, steht in +audience+; Organisatoren (staff)
 # sehen und beschreiben jeden Kanal. Bei +organizers_only+ liest die Zielgruppe nur mit.
+# Bei +restricted+ (Untergruppe, z. B. Videoteam) sehen ihn von der Zielgruppe nur die Mitglieder.
 class ChatRoom < ApplicationRecord
   AUDIENCES = %w[rider helper visitor].freeze
 
   has_many :messages, class_name: "ChatMessage", dependent: :delete_all
   has_many :reads, class_name: "ChatRead", dependent: :delete_all
+  has_many :memberships, class_name: "ChatMembership", dependent: :delete_all
+  has_many :members, through: :memberships, source: :user
 
   normalizes :audience, with: ->(roles) { Array(roles).compact_blank.uniq }
 
@@ -18,9 +21,14 @@ class ChatRoom < ApplicationRecord
     return all if user.staff_role?
 
     where("? = ANY(audience)", user.role)
+      .where("NOT chat_rooms.restricted OR EXISTS (SELECT 1 FROM chat_memberships m WHERE m.chat_room_id = chat_rooms.id AND m.user_id = ?)", user.id)
   end
 
-  def readable_by?(user) = user.present? && (user.staff_role? || audience.include?(user.role))
+  def readable_by?(user)
+    return false unless user
+
+    user.staff_role? || (audience.include?(user.role) && (!restricted? || memberships.exists?(user_id: user.id)))
+  end
 
   def writable_by?(user) = readable_by?(user) && (user.staff_role? || !organizers_only?)
 

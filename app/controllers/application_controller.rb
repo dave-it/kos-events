@@ -38,7 +38,12 @@ class ApplicationController < ActionController::Base
     end
 
     # Layout für Seiten, die öffentlich sind und eingeloggt in der App erscheinen.
-    def public_or_app_layout = current_user&.member? ? "app" : "public"
+    def public_or_app_layout = current_user&.app_user? ? "app" : "public"
+
+    # Chat und Benachrichtigungen: Mitglieder und Helfer.
+    def require_app_user
+      head :forbidden unless current_user&.app_user?
+    end
 
     def require_rider
       # Auch ein Team-Konto mit Fahrerprofil (z. B. zum Testen) kommt ins Fahrerlager.

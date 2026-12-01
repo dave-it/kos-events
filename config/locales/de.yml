@@ -246,6 +246,20 @@ de:
       none: Aktuell sind keine Events geplant.
       results: Letzte Ergebnisse
       all_events: Alle Events →
+    helper:
+      eyebrow: Helfer
+      greeting: "Hallo %{name}!"
+      announcements: Neuigkeiten der Organisatoren
+      no_announcements: Noch keine Ankündigungen.
+      all_channels: Alle Kanäle
+      channels: Deine Kanäle
+      no_channels: Für dich gibt es noch keine Kanäle. Die Organisatoren nehmen dich in deine Gruppen auf.
+      read_only: Hier schreiben nur die Organisatoren
+      upcoming: Kommende Events
+      none: Derzeit sind keine Events geplant.
+      notifications: Benachrichtigungen
+      notifications_text: Neuigkeiten und Chat-Nachrichten als Mitteilung aufs Handy.
+      notifications_link: Einrichten
   invitations:
     show:
       title_generic: Willkommen!
@@ -368,6 +382,11 @@ de:
         description_en: Beschreibung (Englisch)
         audience: Wer sieht den Kanal? (Organisatoren sehen alle)
         organizers_only: Nur Organisatoren dürfen schreiben
+        restricted: Gruppenkanal (nur ausgewählte Mitglieder sehen ihn)
+        restricted_hint: Für Untergruppen wie das Videoteam. Organisatoren sehen immer jeden Kanal.
+        members: Mitglieder
+        no_candidates: In der gewählten Zielgruppe gibt es noch keine Konten.
+        members_after_save: Nach dem Speichern kannst du die Mitglieder dieser Gruppe auswählen.
         position: Reihenfolge
         submit: Speichern
       index:
@@ -381,6 +400,7 @@ de:
         everyone: Alle mit Zugang
         delete: Löschen
         confirm_delete: "Kanal %{name} samt allen Nachrichten löschen?"
+        group: "Gruppe · %{count} Mitglieder"
       new:
         title: Neuer Kanal
       edit:
@@ -405,6 +425,8 @@ de:
         email: E-Mail-Adresse
         role: Rolle
         locale: Sprache
+        groups: Chat-Gruppen (optional)
+        groups_hint: Die eingeladene Person tritt diesen Gruppen bei der Registrierung bei. Es gelten nur Gruppen, die zu ihrer Rolle passen.
         submit: Einladung senden
     pages:
       navs:

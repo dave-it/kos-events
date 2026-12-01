@@ -2,7 +2,7 @@ class ChatRoomsController < ApplicationController
   PAGE_SIZE = 100
 
   layout "app"
-  before_action :require_member
+  before_action :require_app_user
   before_action :set_rooms
   before_action :set_room, only: %i[show read]
 

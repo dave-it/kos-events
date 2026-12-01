@@ -1,6 +1,6 @@
 # Gerät für Push-Benachrichtigungen an- und abmelden (vom Schalter in den Benachrichtigungs-Einstellungen).
 class PushSubscriptionsController < ApplicationController
-  before_action :require_member
+  before_action :require_app_user
   rate_limit to: 30, within: 1.minute, by: -> { Current.user.id }, with: -> { head :too_many_requests }
 
   def create

@@ -40,7 +40,7 @@ module Admin
 
     private
       def invitation_params
-        params.expect(invitation: %i[email role locale])
+        params.expect(invitation: [ :email, :role, :locale, { chat_room_ids: [] } ])
       end
   end
 end

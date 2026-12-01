@@ -3,7 +3,7 @@ require "test_helper"
 class ChatRoomTest < ActiveSupport::TestCase
   test "Fahrer sehen nur ihre Kanäle, Organisatoren alle" do
     assert_equal [ chat_rooms(:announcements), chat_rooms(:riders) ], ChatRoom.readable_by(users(:rider_user)).ordered.to_a
-    assert_equal 3, ChatRoom.readable_by(users(:staff)).count
+    assert_equal ChatRoom.count, ChatRoom.readable_by(users(:staff)).count
   end
 
   test "in Organisator-Kanälen schreiben nur Organisatoren" do

@@ -4,7 +4,7 @@
   name_en: Announcements
   description_de: Wichtige Infos von den Organisatoren
   description_en: Important updates from the organizers
-  audience: [rider, helper, visitor]
+  audience: [rider]
   organizers_only: true
   position: 1
 
@@ -12,7 +12,7 @@
   name_en: Schedule & briefing
   description_de: Änderungen am Zeitplan, Briefings, Startzeiten
   description_en: Schedule changes, briefings, start times
-  audience: [rider, helper]
+  audience: [rider]
   organizers_only: true
   position: 2
 
@@ -47,3 +47,37 @@
   audience: [helper]
   organizers_only: false
   position: 6
+
+- name_de: Helfer-Ankündigungen
+  name_en: Volunteer announcements
+  description_de: Wichtige Infos von den Organisatoren für die Helfer
+  description_en: Important updates from the organizers for volunteers
+  audience: [helper]
+  organizers_only: true
+  position: 1
+
+- name_de: Helfer-Zeitplan & Briefing
+  name_en: Volunteer schedule & briefing
+  description_de: Schichten, Treffpunkte, Briefings und Änderungen für Helfer
+  description_en: Shifts, meeting points, briefings and changes for volunteers
+  audience: [helper]
+  organizers_only: true
+  position: 2
+
+- name_de: Sportliche Helfer
+  name_en: Sport crew
+  description_de: Strecke, Tore, Zeitnahme und Sicherheit
+  description_en: Course, gates, timing and safety
+  audience: [helper]
+  organizers_only: false
+  restricted: true
+  position: 7
+
+- name_de: Videoteam
+  name_en: Video team
+  description_de: Kameras, Schnitt und Material
+  description_en: Cameras, editing and footage
+  audience: [helper]
+  organizers_only: false
+  restricted: true
+  position: 8

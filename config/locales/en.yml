@@ -246,6 +246,20 @@ en:
       none: No events planned right now.
       results: Latest results
       all_events: All events →
+    helper:
+      eyebrow: Volunteer
+      greeting: "Hi %{name}!"
+      announcements: News from the organizers
+      no_announcements: No announcements yet.
+      all_channels: All channels
+      channels: Your channels
+      no_channels: There are no channels for you yet. The organizers will add you to your groups.
+      read_only: Only the organizers write here
+      upcoming: Upcoming events
+      none: No events planned right now.
+      notifications: Notifications
+      notifications_text: Get news and chat messages as a notification on your phone.
+      notifications_link: Set up
   invitations:
     show:
       title_generic: Welcome!
@@ -368,6 +382,11 @@ en:
         description_en: Description (English)
         audience: Who sees the channel? (Organizers see all)
         organizers_only: Only organizers can write
+        restricted: Group channel (only selected members see it)
+        restricted_hint: For subgroups such as the video team. Organizers always see every channel.
+        members: Members
+        no_candidates: No accounts in the selected audience yet.
+        members_after_save: After saving you can select the members of this group.
         position: Order
         submit: Save
       index:
@@ -381,6 +400,7 @@ en:
         everyone: Everyone with access
         delete: Delete
         confirm_delete: "Delete channel %{name} and all its messages?"
+        group: "Group · %{count} members"
       new:
         title: New channel
       edit:
@@ -405,6 +425,8 @@ en:
         email: Email address
         role: Role
         locale: Language
+        groups: Chat groups (optional)
+        groups_hint: The invited person joins these groups when registering. Only groups that match their role apply.
         submit: Send invitation
     pages:
       navs:

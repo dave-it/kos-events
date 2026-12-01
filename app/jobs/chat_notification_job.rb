@@ -23,7 +23,7 @@ class ChatNotificationJob < ApplicationJob
     def recipients(room, message)
       User.where(role: room.audience + %w[staff]).where.not(id: message.user_id)
           .includes(:rider, :push_subscriptions)
-          .select { |user| user.member? && user.login_allowed? }
+          .select { |user| user.app_user? && user.login_allowed? && room.readable_by?(user) }
     end
 
     def push(user, room, message)

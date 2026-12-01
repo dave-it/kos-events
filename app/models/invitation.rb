@@ -32,12 +32,20 @@ class Invitation < ApplicationRecord
                       password_confirmation: password_confirmation, role: role)
       user.save!
       rider&.update!(user: user)
+      join_chat_groups(user)
       update!(accepted_at: Time.current)
       user
     end
   end
 
+  # Eingeschränkte Chat-Kanäle (Untergruppen), die bei der Einladung gewählt wurden.
+  def chat_rooms = ChatRoom.where(id: chat_room_ids, restricted: true).where("? = ANY(audience)", role)
+
   private
+    def join_chat_groups(user)
+      chat_rooms.find_each { |room| room.memberships.find_or_create_by!(user: user) }
+    end
+
     def set_expiry
       self.expires_at ||= EXPIRES_IN.from_now
     end

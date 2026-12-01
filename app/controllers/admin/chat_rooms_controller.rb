@@ -39,7 +39,14 @@ module Admin
       def set_room = @room = ChatRoom.find(params[:id])
 
       def room_params
-        params.expect(chat_room: [ :name_de, :name_en, :description_de, :description_en, :organizers_only, :position, audience: [] ])
+        permitted = params.expect(chat_room: [ :name_de, :name_en, :description_de, :description_en, :organizers_only, :restricted, :position,
+                                                { audience: [], member_ids: [] } ])
+        # Mitglieder nur aus den Rollen der Zielgruppe (die Zielgruppe der Änderung, sonst die bisherige).
+        if permitted.key?(:member_ids)
+          roles = permitted.key?(:audience) ? Array(permitted[:audience]).compact_blank : @room&.audience.to_a
+          permitted[:member_ids] = User.where(id: permitted[:member_ids].compact_blank, role: roles).pluck(:id)
+        end
+        permitted
       end
   end
 end

@@ -1,7 +1,7 @@
 # Welche Mitteilungen per Push, E-Mail oder beides kommen, und Push auf diesem Gerät.
 class NotificationSettingsController < ApplicationController
   layout "app"
-  before_action :require_member
+  before_action :require_app_user
 
   def show
   end

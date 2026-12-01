@@ -1,5 +1,5 @@
 class ChatMessagesController < ApplicationController
-  before_action :require_member
+  before_action :require_app_user
   before_action :set_room
   rate_limit to: 20, within: 1.minute, only: :create,
              by: -> { Current.user.id },

@@ -16,6 +16,19 @@
     <%= form.label :locale, t(".locale"), class: "text-sm text-gray-600" %>
     <%= form.select :locale, available_locales.map { |l| [ t("shared.locale_names.#{l}"), l ] }, {}, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
   </div>
+  <% groups = ChatRoom.where(restricted: true).ordered %>
+  <% if groups.any? %>
+    <fieldset class="my-4">
+      <legend class="text-sm text-gray-600"><%= t(".groups") %></legend>
+      <p class="text-xs text-gray-500"><%= t(".groups_hint") %></p>
+      <% groups.each do |room| %>
+        <label class="mt-2 mr-5 inline-flex items-center gap-2 text-sm">
+          <%= check_box_tag "invitation[chat_room_ids][]", room.id, @invitation.chat_room_ids.include?(room.id), id: "invitation_chat_room_#{room.id}" %>
+          <%= room.name %> <span class="text-gray-400">· <%= room.audience.map { |r| t("admin.users.roles.#{r}") }.join(", ") %></span>
+        </label>
+      <% end %>
+    </fieldset>
+  <% end %>
   <%= form.submit t(".submit"), class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
   <%= link_to t("shared.cancel"), admin_users_path, class: "ml-3 underline" %>
 <% end %>

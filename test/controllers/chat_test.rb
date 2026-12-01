@@ -57,16 +57,24 @@ class ChatTest < ActionDispatch::IntegrationTest
     assert_difference("ChatMessage.count", -1) { delete chat_room_message_path(chat_rooms(:riders), other) }
   end
 
-  test "Helfer und Besucher haben den App-Bereich noch nicht" do
-    [ :helper, :visitor ].each do |name|
-      sign_in_as users(name)
-      get chat_rooms_path
-      assert_response :forbidden
-      get info_path
-      assert_response :forbidden
-      get start_path
-      assert_redirected_to guest_path
-    end
+  test "Besucher haben keinen Chat und kein Q&A" do
+    sign_in_as users(:visitor)
+    get chat_rooms_path
+    assert_response :forbidden
+    get info_path
+    assert_response :forbidden
+    get start_path
+    assert_redirected_to guest_path
+  end
+
+  test "Helfer haben den Chat, aber (noch) kein Q&A" do
+    sign_in_as users(:helper)
+    get chat_rooms_path
+    assert_response :success
+    get info_path
+    assert_response :forbidden
+    get start_path
+    assert_redirected_to guest_path
   end
 
   test "ohne Login kein Chat" do

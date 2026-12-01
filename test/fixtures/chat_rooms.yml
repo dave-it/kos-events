@@ -1,7 +1,7 @@
 announcements:
   name_de: Ankündigungen
   name_en: Announcements
-  audience: "{rider,helper,visitor}"
+  audience: "{rider}"
   organizers_only: true
   position: 1
 
@@ -18,3 +18,18 @@ helpers:
   audience: "{helper}"
   organizers_only: false
   position: 3
+
+helper_news:
+  name_de: Helfer-Ankündigungen
+  name_en: Volunteer announcements
+  audience: "{helper}"
+  organizers_only: true
+  position: 4
+
+video:
+  name_de: Videoteam
+  name_en: Video team
+  audience: "{helper}"
+  organizers_only: false
+  restricted: true
+  position: 5

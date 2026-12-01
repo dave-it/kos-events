@@ -5,6 +5,7 @@ class User < ApplicationRecord
   has_many :chat_messages, dependent: :nullify
   has_many :chat_reads, dependent: :delete_all
   has_many :push_subscriptions, dependent: :destroy
+  has_many :chat_memberships, dependent: :delete_all
 
   # Eigener ATSX-Zugang von Team-Konten (Benutzername und Passwort für data.atsx.org).
   # Das Passwort liegt verschlüsselt in der Datenbank, siehe config/initializers/active_record_encryption.rb.
@@ -35,6 +36,9 @@ class User < ApplicationRecord
 
   # Fahrer mit Profil und Organisatoren haben den vollen App-Bereich.
   def member? = staff_role? || (rider_role? && rider.present?)
+
+  # Alle, die die App mit Chat nutzen: Mitglieder und Helfer (Besucher nicht).
+  def app_user? = member? || helper_role?
 
   # Name im Chat: Fahrer nur mit abgekürztem Nachnamen (Schutz von Minderjährigen).
   def display_name

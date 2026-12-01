@@ -1,0 +1,88 @@
+<div class="mx-auto max-w-3xl space-y-5 px-4 py-6">
+  <header>
+    <p class="eyebrow"><%= t(".eyebrow") %></p>
+    <h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= t(".greeting", name: current_user.display_name) %></h1>
+  </header>
+
+  <section class="card">
+    <div class="flex items-center justify-between">
+      <h2 class="eyebrow"><%= t(".announcements") %></h2>
+      <%= link_to t(".all_channels"), chat_rooms_path, class: "text-sm text-white/60 underline underline-offset-4" %>
+    </div>
+    <% if @announcements.empty? %>
+      <p class="mt-3 text-sm text-white/60"><%= t(".no_announcements") %></p>
+    <% else %>
+      <ul class="mt-2 divide-y divide-white/10">
+        <% @announcements.each do |message| %>
+          <li>
+            <%= link_to chat_room_path(message.chat_room), class: "block py-3" do %>
+              <span class="text-xs text-white/50"><%= message.chat_room.name %> · <%= l message.created_at, format: "%d.%m. %H:%M" %></span>
+              <span class="mt-0.5 line-clamp-2 block"><%= message.body %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <section class="card !p-0 overflow-hidden">
+    <h2 class="eyebrow px-4 pt-4"><%= t(".channels") %></h2>
+    <% if @rooms.empty? %>
+      <p class="px-4 py-5 text-sm text-white/60"><%= t(".no_channels") %></p>
+    <% else %>
+      <ul class="mt-2 divide-y divide-white/10">
+        <% @rooms.each do |room| %>
+          <li>
+            <%= link_to chat_room_path(room), class: "flex items-center gap-3 px-4 py-3.5 hover:bg-white/5" do %>
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full <%= room.organizers_only? ? "bg-signal" : "bg-white/10" %>">
+                <%= app_icon(room.organizers_only? ? :flag : :users, "h-5 w-5") %>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-semibold"><%= room.name %></span>
+                <span class="block truncate text-sm text-white/50"><%= room.organizers_only? ? t(".read_only") : room.description %></span>
+              </span>
+              <% if (count = @unread[room.id]) %>
+                <span class="min-w-6 rounded-full bg-signal px-2 text-center text-xs font-bold leading-6" aria-label="<%= t("chat.unread", count: count) %>"><%= [ count, 99 ].min %></span>
+              <% end %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <h2 class="eyebrow"><%= t(".upcoming") %></h2>
+    <% if @upcoming.empty? %>
+      <p class="mt-2 text-sm text-white/60"><%= t(".none") %></p>
+    <% else %>
+      <ul class="mt-2 divide-y divide-white/10">
+        <% @upcoming.each do |event| %>
+          <li>
+            <%= link_to event_path(event), class: "block py-3 hover:text-white" do %>
+              <span class="font-semibold"><%= event.name %></span>
+              <span class="block text-sm text-white/50"><%= l(event.starts_at.to_date, format: :long) %><%= " · #{event.location}" if event.location.present? %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <section class="card flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0 flex-1 basis-56">
+      <h2 class="eyebrow"><%= t(".notifications") %></h2>
+      <p class="mt-2 text-sm text-white/60"><%= t(".notifications_text") %></p>
+    </div>
+    <%= link_to t(".notifications_link"), notification_settings_path, class: "text-sm font-semibold text-signal underline underline-offset-4" %>
+  </section>
+
+  <%= render "shared/install" %>
+
+  <section class="card flex items-center justify-between">
+    <h2 class="eyebrow"><%= t("shared.language") %></h2>
+    <%= render "shared/locale_switcher" %>
+  </section>
+
+  <%= button_to t("shared.sign_out"), session_path, method: :delete, class: "btn-ghost w-full", form_class: "block" %>
+</div>

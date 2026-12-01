@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_230000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,6 +56,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_230000) do
     t.index ["legacy_id"], name: "index_categories_on_legacy_id", unique: true, where: "(legacy_id IS NOT NULL)"
   end
 
+  create_table "chat_memberships", force: :cascade do |t|
+    t.bigint "chat_room_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_room_id", "user_id"], name: "index_chat_memberships_on_chat_room_id_and_user_id", unique: true
+    t.index ["chat_room_id"], name: "index_chat_memberships_on_chat_room_id"
+    t.index ["user_id"], name: "index_chat_memberships_on_user_id"
+  end
+
   create_table "chat_messages", force: :cascade do |t|
     t.bigint "chat_room_id", null: false
     t.bigint "user_id"
@@ -87,6 +97,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_230000) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "restricted", default: false, null: false
     t.index ["name_de"], name: "index_chat_rooms_on_name_de", unique: true
   end
 
@@ -151,6 +162,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_230000) do
     t.datetime "updated_at", null: false
     t.string "role", default: "rider", null: false
     t.string "locale", default: "en", null: false
+    t.integer "chat_room_ids", default: [], null: false, array: true
     t.index ["invited_by_id"], name: "index_invitations_on_invited_by_id"
     t.index ["rider_id"], name: "index_invitations_on_rider_id"
     t.index ["token"], name: "index_invitations_on_token", unique: true
@@ -279,6 +291,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_230000) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "categories", "events"
+  add_foreign_key "chat_memberships", "chat_rooms"
+  add_foreign_key "chat_memberships", "users"
   add_foreign_key "chat_messages", "chat_rooms"
   add_foreign_key "chat_messages", "users", on_delete: :nullify
   add_foreign_key "chat_reads", "chat_rooms"
