@@ -50,10 +50,10 @@ class LocalizationTest < ActionDispatch::IntegrationTest
   test "Einladungs-Mail nutzt die Fahrer-Sprache, nicht die des Teams" do
     riders(:ben).update!(locale: "en")
     mail = InvitationMailer.invite(invitations(:pending))
-    assert_equal "Invitation to the Paddock", mail.subject
+    assert_equal "Invitation to the Ice Cross Austria Hub", mail.subject
     assert_match "Hello Ben", mail.text_part.body.to_s
     riders(:ben).update!(locale: "de")
-    assert_equal "Einladung ins Fahrerlager", InvitationMailer.invite(invitations(:pending).reload).subject
+    assert_equal "Einladung zum Ice Cross Austria Hub", InvitationMailer.invite(invitations(:pending).reload).subject
   end
 
   test "Fahrer kann Sprache im Profil ändern, ungültige Werte werden abgelehnt" do

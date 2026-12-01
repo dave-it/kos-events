@@ -1,1 +1,9 @@
+<%= t("mail_layout.brand").upcase %>
+<%= "=" * t("mail_layout.brand").length %>
+
 <%= yield %>
+
+--
+<%= t("mail_layout.reason") %>
+<%= t("mail_layout.imprint") %>: <%= content_page_url("impressum") %>
+<%= t("mail_layout.privacy") %>: <%= content_page_url("datenschutz") %>

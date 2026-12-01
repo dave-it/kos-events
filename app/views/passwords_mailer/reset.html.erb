@@ -1,5 +1,13 @@
-<p>
-  <%= t(".intro") %>
-  <%= link_to t(".link"), edit_password_url(@user.password_reset_token) %>.
-  <%= t(".expires", time: distance_of_time_in_words(0, @user.password_reset_token_expires_in)) %>
-</p>
+<% url = edit_password_url(@user.password_reset_token) %>
+<% content_for :preheader, t(".intro") %>
+
+<h1 style="margin:0 0 16px;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:34px;font-weight:normal;line-height:1.1;letter-spacing:1px;text-transform:uppercase;color:#0b0b0c;">
+  <%= t(".title") %>
+</h1>
+<p style="margin:0;"><%= t(".intro") %></p>
+
+<%= render "shared/mail_button", url: url, label: t(".link") %>
+
+<p style="margin:0 0 8px;font-size:14px;color:#17181a;"><%= t(".expires", time: distance_of_time_in_words(0, @user.password_reset_token_expires_in)) %></p>
+<p style="margin:0 0 20px;font-size:14px;color:#17181a;"><%= t(".ignore") %></p>
+<%= render "shared/mail_fallback_link", url: url, text: t(".link_fallback") %>

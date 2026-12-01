@@ -7,4 +7,26 @@ class InvitationMailerTest < ActionMailer::TestCase
     assert_equal [ "ben@example.com" ], mail.to
     assert_match "/invitations/#{invitation.token}", mail.text_part.body.to_s
   end
+
+  test "Mail trägt Name und Aufmachung des Ice Cross Austria Hub" do
+    mail = InvitationMailer.invite(invitations(:pending))
+    html = mail.html_part.body.to_s
+    text = mail.text_part.body.to_s
+
+    assert_includes html, "Ice Cross Austria Hub"
+    assert_includes html, "landing/logo-white"
+    assert_includes html, "#d6202b"
+    assert_match %r{<a href="[^"]*/invitations/#{invitations(:pending).token}"}, html
+    assert_match %r{href="http://example.com/impressum"}, html
+    assert_match %r{href="http://example.com/datenschutz"}, html
+    assert_includes text, "ICE CROSS AUSTRIA HUB"
+    assert_match "/datenschutz", text
+  end
+
+  test "Passwort-Mail nutzt dieselbe Aufmachung" do
+    mail = PasswordsMailer.reset(users(:staff))
+    assert_includes mail.html_part.body.to_s, "Ice Cross Austria Hub"
+    assert_match %r{<a href="[^"]*/passwords/[^/"]+/edit"}, mail.html_part.body.to_s
+    assert_match "/passwords/", mail.text_part.body.to_s
+  end
 end

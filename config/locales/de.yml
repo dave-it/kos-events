@@ -1,7 +1,7 @@
 de:
   app:
-    title: Fahrerlager – Ice Cross Austria
-    manifest_description: Fahrerlager, Q&A, Chat und Ergebnisse des Ice Cross Weltcups.
+    title: Ice Cross Austria Hub
+    manifest_description: "Q&A, Chat und Ergebnisse des Ice Cross Weltcups."
     nav:
       label: App-Navigation
       home: Start
@@ -115,7 +115,7 @@ de:
       ride:
         kicker: Fahrer · alle Levels
         title: Mitfahren
-        text: Du willst Ice Cross ausprobieren oder beim Weltcup mitfahren? Fahrer bekommen ihren Zugang per Einladung und verwalten ihr Profil und ihre Anmeldungen im Fahrerlager.
+        text: Du willst Ice Cross ausprobieren oder beim Weltcup mitfahren? Fahrer bekommen ihren Zugang per Einladung und verwalten ihr Profil und ihre Anmeldungen im Ice Cross Austria Hub.
         link: Zum Fahrer-Login
         try: Training buchen
         register: Zum Rennen anmelden
@@ -253,7 +253,7 @@ de:
       intro_helper: "Lege ein Passwort für deinen Helfer-Zugang fest (%{email})."
       intro_visitor: "Lege ein Passwort für deinen Besucher-Zugang fest (%{email})."
       title: "Willkommen, %{name}!"
-      intro: "Lege ein Passwort für deinen Fahrerlager-Zugang fest (%{email})."
+      intro: "Lege ein Passwort für deinen Zugang zum Ice Cross Austria Hub fest (%{email})."
       password: Passwort (mind. 8 Zeichen)
       confirmation: Passwort wiederholen
       submit: Zugang aktivieren
@@ -270,7 +270,7 @@ de:
 
   hub:
     show:
-      title: Fahrerlager
+      title: Ice Cross Austria Hub
       greeting: "Hallo %{name}!"
       next_event: Nächstes Rennen
       days:
@@ -488,7 +488,7 @@ de:
       mismatch: Die Passwörter stimmen nicht überein.
       invalid: Der Link zum Zurücksetzen ist ungültig oder abgelaufen.
     invitations:
-      welcome: Willkommen im Fahrerlager!
+      welcome: Willkommen im Ice Cross Austria Hub!
       invalid: Diese Einladung ist ungültig oder abgelaufen.
     hub:
       saved: Profil gespeichert.
@@ -515,24 +515,35 @@ de:
 
   invitation_mailer:
     invite:
-      subject_helper: Einladung als Helfer
-      body_helper: du wurdest als Helfer eingeladen. Lege hier dein Passwort fest.
-      subject_staff: Einladung ins Team
-      subject_visitor: Einladung als Besucher
+      subject_helper: Einladung zum Ice Cross Austria Hub als Helfer
+      body_helper: Du wurdest als Helfer zum Ice Cross Austria Hub eingeladen. Lege dein Passwort fest, um loszulegen.
+      subject_staff: Einladung zum Ice Cross Austria Hub-Team
+      subject_visitor: Einladung zum Ice Cross Austria Hub als Besucher
       greeting_generic: "Hallo,"
-      body_staff: du wurdest als Mitarbeiter eingeladen. Lege hier dein Passwort fest.
-      body_visitor: du wurdest als Besucher eingeladen. Lege hier dein Passwort fest.
-      subject: Einladung ins Fahrerlager
+      body_staff: Du wurdest als Mitarbeiter zum Ice Cross Austria Hub eingeladen. Lege dein Passwort fest, um loszulegen.
+      body_visitor: Du wurdest als Besucher zum Ice Cross Austria Hub eingeladen. Lege dein Passwort fest, um loszulegen.
+      subject: Einladung zum Ice Cross Austria Hub
       greeting: "Hallo %{name},"
-      body: du wurdest ins Fahrerlager eingeladen. Lege hier dein Passwort fest.
+      body: Du wurdest zum Ice Cross Austria Hub eingeladen. Lege dein Passwort fest, um loszulegen.
       link: Passwort festlegen
+      link_fallback: "Funktioniert der Button nicht? Kopiere diesen Link in den Browser:"
       expires: "Der Link ist bis zum %{date} gültig."
+
+  mail_layout:
+    brand: Ice Cross Austria Hub
+    reason: Du erhältst diese E-Mail, weil sie für deine Adresse bei ice-cross.at angefordert wurde.
+    imprint: Impressum
+    privacy: Datenschutz
+    website: ice-cross.at
 
   passwords_mailer:
     reset:
       subject: Passwort zurücksetzen
-      intro: Du kannst dein Passwort hier zurücksetzen
-      link: Seite zum Zurücksetzen
+      title: Passwort zurücksetzen
+      intro: Mit dem Button wählst du ein neues Passwort für dein Konto im Ice Cross Austria Hub.
+      link: Passwort zurücksetzen
+      link_fallback: "Funktioniert der Button nicht? Kopiere diesen Link in den Browser:"
+      ignore: Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren.
       expires: "Der Link läuft in %{time} ab."
 
   activerecord:

@@ -60,6 +60,8 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   app_host = ENV.fetch("APP_HOST", "devel.ice-cross.at")
   config.action_mailer.default_url_options = { host: app_host, protocol: "https" }
+  # Das Logo im Mail-Kopf braucht eine vollständige Adresse.
+  config.action_mailer.asset_host = "https://#{app_host}"
   config.action_mailer.raise_delivery_errors = true
 
   # SMTP (IONOS) is configured through the environment (see .env.example). Without

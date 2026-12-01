@@ -1,7 +1,7 @@
 en:
   app:
-    title: Paddock – Ice Cross Austria
-    manifest_description: Paddock, Q&A, chat and results of the Ice Cross World Cup.
+    title: Ice Cross Austria Hub
+    manifest_description: "Q&A, chat and results of the Ice Cross World Cup."
     nav:
       label: App navigation
       home: Home
@@ -115,7 +115,7 @@ en:
       ride:
         kicker: Riders · all levels
         title: Race
-        text: Want to try Ice Cross or race in the World Cup? Riders get access by invitation and manage their profile and registrations in the Paddock.
+        text: Want to try Ice Cross or race in the World Cup? Riders get access by invitation and manage their profile and registrations in the Ice Cross Austria Hub.
         link: Rider login
         try: Book a training
         register: Register for the race
@@ -253,7 +253,7 @@ en:
       intro_helper: "Choose a password for your volunteer access (%{email})."
       intro_visitor: "Choose a password for your visitor access (%{email})."
       title: "Welcome, %{name}!"
-      intro: "Set a password for your Paddock access (%{email})."
+      intro: "Set a password for your Ice Cross Austria Hub access (%{email})."
       password: Password (min. 8 characters)
       confirmation: Repeat password
       submit: Activate access
@@ -270,7 +270,7 @@ en:
 
   hub:
     show:
-      title: Paddock
+      title: Ice Cross Austria Hub
       greeting: "Hi %{name}!"
       next_event: Next race
       days:
@@ -488,7 +488,7 @@ en:
       mismatch: The passwords do not match.
       invalid: The reset link is invalid or has expired.
     invitations:
-      welcome: Welcome to the Paddock!
+      welcome: Welcome to the Ice Cross Austria Hub!
       invalid: This invitation is invalid or has expired.
     hub:
       saved: Profile saved.
@@ -515,24 +515,35 @@ en:
 
   invitation_mailer:
     invite:
-      subject_helper: Invitation as a volunteer
-      body_helper: you have been invited as a volunteer. Set your password here.
-      subject_staff: Invitation to the team
-      subject_visitor: Invitation as a visitor
+      subject_helper: Invitation to the Ice Cross Austria Hub as a volunteer
+      body_helper: You have been invited to the Ice Cross Austria Hub as a volunteer. Set your password to get started.
+      subject_staff: Invitation to the Ice Cross Austria Hub team
+      subject_visitor: Invitation to the Ice Cross Austria Hub as a visitor
       greeting_generic: "Hello,"
-      body_staff: you have been invited as staff. Set your password here.
-      body_visitor: you have been invited as a visitor. Set your password here.
-      subject: Invitation to the Paddock
+      body_staff: You have been invited to the Ice Cross Austria Hub as staff. Set your password to get started.
+      body_visitor: You have been invited to the Ice Cross Austria Hub as a visitor. Set your password to get started.
+      subject: Invitation to the Ice Cross Austria Hub
       greeting: "Hello %{name},"
-      body: you have been invited to the Paddock. Set your password here.
+      body: You have been invited to the Ice Cross Austria Hub. Set your password to get started.
       link: Set password
+      link_fallback: "Button not working? Copy this link into your browser:"
       expires: "The link is valid until %{date}."
+
+  mail_layout:
+    brand: Ice Cross Austria Hub
+    reason: You are receiving this email because it was requested for your address at ice-cross.at.
+    imprint: Imprint
+    privacy: Privacy
+    website: ice-cross.at
 
   passwords_mailer:
     reset:
       subject: Reset your password
-      intro: You can reset your password here
-      link: password reset page
+      title: Reset your password
+      intro: Use the button below to choose a new password for your Ice Cross Austria Hub account.
+      link: Reset password
+      link_fallback: "Button not working? Copy this link into your browser:"
+      ignore: If you did not ask for this, you can safely ignore this email.
       expires: "This link will expire in %{time}."
 
   activerecord:
