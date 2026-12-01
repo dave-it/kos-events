@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -76,6 +76,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.text "info_en"
     t.string "registration_url"
     t.datetime "registration_deadline"
+    t.integer "atsx_event_id"
+    t.datetime "atsx_synced_at"
     t.index ["legacy_id"], name: "index_events_on_legacy_id", unique: true, where: "(legacy_id IS NOT NULL)"
     t.index ["published"], name: "index_events_on_published"
     t.index ["starts_at"], name: "index_events_on_starts_at"
@@ -166,6 +168,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.integer "trial_number"
     t.json "qualification_times", default: [], null: false
     t.float "points"
+    t.boolean "fee_paid", default: false, null: false
+    t.boolean "atsx_season_license", default: false, null: false
+    t.boolean "atsx_event_license", default: false, null: false
+    t.integer "wr_rank"
+    t.integer "wr_points"
+    t.integer "wc_rank"
+    t.integer "wc_points"
     t.index ["category_id", "rider_id"], name: "index_registrations_on_category_id_and_rider_id", unique: true
     t.index ["category_id", "start_number"], name: "index_registrations_on_category_id_and_start_number", unique: true, where: "(start_number IS NOT NULL)"
     t.index ["category_id"], name: "index_registrations_on_category_id"
@@ -191,6 +200,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.datetime "public_profile_consented_at"
     t.string "locale", default: "en", null: false
     t.integer "legacy_id"
+    t.string "atsx_code"
+    t.index ["atsx_code"], name: "index_riders_on_atsx_code", unique: true, where: "(atsx_code IS NOT NULL)"
     t.index ["email"], name: "index_riders_on_email", unique: true
     t.index ["legacy_id"], name: "index_riders_on_legacy_id", unique: true, where: "(legacy_id IS NOT NULL)"
     t.index ["public_profile"], name: "index_riders_on_public_profile"
@@ -216,6 +227,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
     t.boolean "notify_announcements_email", default: true, null: false
     t.boolean "notify_chat_push", default: true, null: false
     t.boolean "notify_chat_email", default: false, null: false
+    t.string "atsx_username"
+    t.text "atsx_password"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.index ["role"], name: "index_users_on_role"
   end
