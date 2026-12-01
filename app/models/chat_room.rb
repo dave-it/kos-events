@@ -18,7 +18,7 @@ class ChatRoom < ApplicationRecord
   scope :ordered, -> { order(:position, :name_de) }
 
   def self.readable_by(user)
-    return all if user.staff_role?
+    return all if user.chat_organizer?
 
     where("? = ANY(audience)", user.role)
       .where("NOT chat_rooms.restricted OR EXISTS (SELECT 1 FROM chat_memberships m WHERE m.chat_room_id = chat_rooms.id AND m.user_id = ?)", user.id)
@@ -27,10 +27,10 @@ class ChatRoom < ApplicationRecord
   def readable_by?(user)
     return false unless user
 
-    user.staff_role? || (audience.include?(user.role) && (!restricted? || memberships.exists?(user_id: user.id)))
+    user.chat_organizer? || (audience.include?(user.role) && (!restricted? || memberships.exists?(user_id: user.id)))
   end
 
-  def writable_by?(user) = readable_by?(user) && (user.staff_role? || !organizers_only?)
+  def writable_by?(user) = readable_by?(user) && (user.chat_organizer? || !organizers_only?)
 
   def name(locale = I18n.locale) = locale.to_s == "de" ? name_de : name_en
 

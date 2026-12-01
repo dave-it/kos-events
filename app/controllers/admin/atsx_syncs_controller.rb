@@ -1,6 +1,7 @@
 module Admin
   # "ATSX-Daten aktualisieren": gleicht die Aufstellung eines Events mit den ATSX-Anmeldungen ab.
   class AtsxSyncsController < BaseController
+    require_permission :lineup
     MAX_LISTED = 5
 
     def create

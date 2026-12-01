@@ -7,18 +7,18 @@
 
   <%
     nav = [
-      [ t("admin.nav.events"), admin_events_path, %w[events categories registrations] ],
-      [ t("admin.nav.riders"), admin_riders_path, %w[riders] ],
-      [ t("admin.nav.users"), admin_users_path, %w[users] ],
-      [ t("admin.nav.pages"), admin_pages_path, %w[pages] ],
-      [ t("admin.nav.chat"), admin_chat_rooms_path, %w[chat_rooms] ],
+      (current_user.can?(:lineup) || current_user.can?(:events)) && [ t("admin.nav.events"), admin_events_path, %w[events categories registrations waivers atsx_syncs] ],
+      current_user.can?(:riders) && [ t("admin.nav.riders"), admin_riders_path, %w[riders] ],
+      current_user.staff_role? && [ t("admin.nav.users"), admin_users_path, %w[users] ],
+      current_user.can?(:pages) && [ t("admin.nav.pages"), admin_pages_path, %w[pages] ],
+      current_user.can?(:chat) && [ t("admin.nav.chat"), admin_chat_rooms_path, %w[chat_rooms] ],
       [ t("admin.nav.settings"), admin_settings_path, %w[settings] ]
-    ]
+    ].select(&:itself)
   %>
   <body class="min-h-dvh bg-[#eef3f7] text-ink antialiased">
     <header class="bg-ink text-white">
       <div class="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
-        <%= link_to admin_events_path, class: "flex items-center gap-3", "aria-label": t("admin.layout.title") do %>
+        <%= link_to admin_landing_path, class: "flex items-center gap-3", "aria-label": t("admin.layout.title") do %>
           <%= image_tag "landing/logo-white.png", alt: t("public.brand"), class: "h-8 w-auto" %>
           <span class="hidden text-xs font-semibold uppercase tracking-[0.2em] text-white/50 sm:inline"><%= t("admin.layout.badge") %></span>
         <% end %>

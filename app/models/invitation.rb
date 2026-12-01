@@ -1,6 +1,6 @@
 class Invitation < ApplicationRecord
   EXPIRES_IN = 14.days
-  ROLES = %w[rider staff helper visitor].freeze
+  ROLES = %w[rider staff subadmin helper visitor].freeze
 
   belongs_to :rider, optional: true
   belongs_to :invited_by, class_name: "User"
@@ -30,6 +30,7 @@ class Invitation < ApplicationRecord
     transaction do
       user = User.new(email_address: email, password: password,
                       password_confirmation: password_confirmation, role: role)
+      user.permissions = permissions & User::PERMISSIONS if role == "subadmin"
       user.save!
       rider&.update!(user: user)
       join_chat_groups(user)

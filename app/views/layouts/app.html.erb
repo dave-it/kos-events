@@ -9,16 +9,16 @@
   <%
     rider = current_user.rider
     helper = current_user.helper_role?
-    home_path = helper ? guest_path : (rider ? hub_path : admin_events_path)
+    home_path = helper ? guest_path : (rider ? hub_path : admin_landing_path)
     tabs = [
       [ :home, (rider || helper) ? t("app.nav.home") : t("app.nav.admin"), home_path, (controller_name == "hub" && action_name == "show") || controller_name == "guest" ],
       [ :chat, t("app.nav.chat"), chat_rooms_path, controller_name == "chat_rooms" ],
       [ :help, t("app.nav.info"), info_path, controller_name == "info" ],
       [ :trophy, t("app.nav.results"), events_path, controller_name == "events" ]
     ]
-    tabs.reject! { |tab| tab.first == :help } if helper # Fragen & Antworten gibt es bisher nur für Fahrer
+    tabs.reject! { |tab| tab.first == :help } unless current_user.member? # Fragen & Antworten gibt es bisher nur für Fahrer und Admins
     tabs << [ :user, t("app.nav.profile"), profile_hub_path, controller_name == "hub" && action_name != "show" ] if rider
-    tabs << [ :settings, t("app.nav.admin"), admin_events_path, false ] if rider && current_user.staff_role?
+    tabs << [ :settings, t("app.nav.admin"), admin_landing_path, false ] if rider && current_user.team?
     focus = content_for?(:focus)
   %>
   <body class="min-h-dvh bg-ink text-white antialiased">

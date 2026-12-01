@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -163,6 +163,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_110000) do
     t.string "role", default: "rider", null: false
     t.string "locale", default: "en", null: false
     t.integer "chat_room_ids", default: [], null: false, array: true
+    t.string "permissions", default: [], null: false, array: true
     t.index ["invited_by_id"], name: "index_invitations_on_invited_by_id"
     t.index ["rider_id"], name: "index_invitations_on_rider_id"
     t.index ["token"], name: "index_invitations_on_token", unique: true
@@ -269,6 +270,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_110000) do
     t.boolean "notify_chat_email", default: false, null: false
     t.string "atsx_username"
     t.text "atsx_password"
+    t.string "permissions", default: [], null: false, array: true
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.index ["role"], name: "index_users_on_role"
   end

@@ -24,13 +24,17 @@
         <%= app_icon :external, "h-4 w-4" %><%= t(".public_page") %>
       <% end %>
     <% end %>
+    <% if current_user.can?(:waivers) %>
     <%= link_to admin_event_waivers_path(@event), class: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" do %>
       <%= app_icon :doc, "h-4 w-4" %><%= t(".waivers") %>
       <% if (pending = lineup.pending_waivers_total).positive? %><span class="rounded-full bg-amber-500 px-2 text-xs text-white"><%= pending %></span><% end %>
     <% end %>
+    <% end %>
+    <% if current_user.can?(:events) %>
     <%= link_to t(".edit"), edit_admin_event_path(@event), class: "rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" %>
     <%= button_to t(".delete"), admin_event_path(@event), method: :delete, form: { data: { turbo_confirm: t(".delete_confirm") } },
           class: "cursor-pointer rounded-lg border border-red-200 bg-white px-3 py-2 text-red-700 hover:bg-red-50" %>
+    <% end %>
   </div>
 </div>
 
@@ -79,7 +83,7 @@
               </div>
               <div class="flex items-center justify-between gap-3">
                 <%= f.submit t("admin.lineup.register"), class: "cursor-pointer rounded-lg bg-ink px-4 py-2.5 text-white hover:bg-ink-soft" %>
-                <%= link_to t("admin.lineup.new_rider"), new_admin_rider_path, class: "text-sm underline" %>
+                <% if current_user.can?(:riders) %><%= link_to t("admin.lineup.new_rider"), new_admin_rider_path, class: "text-sm underline" %><% end %>
               </div>
             <% end %>
           <% end %>
@@ -111,6 +115,7 @@
   <%= render "admin/events/table", lineup: lineup %>
 </div>
 
+<% if current_user.can?(:events) %>
 <details class="mt-8 rounded-xl border border-slate-200 bg-white p-5">
   <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wider text-slate-600"><%= t("admin.lineup.manage_categories") %></summary>
   <ul class="mt-4 divide-y divide-slate-100 text-sm">
@@ -128,3 +133,4 @@
     <%= f.submit t(".add"), class: "cursor-pointer rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-soft" %>
   <% end %>
 </details>
+<% end %>

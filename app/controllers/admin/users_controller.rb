@@ -1,7 +1,12 @@
 module Admin
-  # Zugänge für Mitarbeiter (staff) und Besucher (visitor). Fahrer werden über die Fahrerliste eingeladen.
+  # Zugänge für das Team (Admin, Subadmin), Helfer (helper) und Besucher (visitor).
+  # Fahrer werden über die Fahrerliste eingeladen. Nur Admins vergeben Zugänge und Rechte.
   class UsersController < BaseController
-    INVITABLE_ROLES = %w[staff helper visitor].freeze
+    before_action :require_staff
+    before_action :set_user, only: %i[edit update]
+
+    INVITABLE_ROLES = %w[staff subadmin helper visitor].freeze
+    TEAM_ROLES = %w[staff subadmin].freeze
 
     def index
       @users = User.where(role: INVITABLE_ROLES).includes(:push_subscriptions).order(:role, :email_address)
@@ -10,12 +15,14 @@ module Admin
 
     def new
       # Einladungen gehen standardmäßig auf Englisch hinaus, unabhängig von der Sprache des Teams.
-      @invitation = Invitation.new(role: "visitor", locale: "en")
+      @invitation = Invitation.new(role: "visitor", locale: "en", permissions: User::SUBADMIN_DEFAULTS)
     end
 
     def create
       @invitation = Invitation.new(invitation_params.merge(invited_by: current_user))
-      if @invitation.role != "staff" && !Rails.configuration.x.login_open
+      @invitation.permissions = [] unless @invitation.role == "subadmin"
+      @invitation.permissions = @invitation.permissions & User::PERMISSIONS
+      if !TEAM_ROLES.include?(@invitation.role) && !Rails.configuration.x.login_open
         redirect_to admin_users_path, alert: t("flash.riders.login_closed")
       elsif INVITABLE_ROLES.include?(@invitation.role) && @invitation.save
         InvitationMailer.invite(@invitation).deliver_later
@@ -25,6 +32,27 @@ module Admin
       else
         @invitation.errors.add(:role, :inclusion) unless INVITABLE_ROLES.include?(@invitation.role)
         render :new, status: :unprocessable_entity
+      end
+    end
+
+    # Rolle (Admin oder Subadmin) und Rechte eines Team-Kontos ändern.
+    def edit
+    end
+
+    def update
+      attributes = params.expect(user: [ :role, { permissions: [] } ])
+      role = attributes[:role].presence || @user.role
+      if @user == current_user && role != @user.role
+        return redirect_to edit_admin_user_path(@user), alert: t("flash.users.cannot_change_own_role")
+      end
+      return head :unprocessable_entity unless TEAM_ROLES.include?(role)
+
+      @user.role = role
+      @user.permissions = role == "subadmin" ? Array(attributes[:permissions]) : []
+      if @user.save
+        redirect_to admin_users_path, notice: t("flash.users.permissions_saved", email: @user.email_address)
+      else
+        render :edit, status: :unprocessable_entity
       end
     end
 
@@ -39,8 +67,10 @@ module Admin
     end
 
     private
+      def set_user = @user = User.where(role: TEAM_ROLES).find(params[:id])
+
       def invitation_params
-        params.expect(invitation: [ :email, :role, :locale, { chat_room_ids: [] } ])
+        params.expect(invitation: [ :email, :role, :locale, { chat_room_ids: [], permissions: [] } ])
       end
   end
 end

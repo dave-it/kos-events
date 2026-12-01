@@ -3,8 +3,10 @@
 
 <div class="flex flex-wrap items-end justify-between gap-4">
   <h1 class="font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+  <% if current_user.can?(:events) %>
   <%= link_to new_admin_event_path, class: "inline-flex items-center gap-1.5 rounded-lg bg-signal px-4 py-2.5 text-sm font-semibold text-white hover:bg-signal-dark" do %>
     <%= app_icon :plus, "h-4 w-4" %><%= t(".new") %>
+  <% end %>
   <% end %>
 </div>
 
@@ -21,7 +23,7 @@
     <tbody>
       <% @events.each do |event| %>
         <tr class="border-t border-slate-100 even:bg-slate-50">
-          <td class="px-4 py-3 font-semibold"><%= link_to event.name, admin_event_path(event), class: "hover:underline" %></td>
+          <td class="px-4 py-3 font-semibold"><%= link_to event.name, (current_user.can?(:lineup) ? admin_event_path(event) : edit_admin_event_path(event)), class: "hover:underline" %></td>
           <td class="px-4 py-3 tabular-nums"><%= l event.starts_at.to_date %></td>
           <td class="hidden px-4 py-3 text-slate-600 sm:table-cell"><%= event.location %></td>
           <td class="px-4 py-3">

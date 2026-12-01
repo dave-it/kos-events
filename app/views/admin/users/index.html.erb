@@ -15,14 +15,19 @@
 <% end %>
 
 <table class="mt-6 w-full bg-white rounded-lg border border-gray-200 text-sm">
-  <thead class="text-left text-gray-500"><tr><th class="p-3"><%= t(".email") %></th><th class="p-3"><%= t(".role") %></th><th class="p-3"><%= t("admin.riders.index.push") %></th><th class="p-3"></th></tr></thead>
+  <thead class="text-left text-gray-500"><tr><th class="p-3"><%= t(".email") %></th><th class="p-3"><%= t(".role") %></th><th class="p-3"><%= t(".rights") %></th><th class="p-3"><%= t("admin.riders.index.push") %></th><th class="p-3"></th></tr></thead>
   <tbody>
     <% @users.each do |user| %>
       <tr class="border-t border-gray-100">
         <td class="p-3"><%= user.email_address %></td>
         <td class="p-3"><%= t("admin.users.roles.#{user.role}") %></td>
+        <td class="p-3 text-gray-600">
+          <% if user.subadmin_role? %><%= user.permissions.map { |p| t("admin.permissions.#{p}.name") }.to_sentence.presence || t(".no_rights") %>
+          <% elsif user.staff_role? %><%= t(".all_rights") %><% end %>
+        </td>
         <td class="p-3"><%= user.push_subscriptions.any? ? "✓ #{user.push_subscriptions.size}" : "–" %></td>
         <td class="p-3 text-right">
+          <% if user.team? %><%= link_to t(".edit_rights"), edit_admin_user_path(user), class: "mr-3 underline" %><% end %>
           <% unless user == current_user %>
             <%= button_to t(".revoke"), admin_user_path(user), method: :delete, form: { data: { turbo_confirm: t(".confirm_revoke", email: user.email_address) } }, class: "underline text-red-600 cursor-pointer" %>
           <% end %>
@@ -33,6 +38,7 @@
       <tr class="border-t border-gray-100 text-gray-500">
         <td class="p-3"><%= invitation.email %></td>
         <td class="p-3"><%= t("admin.users.roles.#{invitation.role}") %></td>
+        <td class="p-3"></td>
         <td class="p-3"></td>
         <td class="p-3 text-right"><%= t(".invited") %></td>
       </tr>

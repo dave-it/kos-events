@@ -1,6 +1,7 @@
 module Admin
   # Hochgeladene Waiver eines Events prüfen: ansehen, bestätigen oder zurückweisen.
   class WaiversController < BaseController
+    require_permission :waivers
     include SendsFiles
 
     before_action :set_event

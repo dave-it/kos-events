@@ -264,6 +264,7 @@ de:
     show:
       title_generic: Willkommen!
       intro_staff: "Lege ein Passwort für deinen Mitarbeiter-Zugang fest (%{email})."
+      intro_subadmin: "Lege ein Passwort für deinen Team-Zugang fest (%{email})."
       intro_helper: "Lege ein Passwort für deinen Helfer-Zugang fest (%{email})."
       intro_visitor: "Lege ein Passwort für deinen Besucher-Zugang fest (%{email})."
       title: "Willkommen, %{name}!"
@@ -408,7 +409,8 @@ de:
     users:
       roles:
         helper: Helfer
-        staff: Organisator
+        staff: Admin
+        subadmin: Subadmin
         visitor: Besucher
         rider: Fahrer
       index:
@@ -420,6 +422,15 @@ de:
         revoke: Entziehen
         confirm_revoke: "Zugang für %{email} wirklich entziehen?"
         link_hint: "Einladungslink (gilt 14 Tage). Falls keine Mail ankommt, direkt weitergeben:"
+        rights: Rechte
+        all_rights: Alle
+        no_rights: Keine
+        edit_rights: Rechte ändern
+      edit:
+        title: Rolle und Rechte
+        role: Rolle
+        role_hint: Admins dürfen alles. Subadmins dürfen nur, was du unten erlaubst.
+        submit: Speichern
       new:
         title: Zugang einladen
         email: E-Mail-Adresse
@@ -572,6 +583,27 @@ de:
         note: Hinweis an den Fahrer (beim Zurückschicken)
         note_placeholder: z. B. Unterschrift fehlt
         reject: Zurückschicken
+    permissions:
+      legend: Rechte eines Subadmins
+      hint: Gilt nur für Subadmins. Admins dürfen immer alles.
+      lineup:
+        name: Aufstellung & Check-in
+        hint: Aufstellung sehen, Fahrer einchecken, Gebühr, Verzicht und Lizenz abhaken, mit ATSX abgleichen.
+      waivers:
+        name: Verzichtserklärungen prüfen
+        hint: Hochgeladene Waiver ansehen, bestätigen oder zurückschicken.
+      events:
+        name: Events & Kategorien
+        hint: Events, Kategorien und Waiver-Formulare anlegen, ändern und löschen.
+      riders:
+        name: Fahrer
+        hint: Fahrer verwalten und Fahrer einladen.
+      pages:
+        name: Webseiten-Texte
+        hint: Texte der Webseite bearbeiten, auch die Rechtstexte.
+      chat:
+        name: Chat
+        hint: Alle Kanäle lesen, Ankündigungen schreiben, Kanäle und Gruppen verwalten.
     lineup:
       title: Aufstellung
       categories: Kategorien
@@ -646,6 +678,8 @@ de:
       invited: "Einladung an %{email} gesendet."
       revoked: "Zugang für %{email} entzogen."
       cannot_revoke_self: Du kannst dir nicht selbst den Zugang entziehen.
+      permissions_saved: "Rolle und Rechte von %{email} gespeichert."
+      cannot_change_own_role: Du kannst deine eigene Rolle nicht ändern.
     pages:
       created: Seite angelegt.
       saved: Seite gespeichert.
@@ -718,6 +752,8 @@ de:
       subject_visitor: Einladung zum Ice Cross Austria Hub als Besucher
       greeting_generic: "Hallo,"
       body_staff: Du wurdest als Mitarbeiter zum Ice Cross Austria Hub eingeladen. Lege dein Passwort fest, um loszulegen.
+      subject_subadmin: Einladung zum Ice Cross Austria Hub-Team
+      body_subadmin: Du wurdest als Subadmin zum Ice Cross Austria Hub eingeladen. Lege dein Passwort fest, um loszulegen.
       body_visitor: Du wurdest als Besucher zum Ice Cross Austria Hub eingeladen. Lege dein Passwort fest, um loszulegen.
       subject: Einladung zum Ice Cross Austria Hub
       greeting: "Hallo %{name},"

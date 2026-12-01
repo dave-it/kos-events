@@ -27,7 +27,7 @@ class InvitationsController < ApplicationController
     def set_invitation
       @invitation = Invitation.find_pending(params[:token])
       return redirect_to new_session_path, alert: t("flash.invitations.invalid") unless @invitation
-      unless @invitation.role == "staff" || Rails.configuration.x.login_open
+      unless %w[staff subadmin].include?(@invitation.role) || Rails.configuration.x.login_open
         return redirect_to new_session_path, alert: t("flash.sessions.closed")
       end
 

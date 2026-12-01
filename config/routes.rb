@@ -40,7 +40,7 @@ Rails.application.routes.draw do
   namespace :admin do
     resource :settings, only: %i[show update]
     resources :chat_rooms, except: :show
-    resources :users, only: %i[index new create destroy]
+    resources :users, only: %i[index new create edit update destroy]
     resources :riders, only: %i[index show new create] do
       post :invite, on: :member
     end

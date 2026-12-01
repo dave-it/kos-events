@@ -15,7 +15,17 @@ class User < ApplicationRecord
   def atsx_configured? = atsx_username.present? && atsx_password.present?
 
   # staff = Organisatoren, helper = Helfer beim Weltcup-Event, visitor = Besucher.
-  enum :role, { rider: "rider", staff: "staff", helper: "helper", visitor: "visitor" }, default: :rider, suffix: :role
+  # staff = Admin (darf alles), subadmin = Team-Konto mit einstellbaren Rechten (siehe PERMISSIONS).
+  enum :role, { rider: "rider", staff: "staff", subadmin: "subadmin", helper: "helper", visitor: "visitor" }, default: :rider, suffix: :role
+
+  # Rechte eines Subadmins: lineup = Aufstellung, Check-in und ATSX-Abgleich; waivers = Verzichtserklärungen prüfen;
+  # events = Events und Kategorien bearbeiten; riders = Fahrer verwalten und einladen; pages = Webseiten-Texte;
+  # chat = alle Chat-Kanäle lesen, Ankündigungen schreiben, Kanäle verwalten.
+  PERMISSIONS = %w[lineup waivers events riders pages chat].freeze
+  SUBADMIN_DEFAULTS = %w[lineup waivers].freeze
+
+  normalizes :permissions, with: ->(list) { Array(list).compact_blank.uniq }
+  validate :permissions_known
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
@@ -23,7 +33,16 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 }, allow_nil: true
 
   # Solange der Login gesperrt ist, kommt nur das Team hinein.
-  def login_allowed? = staff_role? || Rails.configuration.x.login_open
+  def login_allowed? = team? || Rails.configuration.x.login_open
+
+  # Admin oder Subadmin: Zugang zum Team-Bereich (auch solange die Anmeldung für andere gesperrt ist).
+  def team? = staff_role? || subadmin_role?
+
+  # Darf das Konto dieses Recht nutzen? Admins dürfen alles, Subadmins nur die ausgewählten.
+  def can?(permission) = staff_role? || (subadmin_role? && permissions.include?(permission.to_s))
+
+  # Wie ein Organisator im Chat: alle Kanäle lesen, Ankündigungen schreiben, Nachrichten löschen.
+  def chat_organizer? = can?(:chat)
 
   NOTIFICATION_CATEGORIES = %i[announcements chat].freeze
   NOTIFICATION_CHANNELS = %i[push email].freeze
@@ -38,7 +57,7 @@ class User < ApplicationRecord
   def member? = staff_role? || (rider_role? && rider.present?)
 
   # Alle, die die App mit Chat nutzen: Mitglieder und Helfer (Besucher nicht).
-  def app_user? = member? || helper_role?
+  def app_user? = member? || helper_role? || chat_organizer?
 
   # Name im Chat: Fahrer nur mit abgekürztem Nachnamen (Schutz von Minderjährigen).
   def display_name
@@ -46,4 +65,9 @@ class User < ApplicationRecord
 
     email_address.split("@").first.split(/[._-]+/).map(&:capitalize).join(" ")
   end
+
+  private
+    def permissions_known
+      errors.add(:permissions, :inclusion) if (permissions - PERMISSIONS).any?
+    end
 end

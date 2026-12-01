@@ -1,5 +1,6 @@
 module Admin
   class RidersController < BaseController
+    require_permission :riders
     before_action :set_rider, only: %i[show invite]
 
     def index

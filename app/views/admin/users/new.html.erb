@@ -16,6 +16,7 @@
     <%= form.label :locale, t(".locale"), class: "text-sm text-gray-600" %>
     <%= form.select :locale, available_locales.map { |l| [ t("shared.locale_names.#{l}"), l ] }, {}, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
   </div>
+  <%= render "admin/users/permissions", selected: @invitation.permissions, field_name: "invitation[permissions][]" %>
   <% groups = ChatRoom.where(restricted: true).ordered %>
   <% if groups.any? %>
     <fieldset class="my-4">

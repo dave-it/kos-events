@@ -1,5 +1,6 @@
 module Admin
   class ChatRoomsController < BaseController
+    require_permission :chat
     before_action :set_room, only: %i[edit update destroy]
 
     def index

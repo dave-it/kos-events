@@ -25,8 +25,14 @@ class ApplicationController < ActionController::Base
 
     def current_user = Current.user
 
+    # Nur Admins (nicht Subadmins).
     def require_staff
       head :forbidden unless current_user&.staff_role?
+    end
+
+    # Admin oder Subadmin: Zugang zum Team-Bereich.
+    def require_team
+      head :forbidden unless current_user&.team?
     end
 
     def require_guest

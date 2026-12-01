@@ -264,6 +264,7 @@ en:
     show:
       title_generic: Welcome!
       intro_staff: "Choose a password for your staff access (%{email})."
+      intro_subadmin: "Choose a password for your team access (%{email})."
       intro_helper: "Choose a password for your volunteer access (%{email})."
       intro_visitor: "Choose a password for your visitor access (%{email})."
       title: "Welcome, %{name}!"
@@ -408,7 +409,8 @@ en:
     users:
       roles:
         helper: Volunteer
-        staff: Organizer
+        staff: Admin
+        subadmin: Subadmin
         visitor: Visitor
         rider: Rider
       index:
@@ -420,6 +422,15 @@ en:
         revoke: Revoke
         confirm_revoke: "Really revoke access for %{email}?"
         link_hint: "Invitation link (valid for 14 days). If no email arrives, share it directly:"
+        rights: Rights
+        all_rights: All
+        no_rights: None
+        edit_rights: Edit rights
+      edit:
+        title: Role and rights
+        role: Role
+        role_hint: Admins can do everything. Subadmins can only do what you allow below.
+        submit: Save
       new:
         title: Invite someone
         email: Email address
@@ -572,6 +583,27 @@ en:
         note: Note for the rider (when sending back)
         note_placeholder: e.g. signature missing
         reject: Send back
+    permissions:
+      legend: Rights of a subadmin
+      hint: Only applies to subadmins. Admins can always do everything.
+      lineup:
+        name: Lineup & check-in
+        hint: See the lineup, check riders in, mark fee, waiver and licence, sync with ATSX.
+      waivers:
+        name: Check waivers
+        hint: Review uploaded waivers and confirm or send them back.
+      events:
+        name: Events & categories
+        hint: Create, edit and delete events, categories and waiver forms.
+      riders:
+        name: Riders
+        hint: Manage riders and send invitations to riders.
+      pages:
+        name: Website pages
+        hint: Edit the texts on the website, including the legal pages.
+      chat:
+        name: Chat
+        hint: Read all channels, write announcements, manage channels and groups.
     lineup:
       title: Lineup
       categories: Categories
@@ -646,6 +678,8 @@ en:
       invited: "Invitation sent to %{email}."
       revoked: "Access revoked for %{email}."
       cannot_revoke_self: You cannot revoke your own access.
+      permissions_saved: "Role and rights of %{email} saved."
+      cannot_change_own_role: You cannot change your own role.
     pages:
       created: Page created.
       saved: Page saved.
@@ -718,6 +752,8 @@ en:
       subject_visitor: Invitation to the Ice Cross Austria Hub as a visitor
       greeting_generic: "Hello,"
       body_staff: You have been invited to the Ice Cross Austria Hub as staff. Set your password to get started.
+      subject_subadmin: Invitation to the Ice Cross Austria Hub team
+      body_subadmin: You have been invited to the Ice Cross Austria Hub as a subadmin. Set your password to get started.
       body_visitor: You have been invited to the Ice Cross Austria Hub as a visitor. Set your password to get started.
       subject: Invitation to the Ice Cross Austria Hub
       greeting: "Hello %{name},"

@@ -7,7 +7,7 @@
   </div>
 
   <section class="flex h-dvh min-w-0 flex-col" data-controller="chat"
-           data-chat-user-value="<%= current_user.id %>" data-chat-staff-value="<%= current_user.staff_role? %>"
+           data-chat-user-value="<%= current_user.id %>" data-chat-staff-value="<%= current_user.chat_organizer? %>"
            data-chat-read-url-value="<%= read_chat_room_path(@room) %>" data-chat-confirm-value="<%= t(".confirm_delete") %>">
     <%= turbo_stream_from @room, channel: ChatStreamsChannel %>
 

@@ -7,8 +7,8 @@ class HomeController < ApplicationController
   end
 
   def index
-    if current_user.staff_role?
-      redirect_to admin_events_path
+    if current_user.team?
+      redirect_to helpers.admin_landing_path
     elsif current_user.visitor_role? || current_user.helper_role?
       redirect_to guest_path
     else

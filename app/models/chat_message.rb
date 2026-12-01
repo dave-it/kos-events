@@ -14,5 +14,5 @@ class ChatMessage < ApplicationRecord
 
   def author_name = user&.display_name || "–"
 
-  def deletable_by?(other) = other.present? && (other.staff_role? || user_id == other.id)
+  def deletable_by?(other) = other.present? && (other.chat_organizer? || user_id == other.id)
 end

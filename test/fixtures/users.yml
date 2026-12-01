@@ -19,3 +19,9 @@ helper:
   email_address: helfer@example.com
   password_digest: <%= password_digest %>
   role: helper
+
+subadmin:
+  email_address: sub@example.com
+  password_digest: <%= password_digest %>
+  role: subadmin
+  permissions: "{lineup,waivers}"

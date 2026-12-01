@@ -1,5 +1,6 @@
 module Admin
   class PagesController < BaseController
+    require_permission :pages
     before_action :set_page, only: %i[edit update destroy]
 
     def index

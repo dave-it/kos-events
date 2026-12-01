@@ -17,6 +17,6 @@
   <% end %>
 </ul>
 <% if @rooms.empty? %><p class="px-4 py-6 text-white/60"><%= t("chat.no_rooms") %></p><% end %>
-<% if current_user.staff_role? %>
+<% if current_user.can?(:chat) %>
   <div class="p-4"><%= link_to t("chat.manage"), admin_chat_rooms_path, class: "btn-ghost w-full text-sm" %></div>
 <% end %>

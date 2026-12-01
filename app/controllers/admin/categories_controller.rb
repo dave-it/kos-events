@@ -1,5 +1,6 @@
 module Admin
   class CategoriesController < BaseController
+    require_permission :events
     before_action :set_event
 
     def create

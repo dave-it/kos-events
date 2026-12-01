@@ -1,5 +1,8 @@
 module Admin
   class EventsController < BaseController
+    require_permission :lineup, :events, only: :index
+    require_permission :lineup, only: :show
+    require_permission :events, only: %i[new create edit update destroy]
     before_action :set_event, only: %i[show edit update destroy]
 
     def index

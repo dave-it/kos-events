@@ -35,6 +35,17 @@ module AppHelper
             "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", class: css, "aria-hidden": "true")
   end
 
+  # Erste Seite im Team-Bereich, die das Konto sehen darf (Admins: die Event-Liste).
+  def admin_landing_path
+    user = current_user
+    return admin_events_path if user.can?(:lineup) || user.can?(:events)
+    return admin_riders_path if user.can?(:riders)
+    return admin_pages_path if user.can?(:pages)
+    return admin_chat_rooms_path if user.can?(:chat)
+
+    admin_settings_path
+  end
+
   def chat_unread_total
     @chat_unread_total ||= ChatRoom.unread_counts(current_user).values.sum
   end

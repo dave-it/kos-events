@@ -1,5 +1,6 @@
 module Admin
   class RegistrationsController < BaseController
+    require_permission :lineup
     before_action :set_event
     before_action :set_lineup, only: %i[update check_in toggle check_in_all]
 
