@@ -69,6 +69,29 @@
     <% end %>
   </section>
 
+  <% if @assignments.present? %>
+    <section class="card">
+      <h2 class="eyebrow"><%= t(".my_assignments") %></h2>
+      <ul class="mt-2 divide-y divide-white/10">
+        <% @assignments.each do |assignment| %>
+          <% position = assignment.helper_position %>
+          <li class="py-3">
+            <p class="text-xs text-white/50"><%= assignment.event.name %> · <%= position.area.name %></p>
+            <p class="font-semibold"><%= position.title %></p>
+            <p class="mt-1 text-sm text-white/80">
+              <% if assignment.meeting_at %><%= l assignment.meeting_at, format: "%a %d.%m. %H:%M" %><% elsif assignment.day %><%= t("admin.helper_plan.days.#{assignment.day}") %><% end %>
+              <% if assignment.meeting_point.present? %> · <%= assignment.meeting_point %><% end %>
+            </p>
+            <% if position.description.present? %><p class="mt-1 text-sm text-white/60"><%= position.description %></p><% end %>
+            <% if position.starter_items.any? %><p class="mt-1 text-sm text-white/60"><span class="font-semibold text-white/80"><%= t(".starter_pack") %>:</span> <%= position.starter_items.to_sentence %></p><% end %>
+            <% if position.equipment_items.any? %><p class="mt-1 text-sm text-white/60"><span class="font-semibold text-white/80"><%= t(".equipment") %>:</span> <%= position.equipment_items.to_sentence %></p><% end %>
+            <% if assignment.notes.present? %><p class="mt-1 text-sm text-white/60"><%= assignment.notes %></p><% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
   <% if current_user.can_view_helper_contacts? %>
     <section class="card flex flex-wrap items-center justify-between gap-3">
       <div class="min-w-0 flex-1 basis-56">

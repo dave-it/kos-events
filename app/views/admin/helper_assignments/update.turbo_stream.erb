@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@assignment), partial: "admin/helper_assignments/row", locals: { assignment: @assignment, contacts: @plan.contacts } %>
+<%= turbo_stream.replace "helper_plan_stats", partial: "admin/helper_assignments/stats", locals: { plan: @plan } %>
+<%= turbo_stream.update "flash", partial: "shared/flash" %>

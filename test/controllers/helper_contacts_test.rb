@@ -23,7 +23,7 @@ class HelperContactsTest < ActionDispatch::IntegrationTest
     assert_select "span", "Please check"
     assert_select "th", "Crampons"
     assert_select "a[href=?]", new_helper_contact_path
-    assert_includes css_select("header nav a").map(&:text), "Volunteer contacts"
+    assert_includes css_select("header nav a").map(&:text), "Volunteers"
   end
 
   test "Teamleiter sehen die Liste ohne interne Angaben und ohne Verwaltung" do

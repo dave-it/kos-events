@@ -24,6 +24,11 @@
         <%= app_icon :external, "h-4 w-4" %><%= t(".public_page") %>
       <% end %>
     <% end %>
+    <% if current_user.can?(:helpers) %>
+    <%= link_to admin_event_helper_plan_path(@event), class: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" do %>
+      <%= app_icon :users, "h-4 w-4" %><%= t(".helper_plan") %>
+    <% end %>
+    <% end %>
     <% if current_user.can?(:waivers) %>
     <%= link_to admin_event_waivers_path(@event), class: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" do %>
       <%= app_icon :doc, "h-4 w-4" %><%= t(".waivers") %>

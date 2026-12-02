@@ -262,6 +262,9 @@ en:
       notifications: Notifications
       notifications_text: Get news and chat messages as a notification on your phone.
       notifications_link: Set up
+      my_assignments: Your assignments
+      starter_pack: Starter pack
+      equipment: Equipment
       contacts: Contacts
       contacts_text: Phone numbers and emails of the volunteers.
       contacts_link: Open
@@ -355,6 +358,8 @@ en:
       invite: Invite
       invite_confirm: "Invite %{name} as a volunteer?"
       edit: Edit
+      delete: Delete contact
+      delete_confirm: "Delete %{name} for good? Replies and assignments of this person are removed too."
       empty: No contacts found.
       own_crampons:
         "yes": Own
@@ -439,7 +444,7 @@ en:
       chat: Chat
       app: App
       settings: Settings
-      contacts: Volunteer contacts
+      contacts: Volunteers
     chat_rooms:
       fields:
         name_de: Name (German)
@@ -603,6 +608,7 @@ en:
         delete_confirm: Delete event including categories and registrations?
         location_open: Location open
         public_page: Public page
+        helper_plan: Helper plan
         waivers: Waivers
         delete_category: Delete
         category_name: Name (e.g. Pro Men)
@@ -685,6 +691,65 @@ en:
         "no": "No"
         maybe: Maybe
         contacted: Asked
+    helper_plan:
+      title: Helper plan
+      intro: Who covers which position at this event, on which day, when and where to meet. Changes are saved right away.
+      generate: Create positions from templates
+      generate_hint: Adds every active position that this event does not have yet. Nothing is removed.
+      generating: Creating …
+      templates: Position templates
+      contacts: Contacts
+      empty: No positions in this plan yet. Create them from the templates.
+      position: Position
+      person: Person
+      nobody: – open –
+      day: Day
+      meeting: Meeting time
+      point: Meeting point
+      notes: Notes
+      remove: Remove from plan
+      remove_confirm: "Remove %{name} from this plan?"
+      starter_pack: Starter pack
+      equipment: Equipment
+      add_position: Add a position
+      choose_position: Choose a position …
+      add: Add
+      days:
+        friday: Friday
+        saturday: Saturday
+        both: Fri & Sat
+      stats:
+        total: positions
+        filled: filled
+        open: open
+    helper_positions:
+      index:
+        title: Position templates
+        intro: Templates for the helper positions. Each event gets its own plan from them.
+        new: New position
+        inactive: inactive
+      new:
+        title: New position
+      edit:
+        title: Edit position
+      form:
+        area: Area
+        choose_area: Choose an area …
+        new_area: Or a new area
+        new_area_hint: Name of the new area
+        name: Position
+        section: Place
+        section_hint: For example house, start or finish.
+        description: Description
+        starter_pack: Starter pack
+        equipment: Equipment
+        one_per_line: One item per line.
+        default_day: Usual day
+        default_meeting_time: Usual meeting time
+        active: Active (used when creating a plan)
+        save: Save
+        delete: Delete position
+        delete_confirm: "Delete %{name}? Positions that were already assigned are only deactivated."
     lineup:
       title: Lineup
       categories: Categories
@@ -825,6 +890,18 @@ en:
       no_email: This contact has no email address.
       has_account: This contact already has an account.
       invited: "%{name} was invited."
+    helper_plan:
+      generated:
+        zero: Nothing to add, all positions are already in the plan.
+        one: "1 position added."
+        other: "%{count} positions added."
+      added: "%{name} added."
+      removed: Position removed from the plan.
+    helper_positions:
+      created: Position saved.
+      saved: Position saved.
+      deleted: Position deleted.
+      deactivated: Position was already assigned, so it is deactivated instead.
     registrations:
       created: Rider registered.
       saved: Saved.

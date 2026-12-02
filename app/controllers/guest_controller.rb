@@ -9,6 +9,10 @@ class GuestController < ApplicationController
     @recent = Event.published.where("starts_at < ?", Time.current.beginning_of_day).order(starts_at: :desc).limit(5)
     return unless current_user.helper_role?
 
+    # Eigene Einsätze: über den Kontakt, der mit dem Konto verknüpft ist, für kommende Events.
+    @assignments = current_user.helper_contact ? current_user.helper_contact.assignments.joins(:event)
+                                                       .where("events.starts_at >= ?", Time.current.beginning_of_day - 1.day)
+                                                       .includes(:event, helper_position: :area).order(:meeting_at).to_a : []
     @rooms = ChatRoom.readable_by(current_user).ordered.to_a
     @unread = ChatRoom.unread_counts(current_user, @rooms)
     @announcements = ChatMessage.joins(:chat_room).merge(ChatRoom.readable_by(current_user).where(organizers_only: true))

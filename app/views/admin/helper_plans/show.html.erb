@@ -1,0 +1,64 @@
+<% content_for :wide, true %>
+<% content_for :title, "#{t("admin.helper_plan.title")} · #{@event.name}" %>
+<% plan = @plan %>
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+  <%= link_to @event.name, admin_event_path(@event), class: "hover:underline" %> · <%= t("admin.helper_plan.title") %>
+</p>
+<div class="mt-1 flex flex-wrap items-end justify-between gap-4">
+  <h1 class="font-display text-5xl uppercase leading-none"><%= t("admin.helper_plan.title") %></h1>
+  <div class="flex flex-wrap items-center gap-2 text-sm font-semibold">
+    <%= button_to t("admin.helper_plan.generate"), generate_admin_event_helper_plan_path(@event), method: :post,
+          title: t("admin.helper_plan.generate_hint"), data: { turbo_submits_with: t("admin.helper_plan.generating") },
+          class: "cursor-pointer rounded-lg bg-signal px-4 py-2.5 text-white hover:bg-signal-dark" %>
+    <%= link_to t("admin.helper_plan.templates"), admin_helper_positions_path, class: "rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" %>
+    <%= link_to t("admin.helper_plan.contacts"), helper_contacts_path(event_id: @event.id), class: "rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" %>
+  </div>
+</div>
+<p class="mt-2 text-sm text-slate-600"><%= t("admin.helper_plan.intro") %></p>
+
+<div class="mt-4"><%= render "admin/helper_assignments/stats", plan: plan %></div>
+
+<% if plan.assignments.empty? %>
+  <p class="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600"><%= t("admin.helper_plan.empty") %></p>
+<% else %>
+  <div class="mt-4 space-y-6">
+    <% plan.by_area.each do |area, assignments| %>
+      <section>
+        <h2 class="mb-2 font-display text-3xl uppercase leading-none"><%= area.name %></h2>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[72rem] table-fixed text-left text-sm">
+              <colgroup><col class="w-[19%]"><col class="w-[21%]"><col class="w-28"><col class="w-52"><col class="w-[14%]"><col class="w-[16%]"><col class="w-14"></colgroup>
+              <thead class="bg-ink text-xs font-semibold uppercase tracking-wider text-white">
+                <tr>
+                  <th scope="col" class="px-3 py-3"><%= t("admin.helper_plan.position") %></th>
+                  <th scope="col" class="px-3 py-3"><%= t("admin.helper_plan.person") %></th>
+                  <th scope="col" class="px-3 py-3"><%= t("admin.helper_plan.day") %></th>
+                  <th scope="col" class="px-3 py-3"><%= t("admin.helper_plan.meeting") %></th>
+                  <th scope="col" class="px-3 py-3"><%= t("admin.helper_plan.point") %></th>
+                  <th scope="col" class="px-3 py-3"><%= t("admin.helper_plan.notes") %></th>
+                  <th scope="col" class="w-12 px-3 py-3"><span class="sr-only"><%= t("admin.helper_plan.remove") %></span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <%= render partial: "admin/helper_assignments/row", collection: assignments, as: :assignment, locals: { contacts: plan.contacts } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    <% end %>
+  </div>
+<% end %>
+
+<% missing = plan.missing_positions %>
+<% if missing.any? %>
+  <details class="mt-8 rounded-xl border border-slate-200 bg-white p-5">
+    <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wider text-slate-600"><%= t("admin.helper_plan.add_position") %></summary>
+    <%= form_with url: admin_event_helper_assignments_path(@event), scope: :helper_assignment, class: "mt-4 flex flex-wrap items-center gap-3" do |f| %>
+      <%= f.select :helper_position_id, missing.map { |p| [ "#{p.area.name} · #{p.title}", p.id ] }, { prompt: t("admin.helper_plan.choose_position") }, required: true,
+            class: "min-w-72 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2.5" %>
+      <%= f.submit t("admin.helper_plan.add"), class: "cursor-pointer rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-ink-soft" %>
+    <% end %>
+  </details>
+<% end %>

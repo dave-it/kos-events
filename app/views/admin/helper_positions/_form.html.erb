@@ -1,0 +1,33 @@
+<%= form_with model: position, url: (position.persisted? ? admin_helper_position_path(position) : admin_helper_positions_path), scope: :helper_position, class: "mt-5 max-w-2xl space-y-4" do |f| %>
+  <% if position.errors.any? %><div class="rounded-lg bg-red-50 px-3 py-2 text-red-700"><%= position.errors.full_messages.to_sentence %></div><% end %>
+  <% field = "mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5" %>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div><%= f.label :helper_area_id, t(".area"), class: "text-sm text-slate-600" %>
+      <%= f.collection_select :helper_area_id, HelperArea.ordered, :id, :name, { prompt: t(".choose_area") }, class: field %></div>
+    <div><label for="new_area" class="text-sm text-slate-600"><%= t(".new_area") %></label>
+      <%= text_field_tag :new_area, nil, class: field, placeholder: t(".new_area_hint") %></div>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div><%= f.label :name, t(".name"), class: "text-sm text-slate-600" %><%= f.text_field :name, required: true, class: field %></div>
+    <div><%= f.label :section, t(".section"), class: "text-sm text-slate-600" %><%= f.text_field :section, class: field %><p class="mt-1 text-xs text-slate-500"><%= t(".section_hint") %></p></div>
+  </div>
+  <div><%= f.label :description, t(".description"), class: "text-sm text-slate-600" %><%= f.text_area :description, rows: 3, class: field %></div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div><%= f.label :starter_pack, t(".starter_pack"), class: "text-sm text-slate-600" %><%= f.text_area :starter_pack, rows: 5, class: field %><p class="mt-1 text-xs text-slate-500"><%= t(".one_per_line") %></p></div>
+    <div><%= f.label :equipment, t(".equipment"), class: "text-sm text-slate-600" %><%= f.text_area :equipment, rows: 5, class: field %><p class="mt-1 text-xs text-slate-500"><%= t(".one_per_line") %></p></div>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div><%= f.label :default_day, t(".default_day"), class: "text-sm text-slate-600" %>
+      <%= f.select :default_day, HelperPosition::DAYS.map { |d| [ t("admin.helper_plan.days.#{d}"), d ] }, { include_blank: "–" }, class: field %></div>
+    <div><%= f.label :default_meeting_time, t(".default_meeting_time"), class: "text-sm text-slate-600" %>
+      <%= f.time_field :default_meeting_time, class: field %></div>
+  </div>
+  <label class="flex items-center gap-2 text-sm"><%= f.check_box :active %> <%= t(".active") %></label>
+  <div class="flex flex-wrap items-center gap-3">
+    <%= f.submit t(".save"), class: "cursor-pointer rounded-lg bg-signal px-5 py-2.5 font-semibold text-white hover:bg-signal-dark" %>
+    <%= link_to t("shared.cancel"), admin_helper_positions_path, class: "underline" %>
+    <% if position.persisted? %>
+      <%= button_to t(".delete"), admin_helper_position_path(position), method: :delete, form: { data: { turbo_confirm: t(".delete_confirm", name: position.title) }, class: "ml-auto" }, class: "cursor-pointer text-red-700 underline" %>
+    <% end %>
+  </div>
+<% end %>

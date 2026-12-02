@@ -1,0 +1,31 @@
+<% content_for :wide, true %>
+<% content_for :title, t(".title") %>
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <h1 class="font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+  <%= link_to new_admin_helper_position_path, class: "inline-flex items-center gap-1.5 rounded-lg bg-signal px-4 py-2.5 text-sm font-semibold text-white hover:bg-signal-dark" do %>
+    <%= app_icon :plus, "h-4 w-4" %><%= t(".new") %>
+  <% end %>
+</div>
+<p class="mt-2 text-sm text-slate-600"><%= t(".intro") %></p>
+
+<div class="mt-6 space-y-6">
+  <% @areas.each do |area| %>
+    <section>
+      <h2 class="mb-2 font-display text-3xl uppercase leading-none"><%= area.name %> <span class="text-base text-slate-500"><%= area.positions.size %></span></h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <table class="w-full text-left text-sm">
+          <tbody>
+            <% area.positions.each do |position| %>
+              <tr class="border-t border-slate-100 first:border-0 <%= "text-slate-400" unless position.active? %>">
+                <td class="px-4 py-3 font-semibold"><%= link_to position.title, edit_admin_helper_position_path(position), class: "hover:underline" %>
+                  <% unless position.active? %><span class="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs"><%= t(".inactive") %></span><% end %></td>
+                <td class="hidden px-4 py-3 text-slate-600 md:table-cell"><%= position.default_day ? t("admin.helper_plan.days.#{position.default_day}") : "–" %><%= " · #{position.default_meeting_time}" if position.default_meeting_time %></td>
+                <td class="hidden px-4 py-3 text-slate-500 lg:table-cell"><%= position.description.to_s.truncate(90) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% end %>
+</div>

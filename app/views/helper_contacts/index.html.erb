@@ -93,7 +93,14 @@
                 <td class="hidden px-4 py-3 text-center lg:table-cell"><%= participation&.friday_status ? t("admin.helpers.day_status.#{participation.friday_status}") : "–" %></td>
                 <td class="hidden px-4 py-3 text-center lg:table-cell"><%= participation&.saturday_status ? t("admin.helpers.day_status.#{participation.saturday_status}") : "–" %></td>
                 <td class="px-4 py-3 text-right whitespace-nowrap">
-                  <%= link_to t(".edit"), edit_helper_contact_path(contact), class: ui[:link] %>
+                  <div class="inline-flex items-center gap-3">
+                    <%= link_to t(".edit"), edit_helper_contact_path(contact), class: ui[:link] %>
+                    <%= button_to helper_contact_path(contact), method: :delete, form: { class: "contents", data: { turbo_confirm: t(".delete_confirm", name: contact.name) } },
+                          class: "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700",
+                          title: t(".delete"), "aria-label": t(".delete") do %>
+                      <%= app_icon :trash, "h-5 w-5" %>
+                    <% end %>
+                  </div>
                 </td>
               <% end %>
             </tr>

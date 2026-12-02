@@ -262,6 +262,9 @@ de:
       notifications: Benachrichtigungen
       notifications_text: Neuigkeiten und Chat-Nachrichten als Mitteilung aufs Handy.
       notifications_link: Einrichten
+      my_assignments: Deine Einsätze
+      starter_pack: Starterpaket
+      equipment: Ausrüstung
       contacts: Kontakte
       contacts_text: Telefonnummern und E-Mail-Adressen der Helfer.
       contacts_link: Öffnen
@@ -355,6 +358,8 @@ de:
       invite: Einladen
       invite_confirm: "%{name} als Helfer einladen?"
       edit: Bearbeiten
+      delete: Kontakt löschen
+      delete_confirm: "%{name} endgültig löschen? Rückmeldungen und Einsätze dieser Person werden mit entfernt."
       empty: Keine Kontakte gefunden.
       own_crampons:
         "yes": Eigene
@@ -439,7 +444,7 @@ de:
       chat: Chat
       app: App
       settings: Einstellungen
-      contacts: Helfer-Kontakte
+      contacts: Helfer
     chat_rooms:
       fields:
         name_de: Name (Deutsch)
@@ -603,6 +608,7 @@ de:
         delete_confirm: Event samt Kategorien und Anmeldungen löschen?
         location_open: Ort offen
         public_page: Öffentliche Seite
+        helper_plan: Helferplan
         waivers: Verzichtserklärungen
         delete_category: Löschen
         category_name: Name (z. B. Pro Men)
@@ -685,6 +691,65 @@ de:
         "no": Nein
         maybe: Vielleicht
         contacted: Angefragt
+    helper_plan:
+      title: Helferplan
+      intro: Wer welche Position bei diesem Event übernimmt, an welchem Tag, wann und wo Treffpunkt ist. Änderungen werden sofort gespeichert.
+      generate: Positionen aus Vorlagen anlegen
+      generate_hint: Fügt jede aktive Position hinzu, die dieses Event noch nicht hat. Es wird nichts entfernt.
+      generating: Lege an …
+      templates: Positions-Vorlagen
+      contacts: Kontakte
+      empty: Noch keine Positionen in diesem Plan. Lege sie aus den Vorlagen an.
+      position: Position
+      person: Person
+      nobody: – offen –
+      day: Tag
+      meeting: Treffzeit
+      point: Treffpunkt
+      notes: Notizen
+      remove: Aus dem Plan entfernen
+      remove_confirm: "%{name} aus diesem Plan entfernen?"
+      starter_pack: Starterpaket
+      equipment: Ausrüstung
+      add_position: Position hinzufügen
+      choose_position: Position wählen …
+      add: Hinzufügen
+      days:
+        friday: Freitag
+        saturday: Samstag
+        both: Fr & Sa
+      stats:
+        total: Positionen
+        filled: besetzt
+        open: offen
+    helper_positions:
+      index:
+        title: Positions-Vorlagen
+        intro: Vorlagen für die Helfer-Positionen. Jedes Event bekommt daraus seinen eigenen Plan.
+        new: Neue Position
+        inactive: inaktiv
+      new:
+        title: Neue Position
+      edit:
+        title: Position bearbeiten
+      form:
+        area: Bereich
+        choose_area: Bereich wählen …
+        new_area: Oder ein neuer Bereich
+        new_area_hint: Name des neuen Bereichs
+        name: Position
+        section: Ort
+        section_hint: Zum Beispiel Haus, Start oder Ziel.
+        description: Beschreibung
+        starter_pack: Starterpaket
+        equipment: Ausrüstung
+        one_per_line: Ein Gegenstand pro Zeile.
+        default_day: Üblicher Tag
+        default_meeting_time: Übliche Treffzeit
+        active: Aktiv (wird beim Anlegen eines Plans verwendet)
+        save: Speichern
+        delete: Position löschen
+        delete_confirm: "%{name} löschen? Bereits besetzte Positionen werden nur deaktiviert."
     lineup:
       title: Aufstellung
       categories: Kategorien
@@ -825,6 +890,18 @@ de:
       no_email: Dieser Kontakt hat keine E-Mail-Adresse.
       has_account: Dieser Kontakt hat schon ein Konto.
       invited: "%{name} wurde eingeladen."
+    helper_plan:
+      generated:
+        zero: Nichts hinzuzufügen, alle Positionen sind schon im Plan.
+        one: "1 Position hinzugefügt."
+        other: "%{count} Positionen hinzugefügt."
+      added: "%{name} hinzugefügt."
+      removed: Position aus dem Plan entfernt.
+    helper_positions:
+      created: Position gespeichert.
+      saved: Position gespeichert.
+      deleted: Position gelöscht.
+      deactivated: Die Position war schon besetzt und wurde deshalb deaktiviert.
     registrations:
       created: Fahrer angemeldet.
       saved: Gespeichert.

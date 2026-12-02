@@ -12,7 +12,7 @@
       current_user.can?(:helpers) && [ t("admin.nav.users"), admin_users_path, %w[users] ],
       current_user.can?(:pages) && [ t("admin.nav.pages"), admin_pages_path, %w[pages] ],
       current_user.can?(:chat) && [ t("admin.nav.chat"), admin_chat_rooms_path, %w[chat_rooms] ],
-      current_user.can?(:helpers) && [ t("admin.nav.contacts"), helper_contacts_path, %w[helper_contacts] ],
+      current_user.can?(:helpers) && [ t("admin.nav.contacts"), helper_contacts_path, %w[helper_contacts helper_plans helper_assignments helper_positions] ],
       [ t("admin.nav.settings"), admin_settings_path, %w[settings] ]
     ].select(&:itself)
   %>

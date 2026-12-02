@@ -51,7 +51,12 @@ Rails.application.routes.draw do
       post :invite, on: :member
     end
     resources :pages, except: :show
+    resources :helper_positions, except: :show
     resources :events do
+      resource :helper_plan, only: :show do
+        post :generate
+      end
+      resources :helper_assignments, only: %i[create update destroy]
       resource :atsx_sync, only: :create
       resources :waivers, only: %i[index show] do
         member do

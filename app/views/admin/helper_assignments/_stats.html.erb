@@ -1,0 +1,10 @@
+<%# Zähler des Einsatzplans (plan:). %>
+<% s = plan.stats %>
+<div id="helper_plan_stats" class="flex flex-wrap items-center gap-2 text-sm">
+  <% [ [ s.total, t("admin.helper_plan.stats.total"), false ], [ s.filled, t("admin.helper_plan.stats.filled"), false ], [ s.open_count, t("admin.helper_plan.stats.open"), true ] ].each do |count, label, warn| %>
+    <span class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold">
+      <span class="text-lg tabular-nums leading-none <%= "text-signal" if warn && count.positive? %>"><%= count %></span>
+      <span class="text-slate-600"><%= label %></span>
+    </span>
+  <% end %>
+</div>

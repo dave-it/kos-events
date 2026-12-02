@@ -1,0 +1,55 @@
+<%# Eine Zeile des Einsatzplans (assignment:, contacts:). Wird auch per Turbo Stream ersetzt. %>
+<% position = assignment.helper_position %>
+<% form_id = "assignment_form_#{assignment.id}" %>
+<% field = "w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5" %>
+<% change = { action: "change->row-form#submit" } %>
+<tr id="<%= dom_id(assignment) %>" data-controller="row-form" data-row-form-form-value="<%= form_id %>"
+    class="border-t border-slate-100 align-top <%= assignment.helper_contact_id ? "bg-white" : "bg-amber-50/60" %>">
+  <td class="px-3 py-2">
+    <%= form_with model: assignment, url: admin_event_helper_assignment_path(assignment.event_id, assignment), method: :patch, id: form_id, class: "contents" do %><% end %>
+    <details>
+      <summary class="cursor-pointer font-semibold"><%= position.title %></summary>
+      <div class="mt-2 space-y-2 text-xs text-slate-600">
+        <% if position.description.present? %><p><%= position.description %></p><% end %>
+        <% if position.starter_items.any? %><p><span class="font-semibold"><%= t("admin.helper_plan.starter_pack") %>:</span> <%= position.starter_items.to_sentence %></p><% end %>
+        <% if position.equipment_items.any? %><p><span class="font-semibold"><%= t("admin.helper_plan.equipment") %>:</span> <%= position.equipment_items.to_sentence %></p><% end %>
+      </div>
+    </details>
+  </td>
+  <td class="px-3 py-2">
+    <select name="helper_assignment[helper_contact_id]" form="<%= form_id %>" aria-label="<%= t("admin.helper_plan.person") %>" data-action="<%= change[:action] %>" class="<%= field %>">
+      <option value=""><%= t("admin.helper_plan.nobody") %></option>
+      <% contacts.each do |contact| %>
+        <option value="<%= contact.id %>" <%= "selected" if contact.id == assignment.helper_contact_id %>><%= contact.name %><%= " · #{contact.category}" if contact.category.present? %></option>
+      <% end %>
+    </select>
+  </td>
+  <td class="px-3 py-2">
+    <select name="helper_assignment[day]" form="<%= form_id %>" aria-label="<%= t("admin.helper_plan.day") %>" data-action="<%= change[:action] %>" class="<%= field %>">
+      <option value="">–</option>
+      <% HelperPosition::DAYS.each do |day| %>
+        <option value="<%= day %>" <%= "selected" if day == assignment.day %>><%= t("admin.helper_plan.days.#{day}") %></option>
+      <% end %>
+    </select>
+  </td>
+  <td class="px-3 py-2">
+    <input type="datetime-local" name="helper_assignment[meeting_at]" form="<%= form_id %>" aria-label="<%= t("admin.helper_plan.meeting") %>"
+           value="<%= assignment.meeting_at&.in_time_zone&.strftime("%Y-%m-%dT%H:%M") %>" data-action="<%= change[:action] %>" class="<%= field %>">
+  </td>
+  <td class="px-3 py-2">
+    <input type="text" name="helper_assignment[meeting_point]" form="<%= form_id %>" aria-label="<%= t("admin.helper_plan.point") %>"
+           value="<%= assignment.meeting_point %>" data-action="<%= change[:action] %>" class="<%= field %>">
+  </td>
+  <td class="px-3 py-2">
+    <input type="text" name="helper_assignment[notes]" form="<%= form_id %>" aria-label="<%= t("admin.helper_plan.notes") %>"
+           value="<%= assignment.notes %>" data-action="<%= change[:action] %>" class="<%= field %>">
+  </td>
+  <td class="px-3 py-2 text-right">
+    <%= button_to admin_event_helper_assignment_path(assignment.event_id, assignment), method: :delete,
+          form: { data: { turbo_confirm: t("admin.helper_plan.remove_confirm", name: position.title) } },
+          class: "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700",
+          title: t("admin.helper_plan.remove"), "aria-label": t("admin.helper_plan.remove") do %>
+      <%= app_icon :trash, "h-5 w-5" %>
+    <% end %>
+  </td>
+</tr>
