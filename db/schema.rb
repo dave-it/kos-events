@@ -102,6 +102,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
     t.index ["name_de"], name: "index_chat_rooms_on_name_de", unique: true
   end
 
+  create_table "email_logs", force: :cascade do |t|
+    t.string "recipient", null: false
+    t.string "subject"
+    t.string "kind", null: false
+    t.string "status", default: "sent", null: false
+    t.string "error"
+    t.string "message_id"
+    t.datetime "created_at", null: false
+    t.index ["created_at"], name: "index_email_logs_on_created_at"
+    t.index ["recipient"], name: "index_email_logs_on_recipient"
+  end
+
   create_table "events", force: :cascade do |t|
     t.string "name", null: false
     t.string "location"

@@ -46,6 +46,7 @@ Rails.application.routes.draw do
   # Staff
   namespace :admin do
     resource :settings, only: %i[show update]
+    resources :email_logs, only: :index
     resources :chat_rooms, except: :show
     resources :users, only: %i[index new create edit update destroy]
     resources :riders, only: %i[index show new create] do

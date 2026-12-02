@@ -452,6 +452,7 @@ en:
       chat: Chat
       app: App
       settings: Settings
+      mails: Mails
       contacts: Volunteers
     chat_rooms:
       fields:
@@ -758,6 +759,23 @@ en:
         save: Save
         delete: Delete position
         delete_confirm: "Delete %{name}? Positions that were already assigned are only deactivated."
+    email_logs:
+      index:
+        title: Email log
+        intro: Every email the app sends. “Accepted” means the mail server took it, not that it reached the inbox. Entries are deleted after 12 months.
+        search: Search recipient or subject
+        search_button: Search
+        all: All
+        failed: Failed
+        time: Time
+        recipient: Recipient
+        subject: Subject
+        status: Result
+        statuses:
+          sent: Accepted
+          failed: Failed
+        empty: No emails logged yet.
+        truncated: "Showing the latest %{count} of %{total}. Use the search to narrow down."
     lineup:
       title: Lineup
       categories: Categories

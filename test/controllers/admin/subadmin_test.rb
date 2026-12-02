@@ -53,7 +53,7 @@ class Admin::SubadminTest < ActionDispatch::IntegrationTest
     sign_out
     sign_in_as users(:staff)
     get admin_events_path
-    assert_equal [ "Events", "Riders", "Access", "Pages", "Chat", "Volunteers", "Settings" ], css_select("header nav a").map(&:text)
+    assert_equal [ "Events", "Riders", "Access", "Pages", "Chat", "Volunteers", "Mails", "Settings" ], css_select("header nav a").map(&:text)
   end
 
   test "Check-in, Umschalten und Abgleich gehören zur Aufstellung" do

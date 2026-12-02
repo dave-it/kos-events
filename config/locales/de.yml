@@ -452,6 +452,7 @@ de:
       chat: Chat
       app: App
       settings: Einstellungen
+      mails: Mails
       contacts: Helfer
     chat_rooms:
       fields:
@@ -758,6 +759,23 @@ de:
         save: Speichern
         delete: Position löschen
         delete_confirm: "%{name} löschen? Bereits besetzte Positionen werden nur deaktiviert."
+    email_logs:
+      index:
+        title: Mail-Protokoll
+        intro: Jede E-Mail, die die App verschickt. „Angenommen“ heißt, der Mailserver hat sie übernommen, nicht, dass sie im Postfach angekommen ist. Einträge werden nach 12 Monaten gelöscht.
+        search: Empfänger oder Betreff suchen
+        search_button: Suchen
+        all: Alle
+        failed: Fehlgeschlagen
+        time: Zeit
+        recipient: Empfänger
+        subject: Betreff
+        status: Ergebnis
+        statuses:
+          sent: Angenommen
+          failed: Fehlgeschlagen
+        empty: Noch keine E-Mails protokolliert.
+        truncated: "Die neuesten %{count} von %{total} werden angezeigt. Mit der Suche eingrenzen."
     lineup:
       title: Aufstellung
       categories: Kategorien
