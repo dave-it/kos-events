@@ -1,17 +1,28 @@
 module Admin
-  # Zugänge für das Team (Admin, Subadmin), Helfer (helper) und Besucher (visitor).
-  # Fahrer werden über die Fahrerliste eingeladen. Nur Admins vergeben Zugänge und Rechte.
+  # Alle Konten mit App-Zugang (Team, Fahrer, Helfer, Besucher) mit letzter Anmeldung und Push.
+  # Fahrer werden weiter über die Fahrerliste eingeladen. Nur Admins vergeben Zugänge und Rechte.
   class UsersController < BaseController
-    require_permission :helpers, only: %i[index new create destroy]
+    require_permission :helpers, :riders, only: :index
+    require_permission :helpers, only: %i[new create]
+    require_permission :helpers, :riders, only: :destroy
     before_action :require_staff, only: %i[edit update] # Team-Rollen und Rechte vergibt nur ein Admin
     before_action :set_user, only: %i[edit update]
 
     INVITABLE_ROLES = %w[staff subadmin helper visitor].freeze
     TEAM_ROLES = %w[staff subadmin].freeze
 
+    ROLE_ORDER = %w[staff subadmin rider helper visitor].freeze
+
     def index
-      @users = User.where(role: manageable_roles).includes(:push_subscriptions).order(:role, :email_address)
-      @invitations = Invitation.pending.where(role: manageable_roles).order(created_at: :desc)
+      @q = params[:q].to_s.strip
+      @role = params[:role].presence_in(visible_roles)
+      all = User.where(role: visible_roles).includes(:push_subscriptions, :rider, :helper_contact).to_a
+      @counts = all.map(&:role).tally
+      @total = all.size
+      users = @role ? all.select { |u| u.role == @role } : all
+      users = users.select { |u| "#{u.full_name} #{u.email_address}".downcase.include?(@q.downcase) } if @q.present?
+      @users = users.sort_by { |u| [ ROLE_ORDER.index(u.role), u.full_name.downcase ] }
+      @invitations = Invitation.pending.where(role: @role || visible_roles).includes(:rider).order(created_at: :desc)
     end
 
     def new
@@ -58,7 +69,7 @@ module Admin
     end
 
     def destroy
-      user = User.where(role: manageable_roles).find(params[:id])
+      user = User.where(role: removable_roles).find(params[:id])
       if user == current_user
         redirect_to admin_users_path, alert: t("flash.users.cannot_revoke_self")
       else
@@ -71,6 +82,21 @@ module Admin
       # Admins verwalten alle Zugänge, Subadmins (mit dem Recht "Helfer") nur Helfer und Besucher.
       def manageable_roles = current_user.staff_role? ? INVITABLE_ROLES : %w[helper visitor]
       helper_method :manageable_roles
+
+      # Welche Konten in der Liste stehen: Admins alle, Subadmins je nach Recht (Helfer, Fahrer).
+      def visible_roles
+        return ROLE_ORDER if current_user.staff_role?
+
+        [ ("rider" if current_user.can?(:riders)), *(%w[helper visitor] if current_user.can?(:helpers)) ].compact
+      end
+
+      # Zugang entziehen: Admins jedes Konto, Subadmins nur Helfer und Besucher.
+      def removable_roles
+        return ROLE_ORDER if current_user.staff_role?
+
+        current_user.can?(:helpers) ? %w[helper visitor] : []
+      end
+      helper_method :visible_roles, :removable_roles
 
       def set_user = @user = User.where(role: TEAM_ROLES).find(params[:id])
 

@@ -40,6 +40,7 @@ module Authentication
     end
 
     def start_new_session_for(user)
+      user.update_columns(last_sign_in_at: Time.current)
       user.sessions.create!(user_agent: request.user_agent, ip_address: request.remote_ip).tap do |session|
         Current.session = session
         cookies.signed[:session_id] = { value: session.id, expires: 1.year, httponly: true, same_site: :lax }

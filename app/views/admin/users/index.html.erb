@@ -1,10 +1,10 @@
-<div class="flex items-center justify-between">
+<% content_for :wide, true %>
+
+<div class="flex flex-wrap items-center justify-between gap-3">
   <h1 class="font-bold text-3xl"><%= t(".title") %></h1>
-  <div class="flex items-center gap-3">
-    <%= link_to t("admin.nav.events"), admin_events_path, class: "underline" %>
-    <%= link_to t("admin.nav.riders"), admin_riders_path, class: "underline" %>
+  <% if current_user.can?(:helpers) %>
     <%= link_to t(".invite"), new_admin_user_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
-  </div>
+  <% end %>
 </div>
 
 <% if flash[:invite_url] %>
@@ -14,34 +14,77 @@
   </div>
 <% end %>
 
-<table class="mt-6 w-full bg-white rounded-lg border border-gray-200 text-sm">
-  <thead class="text-left text-gray-500"><tr><th class="p-3"><%= t(".email") %></th><th class="p-3"><%= t(".role") %></th><th class="p-3"><%= t(".rights") %></th><th class="p-3"><%= t("admin.riders.index.push") %></th><th class="p-3"></th></tr></thead>
-  <tbody>
-    <% @users.each do |user| %>
-      <tr class="border-t border-gray-100">
-        <td class="p-3"><%= user.email_address %></td>
-        <td class="p-3"><%= t("admin.users.roles.#{user.role}") %></td>
-        <td class="p-3 text-gray-600">
-          <% if user.subadmin_role? %><%= user.permissions.map { |p| t("admin.permissions.#{p}.name") }.to_sentence.presence || t(".no_rights") %>
-          <% elsif user.staff_role? %><%= t(".all_rights") %><% end %>
-        </td>
-        <td class="p-3"><%= user.push_subscriptions.any? ? "✓ #{user.push_subscriptions.size}" : "–" %></td>
-        <td class="p-3 text-right">
-          <% if user.team? %><%= link_to t(".edit_rights"), edit_admin_user_path(user), class: "mr-3 underline" %><% end %>
-          <% unless user == current_user %>
-            <%= button_to t(".revoke"), admin_user_path(user), method: :delete, form: { data: { turbo_confirm: t(".confirm_revoke", email: user.email_address) } }, class: "underline text-red-600 cursor-pointer" %>
-          <% end %>
-        </td>
-      </tr>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+  <nav class="flex flex-wrap gap-2 text-sm">
+    <% [ nil, *visible_roles ].each do |role| %>
+      <% count = role ? @counts[role].to_i : @total %>
+      <%= link_to "#{role ? t("admin.users.roles.#{role}") : t(".all")} #{count}", admin_users_path({ role: role, q: @q.presence }.compact),
+            class: "rounded-full border px-3 py-1 #{role == @role ? "border-slate-900 bg-slate-900 text-white" : "border-gray-300 bg-white text-gray-700"}",
+            aria: { current: (role == @role ? "page" : nil) } %>
     <% end %>
-    <% @invitations.each do |invitation| %>
-      <tr class="border-t border-gray-100 text-gray-500">
-        <td class="p-3"><%= invitation.email %></td>
-        <td class="p-3"><%= t("admin.users.roles.#{invitation.role}") %></td>
-        <td class="p-3"></td>
-        <td class="p-3"></td>
-        <td class="p-3 text-right"><%= t(".invited") %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+  </nav>
+  <%= form_with url: admin_users_path, method: :get, class: "flex gap-2" do |form| %>
+    <%= hidden_field_tag :role, @role if @role %>
+    <%= form.search_field :q, value: @q, placeholder: t(".search"), aria: { label: t(".search") }, class: "rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm" %>
+    <%= form.submit t(".search_button"), name: nil, class: "rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm cursor-pointer" %>
+  <% end %>
+</div>
+
+<div class="mt-4 overflow-x-auto rounded-lg border border-gray-200 bg-white">
+  <table id="users" class="w-full text-sm">
+    <thead class="text-left text-gray-500">
+      <tr><th class="p-3"><%= t(".name") %></th><th class="p-3"><%= t(".email") %></th><th class="p-3"><%= t(".role") %></th><th class="p-3"><%= t(".last_login") %></th><th class="p-3"><%= t(".push") %></th><th class="p-3"><%= t(".rights") %></th><th class="p-3"></th></tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr class="border-t border-gray-100">
+          <td class="p-3 font-medium">
+            <% if user.rider && current_user.can?(:riders) %>
+              <%= link_to user.full_name, admin_rider_path(user.rider), class: "text-blue-600 underline" %>
+            <% else %>
+              <%= user.full_name %>
+            <% end %>
+          </td>
+          <td class="p-3"><%= user.email_address %></td>
+          <td class="p-3"><%= t("admin.users.roles.#{user.role}") %></td>
+          <td class="p-3 whitespace-nowrap">
+            <% if user.last_sign_in_at %><%= l(user.last_sign_in_at, format: :short) %><% else %><span class="text-gray-400"><%= t(".never") %></span><% end %>
+          </td>
+          <td class="p-3 whitespace-nowrap">
+            <% if user.push_subscriptions.any? %><span class="text-green-700"><%= t(".push_on", count: user.push_subscriptions.size) %></span><% else %><span class="text-gray-400"><%= t(".push_off") %></span><% end %>
+          </td>
+          <td class="p-3 text-gray-600">
+            <% if user.subadmin_role? %><%= user.permissions.map { |p| t("admin.permissions.#{p}.name") }.to_sentence.presence || t(".no_rights") %>
+            <% elsif user.staff_role? %><%= t(".all_rights") %><% end %>
+          </td>
+          <td class="p-3 text-right whitespace-nowrap">
+            <% if user.team? && current_user.staff_role? %><%= link_to t(".edit_rights"), edit_admin_user_path(user), class: "mr-3 underline" %><% end %>
+            <% if user != current_user && removable_roles.include?(user.role) %>
+              <%= button_to t(".revoke"), admin_user_path(user), method: :delete, form: { class: "inline", data: { turbo_confirm: t(".confirm_revoke", email: user.email_address) } }, class: "underline text-red-600 cursor-pointer" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @users.empty? %><p class="p-4 text-gray-500"><%= t(".empty") %></p><% end %>
+</div>
+
+<% if @invitations.any? && @q.blank? %>
+  <h2 class="mt-8 text-sm font-semibold uppercase tracking-wider text-slate-600"><%= t(".pending_title") %> (<%= @invitations.size %>)</h2>
+  <div class="mt-2 overflow-x-auto rounded-lg border border-gray-200 bg-white">
+    <table id="invitations" class="w-full text-sm text-gray-600">
+      <thead class="text-left text-gray-500"><tr><th class="p-3"><%= t(".name") %></th><th class="p-3"><%= t(".email") %></th><th class="p-3"><%= t(".role") %></th><th class="p-3"><%= t(".invited_at") %></th></tr></thead>
+      <tbody>
+        <% @invitations.each do |invitation| %>
+          <tr class="border-t border-gray-100">
+            <td class="p-3"><%= invitation.rider&.name || "–" %></td>
+            <td class="p-3"><%= invitation.email %></td>
+            <td class="p-3"><%= t("admin.users.roles.#{invitation.role}") %></td>
+            <td class="p-3 whitespace-nowrap"><%= l(invitation.created_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

@@ -498,7 +498,7 @@ de:
       events: Events
       riders: Fahrer
       pages: Seiten
-      users: Zugänge
+      users: User
       chat: Chat
       app: App
       settings: Einstellungen
@@ -546,7 +546,7 @@ de:
         visitor: Besucher
         rider: Fahrer
       index:
-        title: Zugänge
+        title: User
         invite: Zugang einladen
         email: E-Mail
         role: Rolle
@@ -558,6 +558,20 @@ de:
         all_rights: Alle
         no_rights: Keine
         edit_rights: Rechte ändern
+        name: Name
+        last_login: Letzte Anmeldung
+        never: Noch nie
+        push: Push
+        push_off: Aus
+        search: Name oder E-Mail suchen
+        search_button: Suchen
+        all: Alle
+        pending_title: Eingeladen, noch nicht angenommen
+        invited_at: Eingeladen
+        empty: Keine Konten gefunden.
+        push_on:
+          one: "Ein (1 Gerät)"
+          other: "Ein (%{count} Geräte)"
       edit:
         title: Rolle und Rechte
         role: Rolle

@@ -642,7 +642,7 @@
 
     Zugänge gibt es nur auf Einladung.
 
-    - **Daten:** E-Mail-Adresse, Passwort (nur als nicht umkehrbarer Prüfwert), Rolle, Sprache. Bei jeder Anmeldung IP-Adresse und Browser-Kennung.
+    - **Daten:** E-Mail-Adresse, Passwort (nur als nicht umkehrbarer Prüfwert), Rolle, Sprache. Bei jeder Anmeldung IP-Adresse und Browser-Kennung. Außerdem den Zeitpunkt der letzten Anmeldung; das Team sieht diesen und ob Push-Benachrichtigungen aktiv sind.
     - **Zweck und Rechtsgrundlage:** Bereitstellung deines Zugangs (Art. 6 Abs. 1 lit. b DSGVO), Schutz vor Missbrauch (lit. f)
     - **Speicherdauer:** Der Zugang bleibt, bis er entfernt wird oder du die Löschung verlangst. Anmeldedaten werden beim Abmelden gelöscht, spätestens nach 12 Monaten. Nicht angenommene Einladungen löschen wir spätestens nach 12 Monaten.
 
@@ -791,7 +791,7 @@
 
     Accounts are by invitation only.
 
-    - **Data:** email address, password (only as a non-reversible hash), role, language. With each sign-in your IP address and browser identifier.
+    - **Data:** email address, password (only as a non-reversible hash), role, language. With each sign-in your IP address and browser identifier. We also keep the time of your last sign-in; the team can see it and whether push notifications are on.
     - **Purpose and legal basis:** providing your account (Art. 6(1)(b) GDPR), protection against misuse (f)
     - **Retention:** the account remains until it is removed or you ask for deletion. Sign-in records are deleted when you sign out, and after 12 months at the latest. Invitations that were not accepted are deleted after 12 months at the latest.
 

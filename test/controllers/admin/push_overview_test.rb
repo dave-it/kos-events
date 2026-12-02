@@ -23,9 +23,9 @@ class Admin::PushOverviewTest < ActionDispatch::IntegrationTest
     assert_match "An, 1 Gerät", response.body
   end
 
-  test "Zugangsliste hat eine Push-Spalte" do
+  test "User-Liste hat eine Push-Spalte" do
     users(:staff).push_subscriptions.create!(endpoint: "https://push.example.com/s1", p256dh: "k", auth: "a")
     get admin_users_path
-    assert_select "td", text: "✓ 1"
+    assert_select "#users td", text: /Ein \(1 Gerät\)|On \(1 device\)/
   end
 end

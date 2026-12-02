@@ -498,7 +498,7 @@ en:
       events: Events
       riders: Riders
       pages: Pages
-      users: Access
+      users: User
       chat: Chat
       app: App
       settings: Settings
@@ -546,7 +546,7 @@ en:
         visitor: Visitor
         rider: Rider
       index:
-        title: Access
+        title: User
         invite: Invite someone
         email: Email
         role: Role
@@ -558,6 +558,20 @@ en:
         all_rights: All
         no_rights: None
         edit_rights: Edit rights
+        name: Name
+        last_login: Last sign-in
+        never: Never
+        push: Push
+        push_off: "Off"
+        search: Search name or email
+        search_button: Search
+        all: All
+        pending_title: Invited, not yet accepted
+        invited_at: Invited
+        empty: No accounts found.
+        push_on:
+          one: "On (1 device)"
+          other: "On (%{count} devices)"
       edit:
         title: Role and rights
         role: Role
@@ -677,7 +691,7 @@ en:
         push_on:
           one: "On, 1 device"
           other: "On, %{count} devices"
-        push_off: Off
+        push_off: "Off"
         resend: Resend invitation
     events:
       published: Published

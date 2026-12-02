@@ -68,6 +68,9 @@ class User < ApplicationRecord
   # Alle, die die App mit Chat nutzen: Mitglieder und Helfer (Besucher nicht).
   def app_user? = member? || helper_role? || chat_organizer?
 
+  # Voller Name für die Verwaltung: aus Fahrerprofil oder Helferkontakt, sonst aus der E-Mail-Adresse.
+  def full_name = rider&.name || helper_contact&.name || display_name
+
   # Name im Chat: Fahrer nur mit abgekürztem Nachnamen (Schutz von Minderjährigen).
   def display_name
     return "#{rider.firstname} #{rider.lastname.first}." if rider_role? && rider
