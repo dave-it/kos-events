@@ -928,8 +928,23 @@ de:
       steps_title: So geht es los
       steps:
         - Klicke unten auf „Passwort festlegen“.
-        - "Öffne ice-cross.at am Handy und lege die Seite auf den Home-Bildschirm (iPhone: Safari → Teilen → „Zum Home-Bildschirm“). Kein App Store nötig. Melde dich dort an."
-        - Aktiviere die Benachrichtigungen unter Profil → Benachrichtigungen.
+        - Installiere die App am Handy (siehe unten) und melde dich dort an.
+        - "Benachrichtigungen aktivieren: Profil → Benachrichtigungen, dann erlauben, wenn dein Handy fragt."
+      install_title: App installieren
+      install_intro: "Es ist eine Web-App: kein App Store oder Play Store nötig, dauert eine Minute."
+      iphone_title: iPhone und iPad
+      iphone_steps:
+        - Öffne ice-cross.at in Safari.
+        - "Tippe auf den Teilen-Knopf (Quadrat mit Pfeil nach oben)."
+        - Nach unten scrollen, „Zum Home-Bildschirm“ und dann „Hinzufügen“ tippen.
+        - Öffne „Ice Cross Hub“ am Home-Bildschirm und melde dich an.
+      android_title: Android
+      android_steps:
+        - Öffne ice-cross.at in Chrome.
+        - Tippe rechts oben auf das Menü mit den drei Punkten.
+        - „Zum Startbildschirm hinzufügen“ oder „App installieren“ tippen und bestätigen.
+        - Öffne „Ice Cross Hub“ am Startbildschirm und melde dich an.
+      iphone_note: Push-Benachrichtigungen am iPhone brauchen iOS 16.4 oder neuer und funktionieren nur in der App am Home-Bildschirm.
       junior: Wenn du unter 18 bist, mach das bitte gemeinsam mit deinen Eltern oder Erziehungsberechtigten.
       link: Passwort festlegen
       expires: "Der Link ist bis zum %{date} gültig."

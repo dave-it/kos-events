@@ -928,8 +928,23 @@ en:
       steps_title: Getting started
       steps:
         - Click “Set password” below.
-        - "On your phone, open ice-cross.at and add it to your home screen (iPhone: Safari → Share → “Add to Home Screen”). No app store needed. Then sign in there."
-        - Turn on notifications under Profile → Notifications.
+        - Install the app on your phone (see below) and sign in there.
+        - "Turn on notifications: Profile → Notifications, then allow them when your phone asks."
+      install_title: Install the app
+      install_intro: "It is a web app: no App Store or Play Store needed, it takes a minute."
+      iphone_title: iPhone and iPad
+      iphone_steps:
+        - Open ice-cross.at in Safari.
+        - "Tap the Share button (the square with the arrow pointing up)."
+        - Scroll down and tap “Add to Home Screen”, then “Add”.
+        - Open “Ice Cross Hub” from your home screen and sign in.
+      android_title: Android
+      android_steps:
+        - Open ice-cross.at in Chrome.
+        - Tap the menu with the three dots at the top right.
+        - Tap “Add to Home screen” or “Install app” and confirm.
+        - Open “Ice Cross Hub” from your home screen and sign in.
+      iphone_note: Push notifications on iPhone need iOS 16.4 or newer and only work in the app on your home screen.
       junior: If you are under 18, please do this together with a parent or guardian.
       link: Set password
       expires: "The link is valid until %{date}."

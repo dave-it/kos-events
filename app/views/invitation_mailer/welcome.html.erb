@@ -19,6 +19,16 @@
 </ol>
 <% if @junior %><p style="margin:16px 0 0;font-weight:bold;"><%= t(".junior") %></p><% end %>
 
+<h2 style="<%= heading %>"><%= t(".install_title") %></h2>
+<p style="margin:0 0 12px;"><%= t(".install_intro") %></p>
+<% [ [ ".iphone_title", ".iphone_steps" ], [ ".android_title", ".android_steps" ] ].each do |title, steps| %>
+  <p style="margin:12px 0 6px;font-weight:bold;"><%= t(title) %></p>
+  <ol style="margin:0;padding-left:20px;">
+    <% t(steps).each do |step| %><li style="margin:0 0 6px;"><%= step %></li><% end %>
+  </ol>
+<% end %>
+<p style="margin:12px 0 0;font-size:14px;color:#5b6b78;"><%= t(".iphone_note") %></p>
+
 <%= render "shared/mail_button", url: url, label: t(".link") %>
 <p style="margin:0 0 20px;font-size:14px;color:#17181a;"><%= t(".expires", date: l(@invitation.expires_at.to_date)) %></p>
 

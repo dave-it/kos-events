@@ -67,6 +67,19 @@ class InvitationWelcomeMailerTest < ActionMailer::TestCase
     assert_includes html, "Ice Cross Austria Hub"
   end
 
+  test "enthält die Installationsanleitung für iPhone und Android" do
+    mail = InvitationMailer.welcome(@invitation, @event)
+    [ mail.html_part.body.to_s, mail.text_part.body.to_s ].each do |body|
+      assert_match(/install the app/i, body)
+      assert_match(/android/i, body)
+      assert_match(/iphone and ipad/i, body)
+      assert_includes body, "Safari"
+      assert_includes body, "Add to Home Screen"
+      assert_includes body, "Chrome"
+      assert_includes body, "iOS 16.4"
+    end
+  end
+
   test "Junioren bekommen den Hinweis zu den Eltern, Testmails sind gekennzeichnet" do
     mail = InvitationMailer.welcome(@invitation, @event, junior: true, subject_prefix: "[Test]")
     assert mail.subject.start_with?("[Test] It's finally happening")
