@@ -56,8 +56,10 @@ class HelperImportTest < ActiveSupport::TestCase
     assert_equal 2, max.assignments.count
     assignment = max.assignments.joins(:helper_position).find_by!(helper_positions: { legacy_title: "2_Sicherheit_Bergrettung_Samstag" })
     assert_equal "saturday", assignment.day
-    assert_equal event.starts_at.to_date + 1, assignment.meeting_at.to_date, "Samstag ist der zweite Renntag"
+    assert_equal Date.new(2024, 1, 20), assignment.meeting_at.to_date, "das Datum aus der Tabelle gilt"
     assert_equal "15:45", assignment.meeting_at.strftime("%H:%M")
+    only_time = HelperPosition.find_by!(legacy_title: "7_Stream_Kommentator")
+    assert_nil HelperAssignment.meeting_at(event, only_time), "ohne Treffzeit kein Zeitpunkt"
     assert HelperContact.exists?(first_name: "Neu", last_name: "Person")
     assert_equal 5, HelperImport.positions(open_fixture("positions.csv"), event: event).then { event.helper_assignments.count }, "keine Doppelten"
   end

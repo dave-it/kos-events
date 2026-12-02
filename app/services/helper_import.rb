@@ -54,7 +54,7 @@ class HelperImport
       )
       position.save!
       new_record ? result.created += 1 : result.updated += 1
-      result.assignments += assign(position, row["Name"]) if @event
+      result.assignments += assign(position, row["Name"], meeting_at(row["Treffpunkt"], position)) if @event
     end
     result
   end
@@ -109,8 +109,14 @@ class HelperImport
       participation.save!
     end
 
+    # Treffpunkt mit Datum und Uhrzeit ("19.01.2024 16:30") gilt genau so, sonst rechnet die Vorlage ab dem Eventbeginn.
+    def meeting_at(text, position)
+      parsed = Time.zone.strptime(text.to_s.strip, "%d.%m.%Y %H:%M") if text.to_s.strip.match?(/\A\d{1,2}\.\d{1,2}\.\d{4} \d{1,2}:\d{2}\z/)
+      parsed || HelperAssignment.meeting_at(@event, position)
+    end
+
     # Letztjährige Besetzung (Spalte "Name" der Positionstabelle): Kontakt über den Namen suchen, sonst anlegen.
-    def assign(position, names)
+    def assign(position, names, meeting_at)
       names.to_s.split(/\s*[,\/]\s*|\n/).compact_blank.sum do |full_name|
         first, last = full_name.strip.split(/\s+/, 2)
         next 0 if last.blank?
@@ -120,7 +126,7 @@ class HelperImport
         assignment = HelperAssignment.find_or_initialize_by(event: @event, helper_position: position, helper_contact: contact)
         next 0 unless assignment.new_record?
 
-        assignment.update!(day: position.default_day, meeting_at: HelperAssignment.meeting_at(@event, position))
+        assignment.update!(day: position.default_day, meeting_at: meeting_at)
         1
       end
     end
