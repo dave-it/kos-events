@@ -10,6 +10,7 @@ class ChatRoom < ApplicationRecord
   has_many :members, through: :memberships, source: :user
 
   normalizes :audience, with: ->(roles) { Array(roles).compact_blank.uniq }
+  normalizes :contact_category, with: ->(value) { value.to_s.squish.presence }
 
   validates :name_de, :name_en, presence: true, length: { maximum: 60 }
   validates :name_de, uniqueness: true
@@ -41,6 +42,11 @@ class ChatRoom < ApplicationRecord
   def invitable_by?(user)
     user.present? && restricted? && audience.include?("helper") && (led_by?(user) || user.can?(:helpers))
   end
+
+  # Helfer-Kontakte der verbundenen Kategorie (z. B. "Stream" für die Gruppe "Streaming").
+  def team_contacts = contact_category ? HelperContact.where(category: contact_category) : HelperContact.none
+
+  def manages_contacts?(user) = contact_category.present? && invitable_by?(user)
 
   def name(locale = I18n.locale) = locale.to_s == "de" ? name_de : name_en
 

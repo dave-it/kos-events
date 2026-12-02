@@ -51,7 +51,7 @@ module Admin
 
       def room_params
         permitted = params.expect(chat_room: [ :name_de, :name_en, :description_de, :description_en, :organizers_only, :restricted, :position,
-                                                { audience: [], member_ids: [], lead_ids: [] } ])
+                                                :contact_category, { audience: [], member_ids: [], lead_ids: [] } ])
         # Mitglieder nur aus den Rollen der Zielgruppe (die Zielgruppe der Änderung, sonst die bisherige).
         if permitted.key?(:member_ids)
           roles = permitted.key?(:audience) ? Array(permitted[:audience]).compact_blank : @room&.audience.to_a

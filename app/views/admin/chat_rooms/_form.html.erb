@@ -25,6 +25,12 @@
     <%= form.check_box :restricted, class: "mt-1" %>
     <span><%= t("admin.chat_rooms.fields.restricted") %><span class="block text-xs text-gray-500"><%= t("admin.chat_rooms.fields.restricted_hint") %></span></span>
   </label>
+  <div class="my-4">
+    <%= form.label :contact_category, t("admin.chat_rooms.fields.contact_category"), class: "text-sm text-gray-600" %>
+    <%= form.select :contact_category, HelperContact.where.not(category: nil).distinct.order(:category).pluck(:category),
+          { include_blank: "–" }, class: "mt-2 block rounded-md border border-gray-400 px-3 py-2" %>
+    <p class="text-xs text-gray-500"><%= t("admin.chat_rooms.fields.contact_category_hint") %></p>
+  </div>
   <% if @room.persisted? %>
     <fieldset class="my-4">
       <legend class="text-sm text-gray-600"><%= t("admin.chat_rooms.fields.members") %></legend>

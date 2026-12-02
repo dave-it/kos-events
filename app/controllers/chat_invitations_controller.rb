@@ -1,6 +1,4 @@
 # Teamleiter laden neue Leute in ihre eigene Gruppe ein (ebenso Admins und Subadmins mit dem Recht "Helfer").
-# Bewusst eng: nur die Rolle Helfer und nur diese Gruppe. Bestehende Konten und Einladungen für
-# andere Rollen werden nicht verändert.
 class ChatInvitationsController < ApplicationController
   layout "app"
   before_action :require_app_user
@@ -10,21 +8,8 @@ class ChatInvitationsController < ApplicationController
 
   def create
     email = params[:email].to_s.strip.downcase
-    return back(alert: :login_closed) unless Rails.configuration.x.login_open
-    return back(alert: :invalid_email) unless email.match?(URI::MailTo::EMAIL_REGEXP)
-    return back(alert: :has_account) if User.exists?(email_address: email)
-
-    pending = Invitation.pending.where("LOWER(email) = ?", email).order(:id).to_a
-    return back(alert: :other_invitation) if pending.any? { |invitation| invitation.role != "helper" }
-
-    invitation = pending.last
-    if invitation
-      invitation.update!(chat_room_ids: invitation.chat_room_ids | [ @room.id ])
-    else
-      invitation = Invitation.create!(email: email, role: "helper", locale: "en", chat_room_ids: [ @room.id ], invited_by: current_user)
-    end
-    InvitationMailer.invite(invitation).deliver_later
-    back(notice: :invited, email: email)
+    result = GroupInvitation.call(room: @room, email: email, by: current_user)
+    result == :invited ? back(notice: :invited, email: email) : back(alert: result)
   end
 
   # Offene Einladung zurückziehen (z. B. Tippfehler in der Adresse).

@@ -73,11 +73,12 @@
   restricted: true
   position: 7
 
-- name_de: Videoteam
-  name_en: Video team
+- name_de: Streaming
+  name_en: Streaming
   description_de: Kameras, Schnitt und Material
   description_en: Cameras, editing and footage
   audience: [helper]
   organizers_only: false
   restricted: true
+  contact_category: Stream
   position: 8

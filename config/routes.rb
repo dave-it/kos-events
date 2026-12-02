@@ -32,6 +32,9 @@ Rails.application.routes.draw do
     resources :messages, controller: "chat_messages", only: %i[create destroy]
     resource :members, controller: "chat_members", only: %i[show update]
     resources :invitations, controller: "chat_invitations", only: %i[create destroy]
+    resources :team_contacts, controller: "chat_team_contacts", only: %i[create destroy] do
+      post :invite, on: :member
+    end
   end
 
   # Benachrichtigungen: Einstellungen und Push-Geräte

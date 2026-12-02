@@ -32,6 +32,58 @@
       <%= button_tag t(".save"), type: "submit", class: "btn-primary w-full sm:w-auto" %>
     <% end %>
   <% end %>
+  <% if @team_contacts %>
+    <section class="card space-y-4">
+      <div>
+        <h2 class="eyebrow"><%= t(".team_title", category: @room.contact_category) %></h2>
+        <p class="mt-1 text-sm text-white/60"><%= t(".team_intro") %></p>
+      </div>
+      <% if @team_contacts.empty? %>
+        <p class="text-sm text-white/60"><%= t(".team_none") %></p>
+      <% else %>
+        <ul class="divide-y divide-white/10">
+          <% @team_contacts.each do |contact| %>
+            <% lead = contact.user_id && @room.lead_user_ids.include?(contact.user_id) %>
+            <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+              <div class="min-w-0 flex-1 basis-56">
+                <p class="truncate font-semibold"><%= contact.name %>
+                  <% if lead %><span class="ml-1 rounded bg-white/20 px-2 py-0.5 text-xs font-semibold uppercase"><%= t("chat.lead") %></span><% end %></p>
+                <p class="truncate text-sm text-white/50"><%= [ contact.email, contact.phone ].compact_blank.join(" · ") %></p>
+                <p class="text-xs text-white/40">
+                  <%= if contact.account? then t(".has_account")
+                      elsif contact.email && @invited_emails.include?(contact.email) then t(".invited")
+                      else t(".no_account") end %>
+                </p>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <% if !contact.account? && contact.email && Rails.configuration.x.login_open %>
+                  <%= button_to (@invited_emails.include?(contact.email) ? t(".invite_again") : t(".invite_short")),
+                        invite_chat_room_team_contact_path(@room, contact), method: :post, class: "cursor-pointer font-semibold text-signal underline underline-offset-4" %>
+                <% end %>
+                <% unless lead %>
+                  <%= button_to t(".remove"), chat_room_team_contact_path(@room, contact), method: :delete,
+                        form: { data: { turbo_confirm: t(".remove_confirm", name: contact.name, group: @room.name) } },
+                        class: "cursor-pointer text-white/60 underline underline-offset-4 hover:text-white" %>
+                <% end %>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <details>
+        <summary class="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-signal"><%= app_icon :plus, "h-4 w-4" %><%= t(".add_person") %></summary>
+        <%= form_with url: chat_room_team_contacts_path(@room), method: :post, scope: :contact, class: "mt-3 grid gap-3 sm:grid-cols-2" do |f| %>
+          <%= f.text_field :first_name, placeholder: t(".first_name"), "aria-label": t(".first_name"), required: true, class: "field" %>
+          <%= f.text_field :last_name, placeholder: t(".last_name"), "aria-label": t(".last_name"), required: true, class: "field" %>
+          <%= f.email_field :email, placeholder: t(".email"), "aria-label": t(".email"), class: "field" %>
+          <%= f.telephone_field :phone, placeholder: t(".phone"), "aria-label": t(".phone"), class: "field" %>
+          <%= button_tag t(".save_person"), type: "submit", class: "btn-primary sm:col-span-2 sm:justify-self-start" %>
+        <% end %>
+      </details>
+    </section>
+  <% end %>
+
   <% if @can_invite %>
     <section class="card space-y-3">
       <h2 class="eyebrow"><%= t(".invite_title") %></h2>

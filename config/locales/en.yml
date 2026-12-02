@@ -329,6 +329,21 @@ en:
       intro: Choose who belongs to this group. Team leads stay in the group.
       none: There are no accounts that could join this group yet.
       save: Save members
+      team_title: "People in %{category}"
+      team_intro: Everyone in this area of the volunteer list. Add new people, invite them or take them out of the area.
+      team_none: Nobody in this area yet.
+      has_account: Has an account
+      invited: Invitation open
+      no_account: No account yet
+      invite_short: Invite
+      invite_again: Send again
+      remove: Remove
+      remove_confirm: "Remove %{name} from %{group}? Contact details and account are kept."
+      add_person: Add person
+      first_name: First name
+      last_name: Last name
+      phone: Phone
+      save_person: Add
       invite_title: Invite someone new
       invite_intro: "For people without an account. They get an invitation by email and join %{room} once they have set a password."
       email: Email address
@@ -491,6 +506,8 @@ en:
       contacts: Volunteers
     chat_rooms:
       fields:
+        contact_category: Linked volunteer contact category
+        contact_category_hint: Team leads of this group manage the contacts of that category (add, invite, remove).
         name_de: Name (German)
         name_en: Name (English)
         description_de: Description (German)
@@ -930,6 +947,13 @@ en:
   flash:
     notifications:
       saved: Notification settings saved.
+    chat_team_contacts:
+      added: "%{name} added."
+      invited: "Invitation sent to %{name}."
+      removed: "%{name} removed from this area. Contact details and account are kept."
+      no_email: This person has no email address.
+      lead: Team leads can only be removed by an organizer.
+      other_category: This address is already in the volunteer list under another area. Please ask the organizers.
     chat_invitations:
       invited: "Invitation sent to %{email}."
       withdrawn: "Invitation for %{email} withdrawn."

@@ -329,6 +329,21 @@ de:
       intro: Wähle, wer zu dieser Gruppe gehört. Teamleiter bleiben in der Gruppe.
       none: Es gibt noch keine Konten, die dieser Gruppe beitreten könnten.
       save: Mitglieder speichern
+      team_title: "Personen im Bereich %{category}"
+      team_intro: Alle aus diesem Bereich der Helferliste. Du kannst neue Personen erfassen, einladen oder aus dem Bereich nehmen.
+      team_none: Noch niemand in diesem Bereich.
+      has_account: Hat ein Konto
+      invited: Einladung offen
+      no_account: Noch kein Konto
+      invite_short: Einladen
+      invite_again: Erneut senden
+      remove: Entfernen
+      remove_confirm: "%{name} aus %{group} entfernen? Kontaktdaten und Konto bleiben erhalten."
+      add_person: Person hinzufügen
+      first_name: Vorname
+      last_name: Nachname
+      phone: Telefon
+      save_person: Hinzufügen
       invite_title: Neue Person einladen
       invite_intro: "Für Leute ohne Konto. Sie bekommen eine Einladung per E-Mail und gehören zu %{room}, sobald sie ihr Passwort festgelegt haben."
       email: E-Mail-Adresse
@@ -491,6 +506,8 @@ de:
       contacts: Helfer
     chat_rooms:
       fields:
+        contact_category: Verbundene Kategorie der Helferliste
+        contact_category_hint: Die Teamleiter dieser Gruppe verwalten die Kontakte dieser Kategorie (hinzufügen, einladen, entfernen).
         name_de: Name (Deutsch)
         name_en: Name (Englisch)
         description_de: Beschreibung (Deutsch)
@@ -930,6 +947,13 @@ de:
   flash:
     notifications:
       saved: Einstellungen für Benachrichtigungen gespeichert.
+    chat_team_contacts:
+      added: "%{name} hinzugefügt."
+      invited: "Einladung an %{name} gesendet."
+      removed: "%{name} aus diesem Bereich entfernt. Kontaktdaten und Konto bleiben erhalten."
+      no_email: Zu dieser Person gibt es keine E-Mail-Adresse.
+      lead: Teamleiter können nur von den Organisatoren entfernt werden.
+      other_category: Diese Adresse steht schon in einem anderen Bereich der Helferliste. Bitte frag die Organisatoren.
     chat_invitations:
       invited: "Einladung an %{email} gesendet."
       withdrawn: "Einladung für %{email} zurückgezogen."

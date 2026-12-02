@@ -9,6 +9,10 @@ class ChatMembersController < ApplicationController
     @candidates = candidates
     @member_ids = @room.member_ids
     @can_invite = @room.invitable_by?(current_user) && Rails.configuration.x.login_open
+    if @room.manages_contacts?(current_user)
+      @team_contacts = @room.team_contacts.includes(:user).ordered.to_a
+      @invited_emails = Invitation.pending.where(role: "helper").pluck(:email).map(&:downcase).to_set
+    end
     @invitations = @can_invite ? Invitation.pending.where(role: "helper").where("? = ANY(chat_room_ids)", @room.id).order(:created_at) : []
   end
 

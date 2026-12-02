@@ -6,7 +6,7 @@ class Invitation < ApplicationRecord
   belongs_to :invited_by, class_name: "User"
 
   has_secure_token :token
-  normalizes :chat_room_ids, with: ->(ids) { Array(ids).compact_blank.map(&:to_i) }
+  normalizes :chat_room_ids, :lead_chat_room_ids, with: ->(ids) { Array(ids).compact_blank.map(&:to_i) }
 
   before_validation :set_expiry, on: :create
 
@@ -40,8 +40,8 @@ class Invitation < ApplicationRecord
       user.permissions = permissions & User::PERMISSIONS if role == "subadmin"
       user.save!
       rider&.update!(user: user)
-      join_chat_groups(user)
       HelperContact.link_accounts!(HelperContact.where(email: user.email_address.downcase, user_id: nil))
+      join_chat_groups(user)
       update!(accepted_at: Time.current)
       user
     end
@@ -51,8 +51,15 @@ class Invitation < ApplicationRecord
   def chat_rooms = ChatRoom.where(id: chat_room_ids, restricted: true).where("? = ANY(audience)", role)
 
   private
+    # Die gewählten Gruppen, dazu die Gruppe zur Kategorie des Helfer-Kontakts; vorgemerkte Teamleitung gilt sofort.
     def join_chat_groups(user)
-      chat_rooms.find_each { |room| room.memberships.find_or_create_by!(user: user) }
+      rooms = chat_rooms.to_a
+      category = user.helper_role? && user.helper_contact&.category
+      rooms |= ChatRoom.where(restricted: true, contact_category: category).where("? = ANY(audience)", user.role).to_a if category
+      rooms.each do |room|
+        membership = room.memberships.find_or_create_by!(user: user)
+        membership.update!(lead: true) if lead_chat_room_ids.include?(room.id)
+      end
     end
 
     def set_expiry

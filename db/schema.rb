@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -99,6 +99,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_110000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "restricted", default: false, null: false
+    t.string "contact_category"
     t.index ["name_de"], name: "index_chat_rooms_on_name_de", unique: true
   end
 
@@ -253,6 +254,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_110000) do
     t.string "locale", default: "en", null: false
     t.integer "chat_room_ids", default: [], null: false, array: true
     t.string "permissions", default: [], null: false, array: true
+    t.integer "lead_chat_room_ids", default: [], null: false, array: true
     t.index ["invited_by_id"], name: "index_invitations_on_invited_by_id"
     t.index ["rider_id"], name: "index_invitations_on_rider_id"
     t.index ["token"], name: "index_invitations_on_token", unique: true
