@@ -8,6 +8,8 @@ class ChatMembersController < ApplicationController
   def show
     @candidates = candidates
     @member_ids = @room.member_ids
+    @can_invite = @room.invitable_by?(current_user) && Rails.configuration.x.login_open
+    @invitations = @can_invite ? Invitation.pending.where(role: "helper").where("? = ANY(chat_room_ids)", @room.id).order(:created_at) : []
   end
 
   def update

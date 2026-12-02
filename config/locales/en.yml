@@ -329,6 +329,14 @@ en:
       intro: Choose who belongs to this group. Team leads stay in the group.
       none: There are no accounts that could join this group yet.
       save: Save members
+      invite_title: Invite someone new
+      invite_intro: "For people without an account. They get an invitation by email and join %{room} once they have set a password."
+      email: Email address
+      invite: Send invitation
+      pending: Open invitations
+      invited_on: "invited on %{date}"
+      withdraw: Withdraw
+      withdraw_confirm: "Withdraw the invitation for %{email}?"
   helper_contacts:
     index:
       title: Volunteer contacts
@@ -816,6 +824,13 @@ en:
   flash:
     notifications:
       saved: Notification settings saved.
+    chat_invitations:
+      invited: "Invitation sent to %{email}."
+      withdrawn: "Invitation for %{email} withdrawn."
+      login_closed: Sign-in is closed. No invitations are sent.
+      invalid_email: Please enter a valid email address.
+      has_account: This address already has an account. If it is a volunteer account, tick it in the list above.
+      other_invitation: This address already has an open invitation of another kind. Please ask the organizers.
     chat_members:
       saved: Members saved.
     chat_rooms:

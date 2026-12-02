@@ -32,4 +32,38 @@
       <%= button_tag t(".save"), type: "submit", class: "btn-primary w-full sm:w-auto" %>
     <% end %>
   <% end %>
+  <% if @can_invite %>
+    <section class="card space-y-3">
+      <h2 class="eyebrow"><%= t(".invite_title") %></h2>
+      <p class="text-sm text-white/60"><%= t(".invite_intro", room: @room.name) %></p>
+      <%= form_with url: chat_room_invitations_path(@room), method: :post, class: "flex flex-wrap gap-3" do %>
+        <label class="min-w-0 flex-1 basis-56">
+          <span class="sr-only"><%= t(".email") %></span>
+          <input type="email" name="email" required autocomplete="off" placeholder="<%= t(".email") %>" class="field">
+        </label>
+        <%= button_tag type: "submit", class: "btn-primary" do %>
+          <%= app_icon :send, "h-5 w-5" %><%= t(".invite") %>
+        <% end %>
+      <% end %>
+
+      <% if @invitations.any? %>
+        <h3 class="pt-2 text-sm font-semibold"><%= t(".pending") %></h3>
+        <ul class="divide-y divide-white/10">
+          <% @invitations.each do |invitation| %>
+            <li class="flex flex-wrap items-center justify-between gap-2 py-2">
+              <span class="min-w-0">
+                <span class="block truncate"><%= invitation.email %></span>
+                <span class="block text-sm text-white/50"><%= t(".invited_on", date: l(invitation.created_at.to_date)) %></span>
+              </span>
+              <% if invitation.withdrawable_in?(@room, by: current_user) %>
+                <%= button_to t(".withdraw"), chat_room_invitation_path(@room, invitation), method: :delete,
+                      form: { data: { turbo_confirm: t(".withdraw_confirm", email: invitation.email) } },
+                      class: "cursor-pointer text-sm text-white/60 underline underline-offset-4 hover:text-white" %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+  <% end %>
 </div>

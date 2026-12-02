@@ -37,6 +37,11 @@ class ChatRoom < ApplicationRecord
 
   def lead_user_ids = @lead_user_ids ||= memberships.where(lead: true).pluck(:user_id)
 
+  # Neue Helfer in diese Gruppe einladen: deren Teamleiter sowie Konten mit dem Recht "Helfer".
+  def invitable_by?(user)
+    user.present? && restricted? && audience.include?("helper") && (led_by?(user) || user.can?(:helpers))
+  end
+
   def name(locale = I18n.locale) = locale.to_s == "de" ? name_de : name_en
 
   def description(locale = I18n.locale)

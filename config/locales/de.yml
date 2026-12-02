@@ -329,6 +329,14 @@ de:
       intro: Wähle, wer zu dieser Gruppe gehört. Teamleiter bleiben in der Gruppe.
       none: Es gibt noch keine Konten, die dieser Gruppe beitreten könnten.
       save: Mitglieder speichern
+      invite_title: Neue Person einladen
+      invite_intro: "Für Leute ohne Konto. Sie bekommen eine Einladung per E-Mail und gehören zu %{room}, sobald sie ihr Passwort festgelegt haben."
+      email: E-Mail-Adresse
+      invite: Einladung senden
+      pending: Offene Einladungen
+      invited_on: "eingeladen am %{date}"
+      withdraw: Zurückziehen
+      withdraw_confirm: "Einladung für %{email} zurückziehen?"
   helper_contacts:
     index:
       title: Helfer-Kontakte
@@ -816,6 +824,13 @@ de:
   flash:
     notifications:
       saved: Einstellungen für Benachrichtigungen gespeichert.
+    chat_invitations:
+      invited: "Einladung an %{email} gesendet."
+      withdrawn: "Einladung für %{email} zurückgezogen."
+      login_closed: Die Anmeldung ist gesperrt. Es werden keine Einladungen verschickt.
+      invalid_email: Bitte gib eine gültige E-Mail-Adresse ein.
+      has_account: Zu dieser Adresse gibt es schon ein Konto. Ist es ein Helfer-Konto, hake es oben in der Liste an.
+      other_invitation: Für diese Adresse ist schon eine andere Einladung offen. Bitte frag die Organisatoren.
     chat_members:
       saved: Mitglieder gespeichert.
     chat_rooms:

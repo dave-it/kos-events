@@ -23,6 +23,12 @@ class Invitation < ApplicationRecord
 
   def accepted? = accepted_at.present?
 
+  # Aus der Gruppe heraus zurückziehen lässt sich nur eine Einladung, die ausschließlich für diese Gruppe ist,
+  # und zwar von der Person, die sie verschickt hat, oder mit dem Recht "Helfer".
+  def withdrawable_in?(room, by:)
+    role == "helper" && chat_room_ids == [ room.id ] && (invited_by_id == by.id || by.can?(:helpers))
+  end
+
   # Sprache der Einladung: die des Fahrers, sonst die beim Anlegen gewählte.
   def language = rider&.locale || locale
 
