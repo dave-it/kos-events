@@ -2,6 +2,8 @@
 # bekommen eines. Enthält personenbezogene Daten: Sichtbar nur für Admins, Subadmins mit dem Recht
 # "Helfer" und Teamleiter (siehe User#can_view_helper_contacts?).
 class HelperContact < ApplicationRecord
+  include HasContact
+
   OWN_CRAMPONS = %w[yes no unknown].freeze
 
   belongs_to :user, optional: true

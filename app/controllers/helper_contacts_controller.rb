@@ -9,10 +9,10 @@ class HelperContactsController < ApplicationController
   def index
     @q = params[:q].to_s.strip
     @category = params[:category].presence
-    scope = HelperContact.includes(:user).search(@q)
+    scope = visible_contacts.includes(:user).search(@q)
     scope = scope.where(category: @category) if @category
     @contacts = scope.ordered
-    @categories = HelperContact.where.not(category: nil).distinct.order(:category).pluck(:category)
+    @categories = visible_contacts.where.not(category: nil).distinct.order(:category).pluck(:category)
     @manager = manager?
     return unless @manager
 
@@ -64,6 +64,16 @@ class HelperContactsController < ApplicationController
   end
 
   private
+    # Admins und Subadmins mit dem Recht "Helfer" sehen alle. Teamleiter nur ihren Bereich: die Kontakte der
+    # Kategorie ihrer Gruppe und die Mitglieder der Gruppen, die sie leiten.
+    def visible_contacts
+      return HelperContact.all if manager?
+
+      led = ChatRoom.where(id: current_user.chat_memberships.where(lead: true).select(:chat_room_id))
+      HelperContact.where(category: led.filter_map(&:contact_category))
+                   .or(HelperContact.where(user_id: ChatMembership.where(chat_room_id: led.map(&:id)).select(:user_id)))
+    end
+
     def layout_for_role = current_user&.team? ? "admin" : "app"
 
     def manager? = current_user.can?(:helpers)

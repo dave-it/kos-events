@@ -59,6 +59,13 @@ Rails.application.routes.draw do
       resources :bookings, controller: "training_bookings", only: :destroy
     end
     resources :email_logs, only: :index
+    resources :contacts, except: :show do
+      collection do
+        get :duplicates
+        post :merge
+        post :distinct
+      end
+    end
     resources :chat_rooms, except: :show
     resources :users, only: %i[index new create edit update destroy]
     resources :riders, only: %i[index show new create update] do

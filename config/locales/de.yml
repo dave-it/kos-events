@@ -494,6 +494,7 @@ de:
 
   admin:
     nav:
+      directory: Kontakte
       trainings: Training
       events: Events
       riders: Fahrer
@@ -895,6 +896,59 @@ de:
           failed: Fehlgeschlagen
         empty: Noch keine E-Mails protokolliert.
         truncated: "Die neuesten %{count} von %{total} werden angezeigt. Mit der Suche eingrenzen."
+    contacts:
+      index:
+        title: Kontakte
+        count: "%{count} von %{total}"
+        new: Neuer Kontakt
+        duplicates: Mögliche Dubletten
+        search: Name, E-Mail, Telefon oder Kategorie suchen
+        search_button: Suchen
+        filter: Filter
+        kinds:
+          all: Alle
+          riders: Fahrer
+          helpers: Helfer
+          both: Beides
+          admin_only: Nur Verwaltung
+          account: Mit Konto
+        name: Name
+        contact: Kontakt
+        categories: Kategorien
+        account: Konto
+        rider: Fahrer
+        helper: Helfer
+        admin_only: Nur Verwaltung
+        empty: Niemand gefunden.
+      duplicates:
+        title: Mögliche Dubletten
+        intro: Gleicher Name, aber getrennte Einträge. Ist es eine Person, führe sie zusammen, sonst markiere sie als verschiedene Personen.
+        empty: Nichts zu prüfen.
+        no_email: Keine E-Mail-Adresse
+        rider_results:
+          one: "Fahrer, 1 Rennanmeldung"
+          other: "Fahrer, %{count} Rennanmeldungen"
+        helper: "Helfer (%{category})"
+        with_account: hat ein Konto
+        same: Dieselbe Person, zusammenführen
+        same_confirm: "Beide Einträge von %{name} zusammenführen?"
+        different: Verschiedene Personen
+        not_mergeable: Beide haben ein Profil derselben Art oder getrennte Konten. Das lässt sich hier nicht zusammenführen.
+      new:
+        title: Neuer Kontakt
+      edit:
+        title: Kontakt bearbeiten
+        delete: Kontakt löschen
+        delete_confirm: Diesen Kontakt löschen?
+      form:
+        hint: Ein Kontakt ohne Fahrer- oder Helferprofil, nur für die Verwaltung.
+        first_name: Vorname
+        last_name: Nachname
+        title: Organisation
+        email: E-Mail
+        phone: Telefon
+        note: Notiz
+        save: Speichern
     lineup:
       title: Aufstellung
       categories: Kategorien
@@ -968,12 +1022,19 @@ de:
       no_email: Zu dieser Person gibt es keine E-Mail-Adresse.
       lead: Teamleiter können nur von den Organisatoren entfernt werden.
       other_category: Diese Adresse steht schon in einem anderen Bereich der Helferliste. Bitte frag die Organisatoren.
+    contacts:
+      created: Kontakt angelegt.
+      saved: Kontakt gespeichert.
+      deleted: Kontakt gelöscht.
+      merged: "%{name} zusammengeführt."
+      not_mergeable: Diese Einträge lassen sich nicht zusammenführen.
+      marked_distinct: Als verschiedene Personen markiert.
     chat_invitations:
       invited: "Einladung an %{email} gesendet."
       withdrawn: "Einladung für %{email} zurückgezogen."
       login_closed: Die Anmeldung ist gesperrt. Es werden keine Einladungen verschickt.
       invalid_email: Bitte gib eine gültige E-Mail-Adresse ein.
-      has_account: Zu dieser Adresse gibt es schon ein Konto. Ist es ein Helfer-Konto, hake es oben in der Liste an.
+      has_account: Zu dieser Adresse gibt es schon ein Konto. Steht es nicht oben in der Liste, frag bitte die Organisatoren.
       other_invitation: Für diese Adresse ist schon eine andere Einladung offen. Bitte frag die Organisatoren.
     chat_members:
       saved: Mitglieder gespeichert.

@@ -31,5 +31,14 @@ class ChatMembersController < ApplicationController
     end
 
     # Konten, die dem Kanal angehören können: die Rollen der Zielgruppe, ohne das Team.
-    def candidates = User.where(role: @room.audience - %w[staff subadmin]).order(:email_address)
+    # Bei Gruppen mit verbundener Kategorie sehen Teamleiter nur ihren Bereich (Mitglieder und Konten
+    # der Kontakte dieser Kategorie), nicht alle Konten.
+    def candidates
+      scope = User.where(role: @room.audience - %w[staff subadmin])
+      if @room.contact_category && !current_user.can?(:chat) && !current_user.can?(:helpers)
+        scope = scope.where(id: @room.memberships.select(:user_id))
+                     .or(scope.where(id: @room.team_contacts.where.not(user_id: nil).select(:user_id)))
+      end
+      scope.order(:email_address)
+    end
 end

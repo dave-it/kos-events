@@ -11,7 +11,7 @@ class Admin::HelpersPermissionTest < ActionDispatch::IntegrationTest
   test "Subadmin mit Helfer-Recht sieht die User-Liste, aber nur Helfer und Besucher" do
     get admin_users_path
     assert_response :success
-    assert_equal [ "Events", "User", "Volunteers", "Settings" ], css_select("header nav a").map(&:text)
+    assert_equal [ "Events", "Contacts", "User", "Volunteers", "Settings" ], css_select("header nav a").map(&:text)
     listed = css_select("#users tbody tr td:nth-child(2)").map { |td| td.text.strip }
     assert_includes listed, "helfer@example.com"
     assert_not_includes listed, "staff@example.com"

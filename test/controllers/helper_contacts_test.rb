@@ -26,12 +26,14 @@ class HelperContactsTest < ActionDispatch::IntegrationTest
     assert_includes css_select("header nav a").map(&:text), "Volunteers"
   end
 
-  test "Teamleiter sehen die Liste ohne interne Angaben und ohne Verwaltung" do
+  test "Teamleiter sehen nur ihren Bereich, ohne interne Angaben und ohne Verwaltung" do
+    @video.update!(contact_category: "Helfer")
     make_lead
     sign_in_as @helper
     get helper_contacts_path
     assert_response :success
-    assert_select "tbody tr", 2
+    assert_select "tbody tr", 1
+    assert_select "body", { text: /Beispiel Verein/, count: 0 }
     assert_select "a[href=?]", "tel:+436641111111"
     assert_select "td", text: /Fährt mit dem Auto/, count: 0
     assert_select "span", text: "Please check", count: 0

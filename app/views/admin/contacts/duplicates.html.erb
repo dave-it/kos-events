@@ -1,0 +1,42 @@
+<% content_for :wide, true %>
+<% content_for :title, "#{t(".title")} · #{t("admin.layout.title")}" %>
+
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500"><%= link_to t("admin.contacts.index.title"), admin_contacts_path, class: "hover:underline" %></p>
+<h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+<p class="mt-2 text-sm text-slate-600"><%= t(".intro") %></p>
+
+<% if @pairs.empty? %>
+  <p class="mt-6 rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-500"><%= t(".empty") %></p>
+<% end %>
+
+<ul class="mt-6 space-y-4">
+  <% @pairs.each do |a, b| %>
+    <li class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <% [ a, b ].each do |contact| %>
+          <div class="rounded-lg bg-slate-50 p-3 text-sm">
+            <p class="font-semibold"><%= contact.name %></p>
+            <p class="text-slate-600"><%= contact.email || t(".no_email") %></p>
+            <p class="text-slate-600"><%= contact.phone %></p>
+            <p class="mt-1 text-xs text-slate-500">
+              <%= [ (t(".rider_results", count: contact.rider.registrations.size) if contact.rider),
+                    (t(".helper", category: contact.helper_contact.category || "–") if contact.helper_contact),
+                    (t(".with_account") if contact.account) ].compact.join(" · ") %>
+            </p>
+          </div>
+        <% end %>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
+        <% if a.mergeable_with?(b) %>
+          <%= button_to t(".same"), merge_admin_contacts_path(keep_id: a.id, other_id: b.id), method: :post,
+                form: { data: { turbo_confirm: t(".same_confirm", name: a.name) } },
+                class: "cursor-pointer rounded-lg bg-ink px-4 py-2 font-semibold text-white" %>
+        <% else %>
+          <span class="text-amber-800"><%= t(".not_mergeable") %></span>
+        <% end %>
+        <%= button_to t(".different"), distinct_admin_contacts_path(keep_id: a.id, other_id: b.id), method: :post,
+              class: "cursor-pointer rounded-lg border border-slate-300 px-4 py-2 font-semibold hover:border-ink" %>
+      </div>
+    </li>
+  <% end %>
+</ul>

@@ -494,6 +494,7 @@ en:
 
   admin:
     nav:
+      directory: Contacts
       trainings: Training
       events: Events
       riders: Riders
@@ -895,6 +896,59 @@ en:
           failed: Failed
         empty: No emails logged yet.
         truncated: "Showing the latest %{count} of %{total}. Use the search to narrow down."
+    contacts:
+      index:
+        title: Contacts
+        count: "%{count} of %{total}"
+        new: New contact
+        duplicates: Possible duplicates
+        search: Search name, email, phone or category
+        search_button: Search
+        filter: Filter
+        kinds:
+          all: All
+          riders: Riders
+          helpers: Volunteers
+          both: Both
+          admin_only: Admin only
+          account: With account
+        name: Name
+        contact: Contact
+        categories: Categories
+        account: Account
+        rider: Rider
+        helper: Volunteer
+        admin_only: Admin only
+        empty: Nobody found.
+      duplicates:
+        title: Possible duplicates
+        intro: Same name, but different entries. Merge them if it is one person, otherwise mark them as different people.
+        empty: Nothing to check.
+        no_email: No email address
+        rider_results:
+          one: "Rider, 1 race registration"
+          other: "Rider, %{count} race registrations"
+        helper: "Volunteer (%{category})"
+        with_account: has an account
+        same: Same person, merge
+        same_confirm: "Merge both entries of %{name}?"
+        different: Different people
+        not_mergeable: Both have a profile of the same kind or separate accounts. This cannot be merged here.
+      new:
+        title: New contact
+      edit:
+        title: Edit contact
+        delete: Delete contact
+        delete_confirm: Delete this contact?
+      form:
+        hint: A contact without rider or volunteer profile, for administration only.
+        first_name: First name
+        last_name: Last name
+        title: Organisation
+        email: Email
+        phone: Phone
+        note: Note
+        save: Save
     lineup:
       title: Lineup
       categories: Categories
@@ -968,12 +1022,19 @@ en:
       no_email: This person has no email address.
       lead: Team leads can only be removed by an organizer.
       other_category: This address is already in the volunteer list under another area. Please ask the organizers.
+    contacts:
+      created: Contact created.
+      saved: Contact saved.
+      deleted: Contact deleted.
+      merged: "%{name} merged."
+      not_mergeable: These entries cannot be merged.
+      marked_distinct: Marked as different people.
     chat_invitations:
       invited: "Invitation sent to %{email}."
       withdrawn: "Invitation for %{email} withdrawn."
       login_closed: Sign-in is closed. No invitations are sent.
       invalid_email: Please enter a valid email address.
-      has_account: This address already has an account. If it is a volunteer account, tick it in the list above.
+      has_account: This address already has an account. If it is not in the list above, please ask the organizers.
       other_invitation: This address already has an open invitation of another kind. Please ask the organizers.
     chat_members:
       saved: Members saved.

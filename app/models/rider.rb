@@ -1,4 +1,6 @@
 class Rider < ApplicationRecord
+  include HasContact
+
   belongs_to :user, optional: true
   has_many :invitations, dependent: :destroy
   has_many :registrations, dependent: :restrict_with_error

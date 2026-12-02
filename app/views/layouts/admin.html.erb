@@ -9,6 +9,7 @@
     nav = [
       (current_user.can?(:lineup) || current_user.can?(:events)) && [ t("admin.nav.events"), admin_events_path, %w[events categories registrations waivers atsx_syncs] ],
       current_user.can?(:trainings) && [ t("admin.nav.trainings"), admin_trainings_path, %w[trainings training_bookings] ],
+      (current_user.can?(:riders) || current_user.can?(:helpers)) && [ t("admin.nav.directory"), admin_contacts_path, %w[contacts] ],
       current_user.can?(:riders) && [ t("admin.nav.riders"), admin_riders_path, %w[riders] ],
       (current_user.can?(:helpers) || current_user.can?(:riders)) && [ t("admin.nav.users"), admin_users_path, %w[users] ],
       current_user.can?(:pages) && [ t("admin.nav.pages"), admin_pages_path, %w[pages] ],

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -101,6 +101,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_130000) do
     t.boolean "restricted", default: false, null: false
     t.string "contact_category"
     t.index ["name_de"], name: "index_chat_rooms_on_name_de", unique: true
+  end
+
+  create_table "contact_distinct_pairs", force: :cascade do |t|
+    t.bigint "first_id", null: false
+    t.bigint "second_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["first_id", "second_id"], name: "index_contact_distinct_pairs_on_first_id_and_second_id", unique: true
+    t.index ["first_id"], name: "index_contact_distinct_pairs_on_first_id"
+    t.index ["second_id"], name: "index_contact_distinct_pairs_on_second_id"
+  end
+
+  create_table "contacts", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "title"
+    t.string "email"
+    t.string "phone"
+    t.text "note"
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((email)::text)", name: "index_contacts_on_lower_email", unique: true, where: "(email IS NOT NULL)"
+    t.index ["user_id"], name: "index_contacts_on_user_id", unique: true
   end
 
   create_table "email_logs", force: :cascade do |t|
@@ -203,7 +227,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_130000) do
     t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "contact_id"
     t.index "lower((email)::text)", name: "index_helper_contacts_on_lower_email", unique: true, where: "(email IS NOT NULL)"
+    t.index ["contact_id"], name: "index_helper_contacts_on_contact_id", unique: true
     t.index ["user_id"], name: "index_helper_contacts_on_user_id"
   end
 
@@ -335,7 +361,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_130000) do
     t.string "atsx_code"
     t.string "membership", default: "none", null: false
     t.date "membership_until"
+    t.bigint "contact_id"
     t.index ["atsx_code"], name: "index_riders_on_atsx_code", unique: true, where: "(atsx_code IS NOT NULL)"
+    t.index ["contact_id"], name: "index_riders_on_contact_id", unique: true
     t.index ["email"], name: "index_riders_on_email", unique: true
     t.index ["legacy_id"], name: "index_riders_on_legacy_id", unique: true, where: "(legacy_id IS NOT NULL)"
     t.index ["public_profile"], name: "index_riders_on_public_profile"
@@ -415,12 +443,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_130000) do
   add_foreign_key "chat_messages", "users", on_delete: :nullify
   add_foreign_key "chat_reads", "chat_rooms"
   add_foreign_key "chat_reads", "users", on_delete: :cascade
+  add_foreign_key "contact_distinct_pairs", "contacts", column: "first_id", on_delete: :cascade
+  add_foreign_key "contact_distinct_pairs", "contacts", column: "second_id", on_delete: :cascade
+  add_foreign_key "contacts", "users", on_delete: :nullify
   add_foreign_key "heat_entries", "heats"
   add_foreign_key "heat_entries", "registrations"
   add_foreign_key "heats", "categories"
   add_foreign_key "helper_assignments", "events"
   add_foreign_key "helper_assignments", "helper_contacts"
   add_foreign_key "helper_assignments", "helper_positions"
+  add_foreign_key "helper_contacts", "contacts", on_delete: :nullify
   add_foreign_key "helper_contacts", "users"
   add_foreign_key "helper_participations", "events"
   add_foreign_key "helper_participations", "helper_contacts"
@@ -432,6 +464,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_130000) do
   add_foreign_key "registrations", "categories"
   add_foreign_key "registrations", "events"
   add_foreign_key "registrations", "riders"
+  add_foreign_key "riders", "contacts", on_delete: :nullify
   add_foreign_key "riders", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "training_bookings", "riders"
