@@ -912,6 +912,31 @@ en:
       removed: Registration removed.
 
   invitation_mailer:
+    welcome:
+      subject: "It's finally happening: your Ice Cross Austria Hub is ready"
+      preheader: "News, chat and your race history for %{event}, now in one app."
+      reason: "You are receiving this email because you booked a spot for %{event}."
+      greeting: "Hi %{name},"
+      intro: "Finally, we're getting started! You've booked your spot for %{event}. To keep you in the loop and make things easier for you, there is now the Ice Cross Austria Hub, available as an app on your phone."
+      what_title: What you get
+      items:
+        - News from the organizers, schedule changes and briefings, straight to your phone as push notifications, or by email as before
+        - Chat with other riders, ask the organizers, and sort out travel and accommodation
+        - "Your race history: past registrations and results"
+        - Upload your signed waiver online before the race
+        - Answers to the most common questions
+      steps_title: Getting started
+      steps:
+        - Click “Set password” below.
+        - "On your phone, open ice-cross.at and add it to your home screen (iPhone: Safari → Share → “Add to Home Screen”). No app store needed. Then sign in there."
+        - Turn on notifications under Profile → Notifications.
+      junior: If you are under 18, please do this together with a parent or guardian.
+      link: Set password
+      expires: "The link is valid until %{date}."
+      beta: "We're still in beta. Some things may not be perfect yet. If something doesn't work, is confusing, or you're missing something, we'd love your feedback:"
+      see_you: See you in Winterleiten!
+      team: Your Ice Cross Austria team
+      link_fallback: "Button not working? Copy this link into your browser:"
     invite:
       subject_helper: Invitation to the Ice Cross Austria Hub as a volunteer
       body_helper: You have been invited to the Ice Cross Austria Hub as a volunteer. Set your password to get started.

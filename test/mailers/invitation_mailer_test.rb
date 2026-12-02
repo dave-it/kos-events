@@ -39,3 +39,45 @@ class InvitationMailerTest < ActionMailer::TestCase
     assert_match "/passwords/", mail.text_part.body.to_s
   end
 end
+
+class InvitationWelcomeMailerTest < ActionMailer::TestCase
+  setup do
+    @invitation = invitations(:pending)
+    @invitation.rider.update!(locale: "en")
+    @event = events(:summer)
+  end
+
+  test "Willkommens-Mail mit Einladungslink, Beta-Hinweis und Feedback-Adresse" do
+    mail = InvitationMailer.welcome(@invitation, @event)
+    assert_equal "It's finally happening: your Ice Cross Austria Hub is ready", mail.subject
+    assert_equal [ "info@ice-cross.at" ], mail.reply_to
+    assert_equal [ "ben@example.com" ], mail.to
+
+    html = mail.html_part.body.to_s
+    text = mail.text_part.body.to_s
+    [ html, text ].each do |body|
+      assert_includes body, "/invitations/#{@invitation.token}"
+      assert_includes body, "beta"
+      assert_includes body, "info@ice-cross.at"
+      assert_includes body, "because you booked a spot for Summer Race"
+      assert_no_match(/start number/i, body)
+      assert_no_match(/under 18/, body)
+    end
+    assert_includes text, "Hi Ben,"
+    assert_includes html, "Ice Cross Austria Hub"
+  end
+
+  test "Junioren bekommen den Hinweis zu den Eltern, Testmails sind gekennzeichnet" do
+    mail = InvitationMailer.welcome(@invitation, @event, junior: true, subject_prefix: "[Test]")
+    assert mail.subject.start_with?("[Test] It's finally happening")
+    assert_includes mail.text_part.body.to_s, "under 18"
+    assert_includes mail.html_part.body.to_s, "under 18"
+  end
+
+  test "auf Deutsch für Fahrer mit deutscher Sprache" do
+    @invitation.rider.update!(locale: "de")
+    mail = InvitationMailer.welcome(@invitation.reload, @event)
+    assert_match "Endlich geht es los", mail.subject
+    assert_includes mail.text_part.body.to_s, "Beta-Phase"
+  end
+end

@@ -4,6 +4,6 @@
 <%= yield %>
 
 --
-<%= t("mail_layout.reason") %>
+<%= content_for?(:reason) ? yield(:reason) : t("mail_layout.reason") %>
 <%= t("mail_layout.imprint") %>: <%= content_page_url("impressum") %>
 <%= t("mail_layout.privacy") %>: <%= content_page_url("datenschutz") %>

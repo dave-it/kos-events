@@ -912,6 +912,31 @@ de:
       removed: Anmeldung entfernt.
 
   invitation_mailer:
+    welcome:
+      subject: "Endlich geht es los: dein Ice Cross Austria Hub ist da"
+      preheader: "Neuigkeiten, Chat und deine Renngeschichte für %{event} in einer App."
+      reason: "Du erhältst diese E-Mail, weil du dich für %{event} angemeldet hast."
+      greeting: "Hallo %{name},"
+      intro: "Endlich geht es los! Du hast deinen Startplatz für %{event} gebucht. Damit du nichts verpasst und es für dich einfacher wird, gibt es jetzt den Ice Cross Austria Hub als App am Handy."
+      what_title: Das bekommst du
+      items:
+        - Neuigkeiten der Organisatoren, Änderungen im Zeitplan und Briefings direkt als Push aufs Handy oder wie bisher per E-Mail
+        - Chat mit den anderen Fahrern, Fragen an die Orga, Anreise und Unterkunft klären
+        - "Deine Renngeschichte: bisherige Anmeldungen und Ergebnisse"
+        - Unterschriebene Verzichtserklärung vor dem Rennen online hochladen
+        - Antworten auf die häufigsten Fragen
+      steps_title: So geht es los
+      steps:
+        - Klicke unten auf „Passwort festlegen“.
+        - "Öffne ice-cross.at am Handy und lege die Seite auf den Home-Bildschirm (iPhone: Safari → Teilen → „Zum Home-Bildschirm“). Kein App Store nötig. Melde dich dort an."
+        - Aktiviere die Benachrichtigungen unter Profil → Benachrichtigungen.
+      junior: Wenn du unter 18 bist, mach das bitte gemeinsam mit deinen Eltern oder Erziehungsberechtigten.
+      link: Passwort festlegen
+      expires: "Der Link ist bis zum %{date} gültig."
+      beta: "Wir sind noch in der Beta-Phase, noch ist nicht alles perfekt. Wenn etwas nicht funktioniert, unklar ist oder dir fehlt, freuen wir uns über deine Rückmeldung:"
+      see_you: Wir sehen uns auf der Winterleiten!
+      team: Dein Ice-Cross-Austria-Team
+      link_fallback: "Funktioniert der Button nicht? Kopiere diesen Link in den Browser:"
     invite:
       subject_helper: Einladung zum Ice Cross Austria Hub als Helfer
       body_helper: Du wurdest als Helfer zum Ice Cross Austria Hub eingeladen. Lege dein Passwort fest, um loszulegen.

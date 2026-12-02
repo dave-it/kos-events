@@ -1,0 +1,20 @@
+<% content_for :reason, t(".reason", event: @event.name) %>
+<%= t(".greeting", name: @rider.firstname) %>
+
+<%= t(".intro", event: @event.name) %>
+
+<%= t(".what_title").upcase %>
+<% t(".items").each do |item| %>- <%= item %>
+<% end %>
+<%= t(".steps_title").upcase %>
+<% t(".steps").each.with_index(1) do |step, i| %><%= i %>. <%= step %>
+<% end %>
+<% if @junior %><%= t(".junior") %>
+
+<% end %><%= t(".link") %>: <%= invitation_url(token: @invitation.token) %>
+<%= t(".expires", date: l(@invitation.expires_at.to_date)) %>
+
+<%= t(".beta") %> <%= ApplicationMailer::FEEDBACK %>
+
+<%= t(".see_you") %>
+<%= t(".team") %>
