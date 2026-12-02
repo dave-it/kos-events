@@ -415,6 +415,22 @@ en:
       supporting: Supporting member
     active: "%{kind}, valid until %{date}"
     expired: "%{kind}, expired on %{date}"
+  training_calendar:
+    show:
+      title: Training calendar
+      intro: Training sessions on the track. With a rider profile you can sign up here.
+      info: About training
+      add: Add training
+      add_on: "Add training on %{date}"
+      months: Months
+      empty: No training dates in this month.
+      sign_in: Sign in to book
+      participants:
+        one: 1 signed up
+        other: "%{count} signed up"
+      edit: Edit
+    form:
+      published: Visible in the public calendar
   trainings:
     index:
       eyebrow: On the track
@@ -547,6 +563,8 @@ en:
         visitor: Visitor
         rider: Rider
       index:
+        trainer_add: Make trainer
+        trainer_remove: Trainer ✓ remove
         title: User
         invite: Invite someone
         email: Email
@@ -1043,6 +1061,8 @@ en:
       saved: Channel saved.
       deleted: Channel deleted.
     users:
+      trainer_on: "%{email} may now enter training dates."
+      trainer_off: "%{email} may no longer enter training dates."
       invited: "Invitation sent to %{email}."
       revoked: "Access revoked for %{email}."
       cannot_revoke_self: You cannot revoke your own access.

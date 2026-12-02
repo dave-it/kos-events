@@ -20,6 +20,13 @@ Rails.application.routes.draw do
   get "waivers/:event_id/template" => "waivers#template", as: :waiver_template
   get "waivers/:event_id/file" => "waivers#file", as: :waiver_file
 
+  # Öffentlicher Trainingskalender; Trainer und Team tragen dort Termine ein
+  get "training/kalender" => "training_calendar#show", as: :training_calendar
+  get "training/kalender/anmelden" => "training_calendar#sign_in", as: :training_calendar_sign_in
+  resources :calendar_sessions, path: "training/kalender/termine", only: %i[new create show edit update] do
+    patch :cancel, on: :member
+  end
+
   # Training auf der Strecke: Termine ansehen, anmelden, abmelden (/training ist die öffentliche Infoseite)
   resources :trainings, path: "hub/training", only: :index do
     resource :booking, controller: "training_bookings", only: %i[create destroy]
@@ -67,7 +74,9 @@ Rails.application.routes.draw do
       end
     end
     resources :chat_rooms, except: :show
-    resources :users, only: %i[index new create edit update destroy]
+    resources :users, only: %i[index new create edit update destroy] do
+      patch :trainer, on: :member
+    end
     resources :riders, only: %i[index show new create update] do
       post :invite, on: :member
     end

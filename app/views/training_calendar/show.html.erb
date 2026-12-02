@@ -1,0 +1,52 @@
+<% content_for(:title) { "#{t(".title")} – #{t("public.site_title")}" } %>
+<% editor = current_user&.can_add_trainings? %>
+<div class="mx-auto max-w-6xl px-4 pt-8 pb-24">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="font-display text-5xl uppercase leading-none md:text-6xl"><%= t(".title") %></h1>
+      <p class="mt-2 max-w-2xl text-sm text-white/60">
+        <%= t(".intro") %>
+        <%= link_to t(".info"), content_page_path("training"), class: "underline underline-offset-4 hover:text-white" if Page.published.exists?(slug: "training") %>
+      </p>
+    </div>
+    <% if editor %>
+      <%= link_to new_calendar_session_path, class: "btn-primary" do %><%= app_icon :plus, "h-5 w-5" %><%= t(".add") %><% end %>
+    <% end %>
+  </div>
+
+  <nav class="mt-6 flex items-center justify-between gap-3" aria-label="<%= t(".months") %>">
+    <%= link_to "‹ #{l(@month.prev_month, format: "%B")}", training_calendar_path(month: @month.prev_month.strftime("%Y-%m")), class: "btn-ghost !px-3 !py-2 text-sm" %>
+    <h2 class="font-display text-3xl uppercase"><%= l @month, format: "%B %Y" %></h2>
+    <%= link_to "#{l(@month.next_month, format: "%B")} ›", training_calendar_path(month: @month.next_month.strftime("%Y-%m")), class: "btn-ghost !px-3 !py-2 text-sm" %>
+  </nav>
+
+  <div class="mt-4 hidden grid-cols-7 text-xs font-semibold uppercase tracking-wider text-white/50 md:grid">
+    <% @days.first(7).each do |day| %><div class="px-2 py-1"><%= l day, format: "%a" %></div><% end %>
+  </div>
+  <ul class="mt-1 space-y-2 md:grid md:grid-cols-7 md:gap-px md:space-y-0 md:overflow-hidden md:rounded-xl md:border md:border-white/10 md:bg-white/10">
+    <% @days.each do |day| %>
+      <% sessions = @sessions_by_day.fetch(day, []) %>
+      <% outside = day.month != @month.month %>
+      <li class="<%= "hidden md:block" if sessions.empty? || outside %> rounded-xl border border-white/10 bg-ink-soft p-3 md:min-h-28 md:rounded-none md:border-0 md:p-2 <%= "md:opacity-40" if outside %>">
+        <div class="flex items-center justify-between text-sm">
+          <span class="<%= "rounded-full bg-signal px-2 py-0.5 font-semibold" if day == Date.current %>">
+            <span class="md:hidden"><%= l day, format: :long %></span><span class="hidden md:inline"><%= day.day %></span>
+          </span>
+          <% if editor && !outside && day >= Date.current %>
+            <%= link_to new_calendar_session_path(day: day.iso8601), class: "hidden rounded p-0.5 text-white/40 hover:bg-white/10 hover:text-white md:block", "aria-label": t(".add_on", date: l(day, format: :long)) do %>
+              <%= app_icon :plus, "h-4 w-4" %>
+            <% end %>
+          <% end %>
+        </div>
+        <ul class="mt-2 space-y-2">
+          <% sessions.each do |session| %>
+            <%= render "session", session: session %>
+          <% end %>
+        </ul>
+      </li>
+    <% end %>
+  </ul>
+  <% if @sessions_by_day.keys.none? { |d| d.month == @month.month } %>
+    <p class="mt-4 text-center text-white/50"><%= t(".empty") %></p>
+  <% end %>
+</div>

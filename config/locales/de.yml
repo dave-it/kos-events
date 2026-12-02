@@ -415,6 +415,22 @@ de:
       supporting: Unterstützendes Mitglied
     active: "%{kind}, gültig bis %{date}"
     expired: "%{kind}, abgelaufen am %{date}"
+  training_calendar:
+    show:
+      title: Trainingskalender
+      intro: Trainingstermine auf der Strecke. Mit einem Fahrerprofil kannst du dich hier anmelden.
+      info: Infos zum Training
+      add: Training eintragen
+      add_on: "Training am %{date} eintragen"
+      months: Monate
+      empty: In diesem Monat gibt es keine Trainingstermine.
+      sign_in: Zum Buchen anmelden
+      participants:
+        one: 1 angemeldet
+        other: "%{count} angemeldet"
+      edit: Bearbeiten
+    form:
+      published: Im öffentlichen Kalender sichtbar
   trainings:
     index:
       eyebrow: Auf der Strecke
@@ -547,6 +563,8 @@ de:
         visitor: Besucher
         rider: Fahrer
       index:
+        trainer_add: Zum Trainer machen
+        trainer_remove: Trainer ✓ entfernen
         title: User
         invite: Zugang einladen
         email: E-Mail
@@ -1043,6 +1061,8 @@ de:
       saved: Kanal gespeichert.
       deleted: Kanal gelöscht.
     users:
+      trainer_on: "%{email} darf jetzt Trainingstermine eintragen."
+      trainer_off: "%{email} darf keine Trainingstermine mehr eintragen."
       invited: "Einladung an %{email} gesendet."
       revoked: "Zugang für %{email} entzogen."
       cannot_revoke_self: Du kannst dir nicht selbst den Zugang entziehen.

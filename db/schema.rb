@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -398,6 +398,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_140000) do
     t.datetime "cancelled_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "created_by_id"
+    t.index ["created_by_id"], name: "index_training_sessions_on_created_by_id"
     t.index ["starts_at"], name: "index_training_sessions_on_starts_at"
   end
 
@@ -415,6 +417,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_140000) do
     t.text "atsx_password"
     t.string "permissions", default: [], null: false, array: true
     t.datetime "last_sign_in_at"
+    t.boolean "trainer", default: false, null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.index ["role"], name: "index_users_on_role"
   end
@@ -469,6 +472,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_140000) do
   add_foreign_key "sessions", "users"
   add_foreign_key "training_bookings", "riders"
   add_foreign_key "training_bookings", "training_sessions"
+  add_foreign_key "training_sessions", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "waiver_uploads", "events"
   add_foreign_key "waiver_uploads", "riders"
   add_foreign_key "waiver_uploads", "users", column: "reviewed_by_id"

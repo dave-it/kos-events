@@ -1,0 +1,9 @@
+<div class="mx-auto max-w-2xl px-4 pt-8 pb-24">
+  <h1 class="font-display text-4xl uppercase"><%= t("admin.trainings.edit.title") %></h1>
+  <%= render "form", session: @session %>
+  <% unless @session.cancelled? %>
+    <%= button_to t("admin.trainings.show.cancel"), cancel_calendar_session_path(@session), method: :patch,
+          form: { data: { turbo_confirm: t("admin.trainings.show.cancel_confirm", count: @session.booked_count) } },
+          class: "mt-4 cursor-pointer text-sm text-red-300 underline underline-offset-4" %>
+  <% end %>
+</div>

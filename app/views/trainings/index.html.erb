@@ -7,6 +7,7 @@
       <%= t(".intro") %>
       <%= link_to t(".prices"), content_page_path("preise"), class: "underline underline-offset-4 hover:text-white" if Page.published.exists?(slug: "preise") %>
     </p>
+    <p class="mt-2 text-sm"><%= link_to t("training_calendar.show.title"), training_calendar_path, class: "font-semibold text-signal underline underline-offset-4" %></p>
     <p class="mt-2 text-sm"><%= t(".membership") %> <span class="font-semibold"><%= membership_label(@rider) %></span></p>
   </header>
 

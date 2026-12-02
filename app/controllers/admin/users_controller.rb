@@ -5,7 +5,7 @@ module Admin
     require_permission :helpers, :riders, only: :index
     require_permission :helpers, only: %i[new create]
     require_permission :helpers, :riders, only: :destroy
-    before_action :require_staff, only: %i[edit update] # Team-Rollen und Rechte vergibt nur ein Admin
+    before_action :require_staff, only: %i[edit update trainer] # Team-Rollen und Rechte vergibt nur ein Admin
     before_action :set_user, only: %i[edit update]
 
     INVITABLE_ROLES = %w[staff subadmin helper visitor].freeze
@@ -23,6 +23,13 @@ module Admin
       users = users.select { |u| "#{u.full_name} #{u.email_address}".downcase.include?(@q.downcase) } if @q.present?
       @users = users.sort_by { |u| [ ROLE_ORDER.index(u.role), u.full_name.downcase ] }
       @invitations = Invitation.pending.where(role: @role || visible_roles).includes(:rider).order(created_at: :desc)
+    end
+
+    # Haken "Trainer": darf im Kalender Trainingstermine eintragen.
+    def trainer
+      user = User.find(params[:id])
+      user.update!(trainer: !user.trainer?)
+      redirect_to admin_users_path, notice: t(user.trainer? ? "flash.users.trainer_on" : "flash.users.trainer_off", email: user.email_address)
     end
 
     def new

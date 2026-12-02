@@ -1,0 +1,30 @@
+<% booked = @booked_ids.include?(session.id) %>
+<li id="<%= dom_id(session) %>" class="rounded-lg border p-2 text-xs <%= session.cancelled? ? "border-red-400/40 opacity-70" : (booked ? "border-emerald-400/60 bg-emerald-400/10" : "border-white/15 bg-white/5") %>">
+  <p class="font-semibold <%= "line-through" if session.cancelled? %>"><%= l session.starts_at, format: "%H:%M" %>–<%= l session.ends_at, format: "%H:%M" %></p>
+  <% if session.note %><p class="text-white/70"><%= session.note %></p><% end %>
+  <p class="text-white/50">
+    <% if session.cancelled? %><span class="font-semibold text-red-300"><%= t("trainings.index.cancelled") %></span>
+    <% elsif !session.published? %><%= t("admin.trainings.status.draft") %>
+    <% elsif session.capacity %><%= session.full? ? t("trainings.index.full") : t("trainings.index.spots", count: session.spots_left) %><% end %>
+  </p>
+  <% if booked && !session.cancelled? %><p class="font-semibold text-emerald-300"><%= t("trainings.index.booked") %></p><% end %>
+
+  <% if session.open? %>
+    <% if @rider && booked %>
+      <%= button_to t("trainings.index.unbook"), training_booking_path(session, from: "calendar"), method: :delete,
+            form: { data: { turbo_confirm: t("trainings.index.unbook_confirm") } }, class: "mt-1 cursor-pointer underline underline-offset-2" %>
+    <% elsif @rider && !session.full? %>
+      <%= button_to t("trainings.index.book"), training_booking_path(session, from: "calendar"), method: :post,
+            class: "mt-1 cursor-pointer rounded bg-signal px-2 py-1 font-semibold hover:bg-signal-dark" %>
+    <% elsif !current_user && !session.full? %>
+      <%= link_to t("training_calendar.show.sign_in"), training_calendar_sign_in_path(month: session.starts_at.strftime("%Y-%m")), class: "mt-1 inline-block underline underline-offset-2" %>
+    <% end %>
+  <% end %>
+
+  <% if current_user&.can_edit_training?(session) %>
+    <p class="mt-1 flex flex-wrap gap-2 border-t border-white/10 pt-1">
+      <%= link_to t("training_calendar.show.participants", count: session.booked_count), calendar_session_path(session), class: "underline underline-offset-2" %>
+      <%= link_to t("training_calendar.show.edit"), edit_calendar_session_path(session), class: "underline underline-offset-2" %>
+    </p>
+  <% end %>
+</li>

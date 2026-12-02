@@ -4,7 +4,7 @@ module Admin
     require_permission :trainings
     before_action :set_session, only: %i[show edit update cancel]
 
-    MAX_REPEATS = 20
+    MAX_REPEATS = TrainingSession::MAX_REPEATS
 
     def index
       @upcoming = TrainingSession.upcoming.includes(:bookings).to_a
@@ -24,16 +24,9 @@ module Admin
       @repeat_weeks = params[:repeat_weeks].to_i.clamp(0, MAX_REPEATS)
       return render :new, status: :unprocessable_entity unless @session.valid?
 
-      # Wöchentliche Wiederholungen zur selben Ortszeit (auch über die Zeitumstellung hinweg).
-      TrainingSession.transaction do
-        (0..@repeat_weeks).each do |week|
-          copy = @session.dup
-          copy.starts_at = @session.starts_at + week.weeks
-          copy.ends_at = @session.ends_at + week.weeks
-          copy.save!
-        end
-      end
-      redirect_to admin_trainings_path, notice: t("flash.trainings.created", count: @repeat_weeks + 1)
+      @session.created_by = current_user
+      count = @session.save_series!(@repeat_weeks)
+      redirect_to admin_trainings_path, notice: t("flash.trainings.created", count: count)
     end
 
     def edit
@@ -51,10 +44,8 @@ module Admin
     def cancel
       return redirect_to admin_training_path(@session), alert: t("flash.trainings.already_cancelled") if @session.cancelled?
 
-      @session.cancel!
-      riders = @session.starts_at.future? ? @session.riders.to_a : []
-      riders.each { |rider| TrainingMailer.cancelled(@session, rider).deliver_later }
-      redirect_to admin_training_path(@session), notice: t("flash.trainings.session_cancelled", count: riders.size)
+      notified = @session.cancel_and_notify!
+      redirect_to admin_training_path(@session), notice: t("flash.trainings.session_cancelled", count: notified)
     end
 
     private

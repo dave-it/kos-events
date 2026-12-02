@@ -68,6 +68,10 @@ class User < ApplicationRecord
   # Alle, die die App mit Chat nutzen: Mitglieder und Helfer (Besucher nicht).
   def app_user? = member? || helper_role? || chat_organizer?
 
+  # Trainingstermine: Team mit dem Recht "trainings" darf alle, Trainer ihre eigenen eintragen und ändern.
+  def can_add_trainings? = can?(:trainings) || trainer?
+  def can_edit_training?(session) = can?(:trainings) || (trainer? && session.created_by_id == id)
+
   # Voller Name für die Verwaltung: aus Fahrerprofil oder Helferkontakt, sonst aus der E-Mail-Adresse.
   def full_name = rider&.name || helper_contact&.name || display_name
 

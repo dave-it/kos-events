@@ -1,0 +1,19 @@
+<%= form_with model: session, url: (session.persisted? ? calendar_session_path(session) : calendar_sessions_path), scope: :training_session, class: "card mt-6 space-y-4" do |f| %>
+  <% if session.errors.any? %><p class="text-sm text-red-300"><%= session.errors.full_messages.to_sentence %></p><% end %>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="text-sm font-semibold"><%= t("admin.trainings.form.starts_at") %><%= f.datetime_field :starts_at, required: true, class: "field mt-1 [color-scheme:dark]" %></label>
+    <label class="text-sm font-semibold"><%= t("admin.trainings.form.ends_at") %><%= f.datetime_field :ends_at, class: "field mt-1 [color-scheme:dark]" %>
+      <span class="mt-1 block text-xs font-normal text-white/50"><%= t("admin.trainings.form.ends_hint") %></span></label>
+    <label class="text-sm font-semibold"><%= t("admin.trainings.form.capacity") %><%= f.number_field :capacity, min: 1, class: "field mt-1" %>
+      <span class="mt-1 block text-xs font-normal text-white/50"><%= t("admin.trainings.form.capacity_hint") %></span></label>
+    <% unless session.persisted? %>
+      <label class="text-sm font-semibold"><%= t("admin.trainings.form.repeat_weeks") %><%= number_field_tag :repeat_weeks, @repeat_weeks.to_i, min: 0, max: TrainingSession::MAX_REPEATS, class: "field mt-1" %></label>
+    <% end %>
+  </div>
+  <label class="block text-sm font-semibold"><%= t("admin.trainings.form.note") %><%= f.text_field :note, maxlength: 200, class: "field mt-1" %></label>
+  <label class="flex items-center gap-2 text-sm"><%= f.check_box :published %> <%= t("training_calendar.form.published") %></label>
+  <div class="flex flex-wrap items-center gap-4">
+    <%= f.submit t("admin.trainings.form.save"), class: "btn-primary" %>
+    <%= link_to t("shared.cancel"), training_calendar_path, class: "text-sm underline" %>
+  </div>
+<% end %>

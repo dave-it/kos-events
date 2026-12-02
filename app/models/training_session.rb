@@ -7,6 +7,9 @@ class TrainingSession < ApplicationRecord
 
   has_many :bookings, class_name: "TrainingBooking", dependent: :destroy
   has_many :riders, through: :bookings
+  belongs_to :created_by, class_name: "User", optional: true
+
+  MAX_REPEATS = 20
 
   normalizes :note, with: ->(note) { note.to_s.squish.presence }
 
@@ -22,6 +25,29 @@ class TrainingSession < ApplicationRecord
   scope :visible, -> { where(published: true) }
 
   def cancelled? = cancelled_at.present?
+
+  # Legt den Termin an und wiederholt ihn wöchentlich zur selben Ortszeit (auch über die Zeitumstellung).
+  # Liefert die Anzahl der angelegten Termine; der Termin selbst muss gültig sein.
+  def save_series!(repeat_weeks = 0)
+    weeks = repeat_weeks.to_i.clamp(0, MAX_REPEATS)
+    transaction do
+      (0..weeks).each do |week|
+        copy = dup
+        copy.starts_at = starts_at + week.weeks
+        copy.ends_at = ends_at + week.weeks
+        copy.save!
+      end
+    end
+    weeks + 1
+  end
+
+  # Absagen und den Angemeldeten (nur bei künftigen Terminen) eine E-Mail schicken. Liefert deren Anzahl.
+  def cancel_and_notify!
+    cancel!
+    recipients = starts_at.future? ? riders.to_a : []
+    recipients.each { |rider| TrainingMailer.cancelled(self, rider).deliver_later }
+    recipients.size
+  end
   def booked_count = bookings.size
   def spots_left = capacity && [ capacity - booked_count, 0 ].max
   def full? = capacity.present? && booked_count >= capacity

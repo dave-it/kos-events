@@ -58,6 +58,10 @@
             <% elsif user.staff_role? %><%= t(".all_rights") %><% end %>
           </td>
           <td class="p-3 text-right whitespace-nowrap">
+            <% if current_user.staff_role? && !user.staff_role? %>
+              <%= button_to (user.trainer? ? t(".trainer_remove") : t(".trainer_add")), trainer_admin_user_path(user), method: :patch,
+                    form: { class: "mr-3 inline" }, class: "underline cursor-pointer #{"text-emerald-700 font-semibold" if user.trainer?}" %>
+            <% end %>
             <% if user.team? && current_user.staff_role? %><%= link_to t(".edit_rights"), edit_admin_user_path(user), class: "mr-3 underline" %><% end %>
             <% if user != current_user && removable_roles.include?(user.role) %>
               <%= button_to t(".revoke"), admin_user_path(user), method: :delete, form: { class: "inline", data: { turbo_confirm: t(".confirm_revoke", email: user.email_address) } }, class: "underline text-red-600 cursor-pointer" %>

@@ -1,0 +1,11 @@
+<div class="mx-auto max-w-2xl px-4 pt-8 pb-24">
+  <%= link_to t("training_calendar.show.title"), training_calendar_path(month: @session.starts_at.strftime("%Y-%m")), class: "text-sm text-white/60 underline underline-offset-4" %>
+  <h1 class="mt-2 font-display text-4xl uppercase"><%= l @session.starts_at.to_date, format: :long %></h1>
+  <p class="mt-1 text-sm text-white/60"><%= l @session.starts_at, format: "%H:%M" %>–<%= l @session.ends_at, format: "%H:%M" %><%= " · #{@session.note}" if @session.note %> · <%= @session.booked_count %><%= " / #{@session.capacity}" if @session.capacity %></p>
+  <ul class="card mt-6 divide-y divide-white/10">
+    <% @bookings.each do |booking| %>
+      <li class="py-2"><%= booking.rider.name %><% if booking.rider.birthday && booking.rider.minor?(on: @session.starts_at.to_date) %> <span class="ml-1 rounded bg-amber-400/20 px-1.5 py-0.5 text-xs font-semibold text-amber-200">U18</span><% end %></li>
+    <% end %>
+    <% if @bookings.empty? %><li class="py-2 text-white/50"><%= t("admin.trainings.show.empty") %></li><% end %>
+  </ul>
+</div>
