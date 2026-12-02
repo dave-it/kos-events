@@ -6,6 +6,7 @@ class DataRetentionJob < ApplicationJob
   OPEN_INVITATIONS = 12.months # nicht angenommene Einladungen
   HELPER_CONTACTS = 24.months # Kontakte ohne Konto, ohne Anfrage oder Einsatz in dieser Zeit
   EMAIL_LOGS = 12.months # Mail-Protokoll
+  TRAININGS = 3.years # Trainingstermine samt Anmeldungen, gerechnet ab Ende des Termins
   WAIVER_UPLOADS = 3.years # hochgeladene Verzichtserklärungen, gerechnet ab Ende des Events
 
   def perform(now: Time.current)
@@ -14,6 +15,7 @@ class DataRetentionJob < ApplicationJob
     Invitation.where(accepted_at: nil, created_at: ...(now - OPEN_INVITATIONS)).in_batches.delete_all
     EmailLog.where(created_at: ...(now - EMAIL_LOGS)).in_batches.delete_all
     HelperContact.stale(now - HELPER_CONTACTS).find_each(&:destroy)
+    TrainingSession.where(ends_at: ...(now - TRAININGS)).find_each(&:destroy)
     WaiverUpload.joins(:event).where("COALESCE(events.ends_at, events.starts_at) < ?", now - WAIVER_UPLOADS).find_each(&:destroy)
   end
 end

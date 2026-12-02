@@ -12,7 +12,7 @@
 <p class="mt-4 text-sm text-gray-600"><%= t(".push_summary", with: with_push.size, total: registered.size, devices: with_push.sum { |rider| rider.user.push_subscriptions.size }) %></p>
 
 <table class="mt-3 w-full bg-white rounded-lg border border-gray-200 text-sm">
-  <thead class="text-left text-gray-500"><tr><th class="p-3"><%= t(".name") %></th><th class="p-3"><%= t(".email") %></th><th class="p-3"><%= t(".status") %></th><th class="p-3"><%= t(".push") %></th></tr></thead>
+  <thead class="text-left text-gray-500"><tr><th class="p-3"><%= t(".name") %></th><th class="p-3"><%= t(".email") %></th><th class="p-3"><%= t(".status") %></th><th class="p-3"><%= t(".push") %></th><th class="p-3"><%= t(".membership") %></th></tr></thead>
   <tbody>
     <% @riders.each do |rider| %>
       <tr class="border-t border-gray-100">
@@ -20,6 +20,7 @@
         <td class="p-3"><%= rider.email %></td>
         <td class="p-3"><%= rider.registered? ? t(".active") : (Rails.configuration.x.login_open ? t(".invited") : "–") %></td>
         <td class="p-3"><%= rider.registered? && rider.user.push_subscriptions.any? ? "✓ #{rider.user.push_subscriptions.size}" : "–" %></td>
+        <td class="p-3"><%= membership_label(rider) %></td>
       </tr>
     <% end %>
   </tbody>

@@ -392,8 +392,40 @@ de:
       save: Speichern
       delete: Kontakt löschen
       delete_confirm: "%{name} endgültig löschen?"
+  membership:
+    none: Kein Mitglied
+    kinds:
+      none: Kein Mitglied
+      regular: Reguläres Mitglied
+      supporting: Unterstützendes Mitglied
+    active: "%{kind}, gültig bis %{date}"
+    expired: "%{kind}, abgelaufen am %{date}"
+  trainings:
+    index:
+      eyebrow: Auf der Strecke
+      title: Training
+      intro: Melde dich zu einem Training an. Abmelden kannst du dich bis zum Beginn. Bezahlt wird wie bisher (Ticketshop oder vor Ort).
+      prices: Preisliste
+      membership: "Deine Mitgliedschaft:"
+      empty: Derzeit sind keine Trainingstermine geplant.
+      cancelled: Abgesagt
+      full: Ausgebucht
+      spots:
+        one: noch 1 Platz
+        other: "noch %{count} Plätze"
+      booked: Du bist angemeldet
+      book: Anmelden
+      unbook: Abmelden
+      unbook_confirm: Von diesem Training abmelden?
+  training_mailer:
+    cancelled:
+      subject: "Training am %{date} abgesagt"
+      greeting: "Hallo %{name},"
+      body: "leider ist das Training am %{date} um %{time} Uhr abgesagt."
+      link: Andere Trainingstermine
   hub:
     show:
+      my_trainings: Deine Trainingstermine
       title: Ice Cross Austria Hub
       greeting: "Hallo %{name}!"
       next_event: Nächstes Rennen
@@ -411,6 +443,7 @@ de:
         open: Verzichtserklärung hochladen
       not_registered: Du bist noch nicht angemeldet.
       tiles:
+        training: Training
         schedule: Zeitplan
         questions: Fragen & Infos
         chat: Chat
@@ -424,6 +457,7 @@ de:
       notify_prompt_text: Erhalte Neuigkeiten der Organisatoren und Chat-Nachrichten als Benachrichtigung aufs Handy.
       notify_prompt_link: Benachrichtigungen einrichten
     profile:
+      membership: Mitgliedschaft
       waiver_title: Verzichtserklärung
       waiver_none: Deine Verzichtserklärung erscheint hier, sobald du für ein Rennen angemeldet bist.
       details: Deine Daten
@@ -445,6 +479,7 @@ de:
 
   admin:
     nav:
+      trainings: Training
       events: Events
       riders: Fahrer
       pages: Seiten
@@ -549,8 +584,54 @@ de:
         nav: Navigation
         position: Reihenfolge
         published: Veröffentlicht
+    trainings:
+      columns:
+        date: Datum
+        time: Uhrzeit
+        note: Hinweis
+        booked: Angemeldet
+        status: Status
+      status:
+        cancelled: Abgesagt
+        draft: Verborgen
+        full: Voll
+        published: Offen
+      empty: Noch keine Trainingstermine.
+      index:
+        title: Training
+        new: Neuer Trainingstermin
+        upcoming: Kommende
+        past: Vergangene
+      new:
+        title: Neuer Trainingstermin
+      edit:
+        title: Trainingstermin bearbeiten
+      form:
+        starts_at: Beginn
+        ends_at: Ende
+        ends_hint: Leer bedeutet zwei Stunden.
+        capacity: Plätze
+        capacity_hint: Leer bedeutet unbegrenzt.
+        repeat_weeks: Wöchentlich wiederholen (zusätzliche Wochen)
+        note: Hinweis (z. B. Trainer, nur Junioren)
+        published: Für Fahrer sichtbar
+        save: Speichern
+      show:
+        participants: angemeldet
+        edit: Bearbeiten
+        cancel: Termin absagen
+        cancel_confirm:
+          one: "Termin absagen? 1 Fahrer bekommt eine E-Mail."
+          other: "Termin absagen? %{count} Fahrer bekommen eine E-Mail."
+        name: Name
+        membership: Mitgliedschaft
+        booked_at: Angemeldet am
+        remove: Entfernen
+        remove_confirm: "%{name} von diesem Termin entfernen?"
+        empty: Noch niemand angemeldet.
     riders:
       index:
+        membership: Mitgliedschaft
         title: Fahrer
         invite: Fahrer einladen
         name: Name
@@ -567,6 +648,10 @@ de:
         locale: Sprache (der Einladung)
         submit: Anlegen und einladen
       show:
+        membership: Mitgliedschaft Ice Cross Austria
+        membership_kind: Art
+        membership_until: Gültig bis
+        membership_save: Mitgliedschaft speichern
         email: E-Mail
         access: Zugang
         access_active: Aktiv
@@ -676,6 +761,9 @@ de:
       events:
         name: Events & Kategorien
         hint: Events, Kategorien und Waiver-Formulare anlegen, ändern und löschen.
+      trainings:
+        name: Training
+        hint: Trainingstermine anlegen und absagen, Teilnehmer sehen und entfernen.
       riders:
         name: Fahrer
         hint: Fahrer verwalten und Fahrer einladen.
@@ -879,7 +967,22 @@ de:
       invalid: Diese Einladung ist ungültig oder abgelaufen.
     hub:
       saved: Profil gespeichert.
+    trainings:
+      booked: Du bist angemeldet.
+      cancelled_booking: Du wurdest abgemeldet.
+      closed: Die Anmeldung für diesen Termin ist geschlossen.
+      full: Dieser Termin ist leider ausgebucht.
+      created:
+        one: Trainingstermin angelegt.
+        other: "%{count} Trainingstermine angelegt."
+      saved: Trainingstermin gespeichert.
+      already_cancelled: Dieser Termin ist schon abgesagt.
+      session_cancelled:
+        one: "Termin abgesagt. 1 Fahrer bekommt eine E-Mail."
+        other: "Termin abgesagt. %{count} Fahrer bekommen eine E-Mail."
+      participant_removed: Teilnehmer entfernt.
     riders:
+      membership_saved: Mitgliedschaft gespeichert.
       created_without_invitation: Fahrer angelegt. Es wurde keine Einladung verschickt, weil der Login gesperrt ist.
       login_closed: Der Login ist gesperrt. Es werden keine Einladungen verschickt.
       created: Fahrer angelegt und Einladung verschickt.
@@ -1062,6 +1165,11 @@ de:
       rider: Fahrer
       registration: Anmeldung
     attributes:
+      training_session:
+        starts_at: Beginn
+        ends_at: Ende
+        capacity: Plätze
+        note: Hinweis
       waiver_upload:
         file: Datei
       event:
@@ -1085,6 +1193,10 @@ de:
         category: Kategorie
     errors:
       models:
+        training_session:
+          attributes:
+            ends_at:
+              after_start: muss nach dem Beginn liegen
         event:
           attributes:
             ends_at:

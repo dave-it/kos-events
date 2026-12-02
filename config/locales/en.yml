@@ -392,8 +392,40 @@ en:
       save: Save
       delete: Delete contact
       delete_confirm: "Delete %{name} for good?"
+  membership:
+    none: Not a member
+    kinds:
+      none: Not a member
+      regular: Regular member
+      supporting: Supporting member
+    active: "%{kind}, valid until %{date}"
+    expired: "%{kind}, expired on %{date}"
+  trainings:
+    index:
+      eyebrow: On the track
+      title: Training
+      intro: Sign up for a training session. You can cancel until it starts. Payment works as before (ticket shop or on site).
+      prices: Price list
+      membership: "Your membership:"
+      empty: No training dates are planned at the moment.
+      cancelled: Cancelled
+      full: Fully booked
+      spots:
+        one: 1 spot left
+        other: "%{count} spots left"
+      booked: You are signed up
+      book: Sign up
+      unbook: Cancel my sign-up
+      unbook_confirm: Cancel your sign-up for this session?
+  training_mailer:
+    cancelled:
+      subject: "Training on %{date} cancelled"
+      greeting: "Hello %{name},"
+      body: "Unfortunately the training on %{date} at %{time} has been cancelled."
+      link: Other training dates
   hub:
     show:
+      my_trainings: Your training sessions
       title: Ice Cross Austria Hub
       greeting: "Hi %{name}!"
       next_event: Next race
@@ -411,6 +443,7 @@ en:
         open: Upload waiver
       not_registered: You are not registered yet.
       tiles:
+        training: Training
         schedule: Schedule
         questions: Questions & info
         chat: Chat
@@ -424,6 +457,7 @@ en:
       notify_prompt_text: Get news from the organizers and chat messages as a notification on your phone.
       notify_prompt_link: Set up notifications
     profile:
+      membership: Membership
       waiver_title: Waiver
       waiver_none: Your waiver appears here as soon as you are registered for a race.
       details: Your details
@@ -445,6 +479,7 @@ en:
 
   admin:
     nav:
+      trainings: Training
       events: Events
       riders: Riders
       pages: Pages
@@ -549,8 +584,54 @@ en:
         nav: Navigation
         position: Order
         published: Published
+    trainings:
+      columns:
+        date: Date
+        time: Time
+        note: Note
+        booked: Signed up
+        status: Status
+      status:
+        cancelled: Cancelled
+        draft: Hidden
+        full: Full
+        published: Open
+      empty: No training dates yet.
+      index:
+        title: Training
+        new: New training date
+        upcoming: Upcoming
+        past: Past
+      new:
+        title: New training date
+      edit:
+        title: Edit training date
+      form:
+        starts_at: Start
+        ends_at: End
+        ends_hint: Empty means two hours.
+        capacity: Places
+        capacity_hint: Empty means no limit.
+        repeat_weeks: Repeat weekly (additional weeks)
+        note: Note (e.g. trainer, juniors only)
+        published: Visible to riders
+        save: Save
+      show:
+        participants: signed up
+        edit: Edit
+        cancel: Cancel session
+        cancel_confirm:
+          one: "Cancel this session? 1 rider gets an email."
+          other: "Cancel this session? %{count} riders get an email."
+        name: Name
+        membership: Membership
+        booked_at: Signed up on
+        remove: Remove
+        remove_confirm: "Remove %{name} from this session?"
+        empty: Nobody has signed up yet.
     riders:
       index:
+        membership: Membership
         title: Riders
         invite: Invite rider
         name: Name
@@ -567,6 +648,10 @@ en:
         locale: Language (of the invitation)
         submit: Create and invite
       show:
+        membership: Ice Cross Austria membership
+        membership_kind: Type
+        membership_until: Valid until
+        membership_save: Save membership
         email: Email
         access: Access
         access_active: Active
@@ -676,6 +761,9 @@ en:
       events:
         name: Events & categories
         hint: Create, edit and delete events, categories and waiver forms.
+      trainings:
+        name: Training
+        hint: Create and cancel training dates, see and remove participants.
       riders:
         name: Riders
         hint: Manage riders and send invitations to riders.
@@ -879,7 +967,22 @@ en:
       invalid: This invitation is invalid or has expired.
     hub:
       saved: Profile saved.
+    trainings:
+      booked: You are signed up.
+      cancelled_booking: Your sign-up was cancelled.
+      closed: Sign-up for this session is closed.
+      full: Sorry, this session is fully booked.
+      created:
+        one: Training date created.
+        other: "%{count} training dates created."
+      saved: Training date saved.
+      already_cancelled: This session is already cancelled.
+      session_cancelled:
+        one: "Session cancelled. 1 rider gets an email."
+        other: "Session cancelled. %{count} riders get an email."
+      participant_removed: Participant removed.
     riders:
+      membership_saved: Membership saved.
       created_without_invitation: Rider created. No invitation was sent because sign-in is closed.
       login_closed: Sign-in is closed. No invitations are sent.
       created: Rider created and invitation sent.
@@ -1062,6 +1165,11 @@ en:
       rider: Rider
       registration: Registration
     attributes:
+      training_session:
+        starts_at: Start
+        ends_at: End
+        capacity: Places
+        note: Note
       waiver_upload:
         file: File
       event:
@@ -1085,6 +1193,10 @@ en:
         category: Category
     errors:
       models:
+        training_session:
+          attributes:
+            ends_at:
+              after_start: must be after the start
         event:
           attributes:
             ends_at:

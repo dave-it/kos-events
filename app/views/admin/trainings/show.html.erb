@@ -1,0 +1,54 @@
+<% content_for :wide, true %>
+<% content_for :title, "#{l(@session.starts_at.to_date)} · #{t("admin.trainings.index.title")}" %>
+
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500"><%= link_to t("admin.trainings.index.title"), admin_trainings_path, class: "hover:underline" %></p>
+<div class="mt-1 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="font-display text-5xl uppercase leading-none"><%= l @session.starts_at.to_date, format: :long %></h1>
+    <p class="mt-2 text-sm text-slate-600">
+      <%= l @session.starts_at, format: "%H:%M" %>–<%= l @session.ends_at, format: "%H:%M" %><%= " · #{@session.note}" if @session.note %>
+      · <%= @session.booked_count %><%= " / #{@session.capacity}" if @session.capacity %> <%= t(".participants") %>
+      · <%= render "status", session: @session %>
+    </p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2 text-sm font-semibold">
+    <%= link_to t(".edit"), edit_admin_training_path(@session), class: "rounded-lg border border-slate-300 bg-white px-3 py-2 hover:border-ink" %>
+    <% unless @session.cancelled? %>
+      <%= button_to t(".cancel"), cancel_admin_training_path(@session), method: :patch,
+            form: { data: { turbo_confirm: t(".cancel_confirm", count: @bookings.size) } },
+            class: "cursor-pointer rounded-lg border border-red-200 bg-white px-3 py-2 text-red-700 hover:bg-red-50" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-ink text-xs font-semibold uppercase tracking-wider text-white">
+      <tr>
+        <th scope="col" class="px-4 py-3"><%= t(".name") %></th>
+        <th scope="col" class="px-4 py-3"><%= t(".membership") %></th>
+        <th scope="col" class="hidden px-4 py-3 sm:table-cell"><%= t(".booked_at") %></th>
+        <th scope="col" class="px-4 py-3"><span class="sr-only"><%= t(".remove") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @bookings.each do |booking| %>
+        <% rider = booking.rider %>
+        <tr class="border-t border-slate-100 even:bg-slate-50">
+          <td class="px-4 py-3">
+            <span class="font-semibold"><%= rider.name %></span>
+            <% if rider.birthday && rider.minor?(on: @session.starts_at.to_date) %><span class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800">U18</span><% end %>
+            <span class="block text-xs text-slate-500"><%= rider.email %></span>
+          </td>
+          <td class="px-4 py-3 <%= rider.membership_state == :active ? "text-emerald-700" : "text-slate-600" %>"><%= membership_label(rider) %></td>
+          <td class="hidden px-4 py-3 text-slate-600 sm:table-cell"><%= l booking.created_at, format: :short %></td>
+          <td class="px-4 py-3 text-right">
+            <%= button_to t(".remove"), admin_training_booking_path(@session, booking), method: :delete,
+                  form: { data: { turbo_confirm: t(".remove_confirm", name: rider.name) } }, class: "cursor-pointer text-red-700 underline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @bookings.empty? %><p class="p-8 text-center text-slate-500"><%= t(".empty") %></p><% end %>
+</div>

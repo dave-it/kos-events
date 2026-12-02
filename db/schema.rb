@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -331,6 +331,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
     t.string "locale", default: "en", null: false
     t.integer "legacy_id"
     t.string "atsx_code"
+    t.string "membership", default: "none", null: false
+    t.date "membership_until"
     t.index ["atsx_code"], name: "index_riders_on_atsx_code", unique: true, where: "(atsx_code IS NOT NULL)"
     t.index ["email"], name: "index_riders_on_email", unique: true
     t.index ["legacy_id"], name: "index_riders_on_legacy_id", unique: true, where: "(legacy_id IS NOT NULL)"
@@ -345,6 +347,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "training_bookings", force: :cascade do |t|
+    t.bigint "training_session_id", null: false
+    t.bigint "rider_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["rider_id"], name: "index_training_bookings_on_rider_id"
+    t.index ["training_session_id", "rider_id"], name: "index_training_bookings_on_training_session_id_and_rider_id", unique: true
+    t.index ["training_session_id"], name: "index_training_bookings_on_training_session_id"
+  end
+
+  create_table "training_sessions", force: :cascade do |t|
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.integer "capacity"
+    t.string "note"
+    t.boolean "published", default: true, null: false
+    t.datetime "cancelled_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["starts_at"], name: "index_training_sessions_on_starts_at"
   end
 
   create_table "users", force: :cascade do |t|
@@ -407,6 +431,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
   add_foreign_key "registrations", "riders"
   add_foreign_key "riders", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "training_bookings", "riders"
+  add_foreign_key "training_bookings", "training_sessions"
   add_foreign_key "waiver_uploads", "events"
   add_foreign_key "waiver_uploads", "riders"
   add_foreign_key "waiver_uploads", "users", column: "reviewed_by_id"

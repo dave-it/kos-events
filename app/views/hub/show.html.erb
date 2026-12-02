@@ -41,8 +41,22 @@
     </section>
   <% end %>
 
-  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-    <% [ [ :calendar, t(".tiles.schedule"), info_path(anchor: "schedule") ], [ :help, t(".tiles.questions"), info_path ],
+  <% if @my_trainings.any? %>
+    <section class="card">
+      <h2 class="eyebrow"><%= t(".my_trainings") %></h2>
+      <ul class="mt-3 divide-y divide-white/10">
+        <% @my_trainings.each do |session| %>
+          <li class="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+            <span class="font-semibold"><%= l session.starts_at.to_date, format: :long %> · <%= l session.starts_at, format: "%H:%M" %></span>
+            <span class="<%= session.cancelled? ? "text-red-300" : "text-white/60" %>"><%= session.cancelled? ? t("trainings.index.cancelled") : session.note %></span>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+    <% [ [ :flag, t(".tiles.training"), trainings_path ], [ :calendar, t(".tiles.schedule"), info_path(anchor: "schedule") ], [ :help, t(".tiles.questions"), info_path ],
          [ :chat, t(".tiles.chat"), chat_rooms_path ], [ :trophy, t(".tiles.results"), events_path ] ].each do |icon, label, path| %>
       <li>
         <%= link_to path, class: "card flex h-full flex-col gap-3 hover:bg-white/10" do %>

@@ -20,6 +20,11 @@ Rails.application.routes.draw do
   get "waivers/:event_id/template" => "waivers#template", as: :waiver_template
   get "waivers/:event_id/file" => "waivers#file", as: :waiver_file
 
+  # Training auf der Strecke: Termine ansehen, anmelden, abmelden (/training ist die öffentliche Infoseite)
+  resources :trainings, path: "hub/training", only: :index do
+    resource :booking, controller: "training_bookings", only: %i[create destroy]
+  end
+
   # App-Bereich für Fahrer und Organisatoren: Infos & Fragen, Chat
   get "info" => "info#show", as: :info
   resources :chat_rooms, path: "chat", only: %i[index show] do
@@ -46,10 +51,14 @@ Rails.application.routes.draw do
   # Staff
   namespace :admin do
     resource :settings, only: %i[show update]
+    resources :trainings, only: %i[index new create show edit update] do
+      patch :cancel, on: :member
+      resources :bookings, controller: "training_bookings", only: :destroy
+    end
     resources :email_logs, only: :index
     resources :chat_rooms, except: :show
     resources :users, only: %i[index new create edit update destroy]
-    resources :riders, only: %i[index show new create] do
+    resources :riders, only: %i[index show new create update] do
       post :invite, on: :member
     end
     resources :pages, except: :show

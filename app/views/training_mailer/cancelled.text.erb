@@ -1,0 +1,5 @@
+<%= t(".greeting", name: @rider.firstname) %>
+
+<%= t(".body", date: l(@session.starts_at.to_date, format: :long), time: l(@session.starts_at, format: "%H:%M")) %>
+
+<%= trainings_url %>

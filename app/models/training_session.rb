@@ -1,0 +1,57 @@
+# Ein Trainingstermin auf der Strecke. Fahrer mit Konto melden sich im Hub an und ab;
+# bezahlt wird außerhalb der App (Ticketshop oder vor Ort).
+class TrainingSession < ApplicationRecord
+  DURATION = 2.hours
+
+  class NotBookable < StandardError; end
+
+  has_many :bookings, class_name: "TrainingBooking", dependent: :destroy
+  has_many :riders, through: :bookings
+
+  normalizes :note, with: ->(note) { note.to_s.squish.presence }
+
+  before_validation :default_end
+
+  validates :starts_at, :ends_at, presence: true
+  validates :note, length: { maximum: 200 }
+  validates :capacity, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+  validate :ends_after_start
+
+  scope :upcoming, -> { where("ends_at >= ?", Time.current).order(:starts_at) }
+  scope :past, -> { where("ends_at < ?", Time.current).order(starts_at: :desc) }
+  scope :visible, -> { where(published: true) }
+
+  def cancelled? = cancelled_at.present?
+  def booked_count = bookings.size
+  def spots_left = capacity && [ capacity - booked_count, 0 ].max
+  def full? = capacity.present? && booked_count >= capacity
+
+  # Anmelden und Abmelden geht nur bis zum Beginn.
+  def open? = published? && !cancelled? && starts_at.future?
+
+  # Sperrt den Termin, damit nicht mehr angemeldet werden als Plätze da sind.
+  def book!(rider)
+    with_lock do
+      bookings.reload
+      existing = bookings.find_by(rider_id: rider.id)
+      next existing if existing
+      raise NotBookable, "closed" unless open?
+      raise NotBookable, "full" if capacity && bookings.count >= capacity
+
+      bookings.create!(rider: rider)
+    end
+  end
+
+  def cancel!
+    update!(cancelled_at: Time.current)
+  end
+
+  private
+    def default_end
+      self.ends_at ||= starts_at + DURATION if starts_at
+    end
+
+    def ends_after_start
+      errors.add(:ends_at, :after_start) if starts_at && ends_at && ends_at <= starts_at
+    end
+end

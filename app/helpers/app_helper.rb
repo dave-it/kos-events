@@ -39,6 +39,7 @@ module AppHelper
   def admin_landing_path
     user = current_user
     return admin_events_path if user.can?(:lineup) || user.can?(:events)
+    return admin_trainings_path if user.can?(:trainings)
     return admin_riders_path if user.can?(:riders)
     return admin_pages_path if user.can?(:pages)
     return admin_chat_rooms_path if user.can?(:chat)

@@ -20,10 +20,11 @@ class User < ApplicationRecord
   enum :role, { rider: "rider", staff: "staff", subadmin: "subadmin", helper: "helper", visitor: "visitor" }, default: :rider, suffix: :role
 
   # Rechte eines Subadmins: lineup = Aufstellung, Check-in und ATSX-Abgleich; waivers = Verzichtserklärungen prüfen;
-  # events = Events und Kategorien bearbeiten; riders = Fahrer verwalten und einladen; pages = Webseiten-Texte;
+  # events = Events und Kategorien bearbeiten; trainings = Trainingstermine und Teilnehmer;
+  # riders = Fahrer verwalten und einladen; pages = Webseiten-Texte;
   # chat = alle Chat-Kanäle lesen, Ankündigungen schreiben, Kanäle verwalten;
   # helpers = Helfer (und Besucher) einladen und entziehen.
-  PERMISSIONS = %w[lineup waivers events riders pages chat helpers].freeze
+  PERMISSIONS = %w[lineup waivers events trainings riders pages chat helpers].freeze
   SUBADMIN_DEFAULTS = %w[lineup waivers].freeze
 
   normalizes :permissions, with: ->(list) { Array(list).compact_blank.uniq }

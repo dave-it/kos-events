@@ -1,0 +1,19 @@
+<% content_for :wide, true %>
+<% content_for :title, "#{t(".title")} · #{t("admin.layout.title")}" %>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <h1 class="font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+  <%= link_to new_admin_training_path, class: "inline-flex items-center gap-1.5 rounded-lg bg-signal px-4 py-2.5 text-sm font-semibold text-white hover:bg-signal-dark" do %>
+    <%= app_icon :plus, "h-4 w-4" %><%= t(".new") %>
+  <% end %>
+</div>
+
+<h2 class="mt-6 text-sm font-semibold uppercase tracking-wider text-slate-600"><%= t(".upcoming") %></h2>
+<%= render "list", sessions: @upcoming %>
+
+<% if @past.any? %>
+  <details class="mt-8">
+    <summary class="cursor-pointer text-sm font-semibold uppercase tracking-wider text-slate-600"><%= t(".past") %></summary>
+    <%= render "list", sessions: @past %>
+  </details>
+<% end %>

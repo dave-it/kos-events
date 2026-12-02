@@ -3,10 +3,15 @@ class Rider < ApplicationRecord
   has_many :invitations, dependent: :destroy
   has_many :registrations, dependent: :restrict_with_error
   has_many :waiver_uploads, dependent: :destroy
+  has_many :training_bookings, dependent: :destroy
+
+  # Mitgliedschaft bei Ice Cross Austria (pflegt das Team). Ohne Ablaufdatum gilt sie unbefristet.
+  MEMBERSHIPS = %w[none regular supporting].freeze
 
   normalizes :email, with: ->(e) { e.strip.downcase }
 
   validates :firstname, :lastname, presence: true
+  validates :membership, inclusion: { in: MEMBERSHIPS }
   validates :locale, inclusion: { in: ->(_) { I18n.available_locales.map(&:to_s) } }
   validates :email, presence: true, uniqueness: true,
                     format: { with: URI::MailTo::EMAIL_REGEXP }
@@ -16,6 +21,13 @@ class Rider < ApplicationRecord
   before_save :track_public_consent, if: :public_profile_changed?
 
   def name = "#{firstname} #{lastname}"
+
+  # :none (kein Mitglied), :active oder :expired.
+  def membership_state(on: Date.current)
+    return :none if membership == "none"
+
+    membership_until && membership_until < on ? :expired : :active
+  end
 
   def registered? = user.present?
 

@@ -1,0 +1,25 @@
+<div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-ink text-xs font-semibold uppercase tracking-wider text-white">
+      <tr>
+        <th scope="col" class="px-4 py-3"><%= t("admin.trainings.columns.date") %></th>
+        <th scope="col" class="px-4 py-3"><%= t("admin.trainings.columns.time") %></th>
+        <th scope="col" class="hidden px-4 py-3 sm:table-cell"><%= t("admin.trainings.columns.note") %></th>
+        <th scope="col" class="px-4 py-3"><%= t("admin.trainings.columns.booked") %></th>
+        <th scope="col" class="px-4 py-3"><%= t("admin.trainings.columns.status") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% sessions.each do |session| %>
+        <tr class="border-t border-slate-100 even:bg-slate-50">
+          <td class="px-4 py-3 font-semibold"><%= link_to l(session.starts_at.to_date, format: :long), admin_training_path(session), class: "hover:underline" %></td>
+          <td class="px-4 py-3 tabular-nums"><%= l session.starts_at, format: "%H:%M" %>–<%= l session.ends_at, format: "%H:%M" %></td>
+          <td class="hidden px-4 py-3 text-slate-600 sm:table-cell"><%= session.note %></td>
+          <td class="px-4 py-3 tabular-nums"><%= session.booked_count %><%= " / #{session.capacity}" if session.capacity %></td>
+          <td class="px-4 py-3"><%= render "status", session: session %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if sessions.empty? %><p class="p-8 text-center text-slate-500"><%= t("admin.trainings.empty") %></p><% end %>
+</div>

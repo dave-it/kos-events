@@ -1,7 +1,7 @@
 module Admin
   class RidersController < BaseController
     require_permission :riders
-    before_action :set_rider, only: %i[show invite]
+    before_action :set_rider, only: %i[show invite update]
 
     def index
       @riders = Rider.includes(user: :push_subscriptions).order(:lastname, :firstname)
@@ -25,6 +25,15 @@ module Admin
         end
       else
         render :new, status: :unprocessable_entity
+      end
+    end
+
+    # Mitgliedschaft pflegen (Art und Ablaufdatum).
+    def update
+      if @rider.update(params.expect(rider: %i[membership membership_until]))
+        redirect_to admin_rider_path(@rider), notice: t("flash.riders.membership_saved")
+      else
+        redirect_to admin_rider_path(@rider), alert: @rider.errors.full_messages.to_sentence
       end
     end
 

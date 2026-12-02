@@ -1,0 +1,6 @@
+<% key, tone = if session.cancelled? then [ "cancelled", "bg-red-100 text-red-800" ]
+     elsif !session.published? then [ "draft", "bg-amber-100 text-amber-800" ]
+     elsif session.full? then [ "full", "bg-slate-200 text-slate-800" ]
+     else [ "published", "bg-emerald-100 text-emerald-800" ]
+     end %>
+<span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold <%= tone %>"><%= t("admin.trainings.status.#{key}") %></span>

@@ -1,0 +1,42 @@
+<% content_for :title, t(".title") %>
+<div class="mx-auto max-w-3xl space-y-5 px-4 py-6">
+  <header>
+    <p class="eyebrow"><%= t(".eyebrow") %></p>
+    <h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+    <p class="mt-2 text-sm text-white/60">
+      <%= t(".intro") %>
+      <%= link_to t(".prices"), content_page_path("preise"), class: "underline underline-offset-4 hover:text-white" if Page.published.exists?(slug: "preise") %>
+    </p>
+    <p class="mt-2 text-sm"><%= t(".membership") %> <span class="font-semibold"><%= membership_label(@rider) %></span></p>
+  </header>
+
+  <% if @sessions.empty? %>
+    <p class="card text-white/60"><%= t(".empty") %></p>
+  <% end %>
+
+  <ul class="space-y-3">
+    <% @sessions.each do |session| %>
+      <% booked = @booked_ids.include?(session.id) %>
+      <li id="<%= dom_id(session) %>" class="card flex flex-wrap items-center justify-between gap-3 <%= "border-emerald-400/40" if booked && !session.cancelled? %>">
+        <div class="min-w-0 flex-1 basis-56">
+          <p class="font-semibold"><%= l session.starts_at.to_date, format: :long %></p>
+          <p class="text-sm text-white/70"><%= l session.starts_at, format: "%H:%M" %>–<%= l session.ends_at, format: "%H:%M" %><%= " · #{session.note}" if session.note %></p>
+          <p class="mt-1 text-sm text-white/50">
+            <% if session.cancelled? %>
+              <span class="font-semibold text-red-300"><%= t(".cancelled") %></span>
+            <% elsif session.capacity %>
+              <%= session.full? ? t(".full") : t(".spots", count: session.spots_left) %>
+            <% end %>
+            <% if booked && !session.cancelled? %><span class="font-semibold text-emerald-300"><%= t(".booked") %></span><% end %>
+          </p>
+        </div>
+        <% if session.open? && booked %>
+          <%= button_to t(".unbook"), training_booking_path(session), method: :delete, class: "btn-ghost",
+                form: { data: { turbo_confirm: t(".unbook_confirm") } } %>
+        <% elsif session.open? && !session.full? %>
+          <%= button_to t(".book"), training_booking_path(session), method: :post, class: "btn-primary" %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

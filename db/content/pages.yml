@@ -673,6 +673,13 @@
 
     Wir protokollieren die E-Mails, die wir über die App verschicken (Empfänger, Betreff, Zeitpunkt und ob der Mailserver sie angenommen hat, nicht den Inhalt), um die Zustellung nachvollziehen und Fehler beheben zu können (Art. 6 Abs. 1 lit. f DSGVO). Die Einträge sehen nur die Administratoren; sie werden nach 12 Monaten gelöscht.
 
+    ## Training auf der Strecke
+
+    - **Daten:** Termin, deine Anmeldung und Abmeldung, dein Mitgliedsstatus (Art und Gültigkeit)
+    - **Zweck und Rechtsgrundlage:** Organisation des Trainingsbetriebs (Art. 6 Abs. 1 lit. b DSGVO)
+    - **Wer sieht es:** das Organisationsteam. Wird ein Termin abgesagt, informieren wir die Angemeldeten per E-Mail.
+    - **Speicherdauer:** Termine samt Anmeldungen löschen wir drei Jahre nach dem Termin (Durchsetzung und Abwehr von Ansprüchen, Art. 6 Abs. 1 lit. f DSGVO).
+
     ## Minderjährige
 
     Bei Personen unter 18 Jahren oder ohne bekanntes Geburtsdatum zeigen wir in den Ergebnissen ohne Zustimmung nur die Initialen und keine Nation. Bei Personen unter 14 Jahren braucht jede Einwilligung die Zustimmung der Erziehungsberechtigten.
@@ -814,6 +821,13 @@
     ## Email log
 
     We log the emails we send through the app (recipient, subject, time and whether the mail server accepted them, not the content) to be able to trace delivery and fix errors (Art. 6(1)(f) GDPR). Only administrators can see the entries; they are deleted after 12 months.
+
+    ## Training on the track
+
+    - **Data:** training date, your sign-up and cancellation, your membership status (type and validity)
+    - **Purpose and legal basis:** organising training sessions (Art. 6(1)(b) GDPR)
+    - **Who sees it:** the organising team. If a session is cancelled, we inform those signed up by email.
+    - **Retention:** sessions and sign-ups are deleted three years after the date (enforcing and defending claims, Art. 6(1)(f) GDPR).
 
     ## Minors
 

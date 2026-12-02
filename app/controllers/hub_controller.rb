@@ -7,6 +7,7 @@ class HubController < ApplicationController
   def show
     @registrations = @rider.registrations.includes(:event, :category).joins(:event).order("events.starts_at DESC").to_a
     @next_event = Event.published.upcoming.first
+    @my_trainings = TrainingSession.visible.upcoming.joins(:bookings).where(training_bookings: { rider_id: @rider.id }).limit(3).to_a
     @next_registrations = @registrations.select { |r| r.event_id == @next_event&.id }
     @waiver_state = WaiverStatus.for(@rider, @next_event, registrations: @next_registrations) if @next_registrations.any?
     @announcements = ChatMessage.joins(:chat_room).merge(ChatRoom.readable_by(current_user).where(organizers_only: true))

@@ -1,0 +1,6 @@
+<% content_for :preheader, t(".body", date: l(@session.starts_at.to_date, format: :long), time: l(@session.starts_at, format: "%H:%M")) %>
+<h1 style="margin:0 0 16px;font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:34px;font-weight:normal;line-height:1.1;letter-spacing:1px;text-transform:uppercase;color:#0b0b0c;">
+  <%= t(".greeting", name: @rider.firstname) %>
+</h1>
+<p style="margin:0;"><%= t(".body", date: l(@session.starts_at.to_date, format: :long), time: l(@session.starts_at, format: "%H:%M")) %></p>
+<%= render "shared/mail_button", url: trainings_url, label: t(".link") %>
