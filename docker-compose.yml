@@ -26,7 +26,8 @@ services:
       HTTP_PORT: 8080
     volumes:
       - storage:/rails/storage
-    mem_limit: 500m
+    # 500m reichte nicht: ein zusätzlicher Rails-Prozess (rails runner) legte die App am 03.12.2026 lahm.
+    mem_limit: 1g
 
   db:
     logging: *logging
