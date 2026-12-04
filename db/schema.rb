@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_130413) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -418,8 +418,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_150000) do
     t.string "permissions", default: [], null: false, array: true
     t.datetime "last_sign_in_at"
     t.boolean "trainer", default: false, null: false
+    t.string "wifi_username"
+    t.text "wifi_password"
+    t.datetime "wifi_issued_at"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.index ["role"], name: "index_users_on_role"
+    t.index ["wifi_username"], name: "index_users_on_wifi_username", unique: true
   end
 
   create_table "waiver_uploads", force: :cascade do |t|

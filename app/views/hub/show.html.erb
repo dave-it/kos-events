@@ -41,6 +41,8 @@
     </section>
   <% end %>
 
+  <%= render "wifi/card" if current_user.wifi? %>
+
   <% if @my_trainings.any? %>
     <section class="card">
       <h2 class="eyebrow"><%= t(".my_trainings") %></h2>

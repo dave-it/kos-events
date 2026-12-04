@@ -509,6 +509,20 @@ en:
       submit: Save
 
   admin:
+    wifi_accesses:
+      show:
+        title: Wi-Fi access
+        username: Username
+        password: Password
+        issued_at: Created
+        router_hint: "Important: the app does not change the router. Enter every new or changed access on the router under Services → FreeRADIUS → Users, and delete removed ones there."
+        none: This account has no Wi-Fi access yet.
+        issue: Create access
+        renew: Create new password
+        confirm_renew: Create a new password? The router has to be updated afterwards.
+        revoke: Remove access
+        confirm_revoke: Remove the access from the app? You also have to delete it on the router.
+        back: Back to the list
     nav:
       directory: Contacts
       trainings: Training
@@ -563,6 +577,8 @@ en:
         visitor: Visitor
         rider: Rider
       index:
+        wifi: "Wi-Fi"
+        wifi_on: "Wi-Fi ✓"
         trainer_add: Make trainer
         trainer_remove: Trainer ✓ remove
         title: User
@@ -1030,7 +1046,32 @@ en:
       update: "Save %{model}"
       submit: Save
 
+  wifi:
+    card:
+      title: Athletes Wi-Fi
+      text: Your personal access at the track.
+      link: Show access
+    show:
+      title: Wi-Fi access
+      network: Network
+      username: Username
+      password: Password
+      personal: This access is yours only. Please do not share it. It is not your app password.
+      ios_steps:
+        - "Settings → Wi-Fi → tap %{network}."
+        - "Enter the username and password above."
+        - "If asked about the certificate: it must be named %{domain}. Then tap “Trust”."
+      android_intro: "Tap the Wi-Fi %{network} and set:"
+      phase2: Phase 2 authentication
+      certificate: CA certificate
+      system_certificates: Use system certificates
+      domain: Domain
+      identity: Identity
+      identity_value: your username from above (leave anonymous identity empty)
   flash:
+    wifi:
+      issued: Wi-Fi access created. Now enter it on the router.
+      revoked: Wi-Fi access removed from the app. Please delete it on the router too.
     notifications:
       saved: Notification settings saved.
     chat_team_contacts:

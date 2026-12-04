@@ -55,6 +55,9 @@ Rails.application.routes.draw do
     post :invite, on: :member
   end
 
+  # Eigener Zugang zum Athleten-WLAN
+  resource :wifi, path: "wlan", only: :show, controller: "wifi"
+
   # Besucher und Helfer
   resource :guest, controller: "guest", only: :show, path: "gast"
 
@@ -76,6 +79,7 @@ Rails.application.routes.draw do
     resources :chat_rooms, except: :show
     resources :users, only: %i[index new create edit update destroy] do
       patch :trainer, on: :member
+      resource :wifi_access, path: "wlan", only: %i[show create destroy]
     end
     resources :riders, only: %i[index show new create update] do
       post :invite, on: :member

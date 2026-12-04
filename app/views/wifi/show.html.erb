@@ -1,0 +1,35 @@
+<% content_for(:title) { t(".title") } %>
+<div class="mx-auto max-w-3xl space-y-5 px-4 py-6">
+  <header>
+    <p class="eyebrow"><%= t("app.title") %></p>
+    <h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
+  </header>
+
+  <section class="card">
+    <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+      <dt class="text-white/50"><%= t(".network") %></dt><dd class="font-semibold select-all"><%= User::WIFI_SSID %></dd>
+      <dt class="text-white/50"><%= t(".username") %></dt><dd class="font-semibold select-all break-all" id="wifi-username"><%= current_user.wifi_username %></dd>
+      <dt class="text-white/50"><%= t(".password") %></dt><dd class="font-mono text-lg select-all" id="wifi-password"><%= current_user.wifi_password %></dd>
+    </dl>
+    <p class="mt-4 text-sm text-white/60"><%= t(".personal") %></p>
+  </section>
+
+  <section class="card">
+    <h2 class="eyebrow">iPhone / iPad</h2>
+    <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm text-white/80">
+      <% t(".ios_steps").each do |step| %><li><%= format(step, network: User::WIFI_SSID, domain: User::WIFI_DOMAIN) %></li><% end %>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2 class="eyebrow">Android</h2>
+    <p class="mt-2 text-sm text-white/70"><%= t(".android_intro", network: User::WIFI_SSID) %></p>
+    <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+      <dt class="text-white/50">EAP</dt><dd>PEAP</dd>
+      <dt class="text-white/50"><%= t(".phase2") %></dt><dd>MSCHAPv2</dd>
+      <dt class="text-white/50"><%= t(".certificate") %></dt><dd><%= t(".system_certificates") %></dd>
+      <dt class="text-white/50"><%= t(".domain") %></dt><dd class="select-all"><%= User::WIFI_DOMAIN %></dd>
+      <dt class="text-white/50"><%= t(".identity") %></dt><dd><%= t(".identity_value") %></dd>
+    </dl>
+  </section>
+</div>

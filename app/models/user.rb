@@ -15,6 +15,25 @@ class User < ApplicationRecord
 
   def atsx_configured? = atsx_username.present? && atsx_password.present?
 
+  # Zugang zum Athleten-WLAN (WPA-Enterprise, RADIUS am Router vor Ort). Das Passwort wird erzeugt,
+  # liegt verschlüsselt in der Datenbank und hat nichts mit dem App-Passwort zu tun.
+  # Der Eintrag am Router wird derzeit von Hand angelegt, geändert und entfernt.
+  WIFI_SSID = "icecross_athletes"
+  WIFI_DOMAIN = "radius.ice-cross.at"
+  WIFI_ALPHABET = (("a".."z").to_a + ("2".."9").to_a - %w[i l o]).freeze # ohne verwechselbare Zeichen
+
+  encrypts :wifi_password
+
+  def wifi? = wifi_username.present? && wifi_password.present?
+
+  # Neues Passwort; der Benutzername bleibt, auch wenn sich später die E-Mail-Adresse ändert.
+  def issue_wifi_access!
+    password = Array.new(3) { Array.new(4) { WIFI_ALPHABET.sample(random: SecureRandom) }.join }.join("-")
+    update!(wifi_username: wifi_username.presence || default_wifi_username, wifi_password: password, wifi_issued_at: Time.current)
+  end
+
+  def revoke_wifi_access! = update!(wifi_username: nil, wifi_password: nil, wifi_issued_at: nil)
+
   # staff = Organisatoren, helper = Helfer beim Weltcup-Event, visitor = Besucher.
   # staff = Admin (darf alles), subadmin = Team-Konto mit einstellbaren Rechten (siehe PERMISSIONS).
   enum :role, { rider: "rider", staff: "staff", subadmin: "subadmin", helper: "helper", visitor: "visitor" }, default: :rider, suffix: :role
@@ -83,6 +102,9 @@ class User < ApplicationRecord
   end
 
   private
+    # Die E-Mail-Adresse, sofern der Router alle Zeichen annimmt (z. B. kein "+").
+    def default_wifi_username = email_address.match?(/\A[0-9a-zA-Z@._\-]{1,128}\z/) ? email_address : "ica-#{id}"
+
     def permissions_known
       errors.add(:permissions, :inclusion) if (permissions - PERMISSIONS).any?
     end

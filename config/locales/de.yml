@@ -509,6 +509,20 @@ de:
       submit: Speichern
 
   admin:
+    wifi_accesses:
+      show:
+        title: WLAN-Zugang
+        username: Benutzername
+        password: Passwort
+        issued_at: Erzeugt am
+        router_hint: "Wichtig: Die App ändert den Router nicht. Jeden neuen oder geänderten Zugang am Router unter Services → FreeRADIUS → Users eintragen, entfernte dort löschen."
+        none: Dieses Konto hat noch keinen WLAN-Zugang.
+        issue: Zugang erzeugen
+        renew: Neues Passwort erzeugen
+        confirm_renew: Neues Passwort erzeugen? Danach muss auch der Router geändert werden.
+        revoke: Zugang entfernen
+        confirm_revoke: Zugang aus der App entfernen? Am Router musst du ihn zusätzlich löschen.
+        back: Zurück zur Liste
     nav:
       directory: Kontakte
       trainings: Training
@@ -563,6 +577,8 @@ de:
         visitor: Besucher
         rider: Fahrer
       index:
+        wifi: "WLAN"
+        wifi_on: "WLAN ✓"
         trainer_add: Zum Trainer machen
         trainer_remove: Trainer ✓ entfernen
         title: User
@@ -1030,7 +1046,32 @@ de:
       update: "%{model} speichern"
       submit: Speichern
 
+  wifi:
+    card:
+      title: Athleten-WLAN
+      text: Dein persönlicher Zugang für die Strecke.
+      link: Zugang anzeigen
+    show:
+      title: WLAN-Zugang
+      network: Netzwerk
+      username: Benutzername
+      password: Passwort
+      personal: Dieser Zugang gehört nur dir. Bitte gib ihn nicht weiter. Er hat nichts mit deinem App-Passwort zu tun.
+      ios_steps:
+        - "Einstellungen → WLAN → %{network} antippen."
+        - "Benutzername und Passwort von oben eingeben."
+        - "Wird nach dem Zertifikat gefragt: Es muss %{domain} heißen. Dann auf „Vertrauen“."
+      android_intro: "WLAN %{network} antippen und so einstellen:"
+      phase2: Phase-2-Authentifizierung
+      certificate: CA-Zertifikat
+      system_certificates: Systemzertifikate verwenden
+      domain: Domain
+      identity: Identität
+      identity_value: dein Benutzername von oben (anonyme Identität leer lassen)
   flash:
+    wifi:
+      issued: WLAN-Zugang erzeugt. Jetzt noch am Router eintragen.
+      revoked: WLAN-Zugang aus der App entfernt. Bitte auch am Router löschen.
     notifications:
       saved: Einstellungen für Benachrichtigungen gespeichert.
     chat_team_contacts:
