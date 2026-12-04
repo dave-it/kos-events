@@ -515,13 +515,13 @@ en:
         username: Username
         password: Password
         issued_at: Created
-        router_hint: "Important: the app does not change the router. Enter every new or changed access on the router under Services → FreeRADIUS → Users, and delete removed ones there."
+        router_hint: "The router on site fetches changes by itself. It takes a few minutes until they apply to the Wi-Fi, longer during an internet outage."
         none: This account has no Wi-Fi access yet.
         issue: Create access
         renew: Create new password
-        confirm_renew: Create a new password? The router has to be updated afterwards.
+        confirm_renew: Create a new password? Devices have to be reconnected afterwards.
         revoke: Remove access
-        confirm_revoke: Remove the access from the app? You also have to delete it on the router.
+        confirm_revoke: Remove the access? It is deleted on the router too.
         back: Back to the list
     nav:
       directory: Contacts
@@ -1070,8 +1070,8 @@ en:
       identity_value: your username from above (leave anonymous identity empty)
   flash:
     wifi:
-      issued: Wi-Fi access created. Now enter it on the router.
-      revoked: Wi-Fi access removed from the app. Please delete it on the router too.
+      issued: Wi-Fi access created. It works in a few minutes.
+      revoked: Wi-Fi access removed. The router deletes it in a few minutes.
     notifications:
       saved: Notification settings saved.
     chat_team_contacts:

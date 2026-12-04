@@ -515,13 +515,13 @@ de:
         username: Benutzername
         password: Passwort
         issued_at: Erzeugt am
-        router_hint: "Wichtig: Die App ändert den Router nicht. Jeden neuen oder geänderten Zugang am Router unter Services → FreeRADIUS → Users eintragen, entfernte dort löschen."
+        router_hint: "Der Router vor Ort holt Änderungen selbst ab. Es dauert ein paar Minuten, bis sie im WLAN gelten, bei Internetausfall länger."
         none: Dieses Konto hat noch keinen WLAN-Zugang.
         issue: Zugang erzeugen
         renew: Neues Passwort erzeugen
-        confirm_renew: Neues Passwort erzeugen? Danach muss auch der Router geändert werden.
+        confirm_renew: Neues Passwort erzeugen? Geräte müssen danach neu verbunden werden.
         revoke: Zugang entfernen
-        confirm_revoke: Zugang aus der App entfernen? Am Router musst du ihn zusätzlich löschen.
+        confirm_revoke: Zugang entfernen? Er wird auch am Router gelöscht.
         back: Zurück zur Liste
     nav:
       directory: Kontakte
@@ -1070,8 +1070,8 @@ de:
       identity_value: dein Benutzername von oben (anonyme Identität leer lassen)
   flash:
     wifi:
-      issued: WLAN-Zugang erzeugt. Jetzt noch am Router eintragen.
-      revoked: WLAN-Zugang aus der App entfernt. Bitte auch am Router löschen.
+      issued: WLAN-Zugang erzeugt. Er gilt in ein paar Minuten.
+      revoked: WLAN-Zugang entfernt. Der Router löscht ihn in ein paar Minuten.
     notifications:
       saved: Einstellungen für Benachrichtigungen gespeichert.
     chat_team_contacts:

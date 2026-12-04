@@ -58,6 +58,9 @@ Rails.application.routes.draw do
   # Eigener Zugang zum Athleten-WLAN
   resource :wifi, path: "wlan", only: :show, controller: "wifi"
 
+  # Der Router vor Ort holt hier die WLAN-Zugänge ab (nur mit Token)
+  get "router/wlan" => "router/wifi_accounts#index", as: :router_wifi_accounts
+
   # Besucher und Helfer
   resource :guest, controller: "guest", only: :show, path: "gast"
 

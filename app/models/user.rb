@@ -17,7 +17,7 @@ class User < ApplicationRecord
 
   # Zugang zum Athleten-WLAN (WPA-Enterprise, RADIUS am Router vor Ort). Das Passwort wird erzeugt,
   # liegt verschlüsselt in der Datenbank und hat nichts mit dem App-Passwort zu tun.
-  # Der Eintrag am Router wird derzeit von Hand angelegt, geändert und entfernt.
+  # Der Router holt die Zugänge selbst ab, siehe Router::WifiAccountsController.
   WIFI_SSID = "icecross_athletes"
   WIFI_DOMAIN = "radius.ice-cross.at"
   WIFI_ALPHABET = (("a".."z").to_a + ("2".."9").to_a - %w[i l o]).freeze # ohne verwechselbare Zeichen
