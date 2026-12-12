@@ -4,7 +4,7 @@ class HelperContactsController < ApplicationController
   layout :layout_for_role
   before_action :require_contact_access
   before_action :require_manager, except: :index
-  before_action :set_contact, only: %i[edit update destroy invite]
+  before_action :set_contact, only: %i[edit update destroy invite assign unassign]
 
   def index
     @q = params[:q].to_s.strip
@@ -19,6 +19,24 @@ class HelperContactsController < ApplicationController
     @events = Event.order(starts_at: :desc).to_a
     @event = @events.find { |e| e.id == params[:event_id].to_i } || @events.find { |e| e.helper_participations.exists? }
     @participations = @event ? @event.helper_participations.where(helper_contact_id: @contacts.map(&:id)).index_by(&:helper_contact_id) : {}
+    load_assignments
+  end
+
+  # Weist dem Kontakt eine freie Position des Events zu (Mehrfachbesetzung, z. B. Freitag und Samstag, ist möglich).
+  def assign
+    event = Event.find(params[:event_id])
+    assignment = event.helper_assignments.find_by(id: params[:assignment_id])
+    return back_to_list(event, alert: t("flash.helper_contacts.pick_position")) unless assignment
+    return back_to_list(event, alert: t("flash.helper_contacts.position_taken")) if assignment.helper_contact_id
+
+    assignment.update!(helper_contact: @contact)
+    back_to_list(event, notice: t("flash.helper_contacts.assigned", name: @contact.name, position: assignment.helper_position.title))
+  end
+
+  def unassign
+    assignment = @contact.assignments.find(params[:assignment_id])
+    assignment.update!(helper_contact: nil)
+    back_to_list(assignment.event, notice: t("flash.helper_contacts.unassigned", name: @contact.name, position: assignment.helper_position.title))
   end
 
   def new
@@ -64,6 +82,23 @@ class HelperContactsController < ApplicationController
   end
 
   private
+    # Positionen des Events: je Kontakt die eigenen, dazu die noch freien zur Auswahl.
+    def load_assignments
+      @assignments_by_contact = {}
+      @free_assignments = []
+      return unless @event
+
+      all = @event.helper_assignments.includes(helper_position: :area).to_a
+      @assignments_by_contact = all.select(&:helper_contact_id).group_by(&:helper_contact_id)
+      @free_assignments = all.reject(&:helper_contact_id)
+                             .sort_by { |a| [ a.helper_position.area.position, a.helper_position.area.name, a.helper_position.position, a.id ] }
+                             .group_by { |a| a.helper_position.area.name }
+    end
+
+    def back_to_list(event, **flash)
+      redirect_to helper_contacts_path(event_id: event.id, q: params[:q].presence, category: params[:category].presence), status: :see_other, **flash
+    end
+
     # Admins und Subadmins mit dem Recht "Helfer" sehen alle. Teamleiter nur ihren Bereich: die Kontakte der
     # Kategorie ihrer Gruppe und die Mitglieder der Gruppen, die sie leiten.
     def visible_contacts

@@ -1,0 +1,76 @@
+de:
+  admin:
+    inventory_items:
+      index:
+        title: Inventar Winterleiten
+        back: Zurück zu den Einstellungen
+        intro: "Was am Lagerort liegt, zum Beispiel Steigeisen je Größe, Funkgeräte oder Warnwesten. Der Name muss so geschrieben sein wie im Starterpaket oder in der Ausrüstung der Positionen (Groß- und Kleinschreibung egal), dann wird er mit dem Bedarf abgeglichen."
+        check_title: Abgleich mit dem Einsatzplan
+        event: Event
+        no_plan: Für dieses Event gibt es noch keinen Einsatzplan.
+        to_plan: Zum Einsatzplan
+        no_items: Noch kein Inventar eingetragen. Trage unten die ersten Gegenstände ein.
+        check_intro: "%{positions} Positionen im Plan, %{filled} davon besetzt. Jede Position zählt einmal; eigene Steigeisen der Helfer zählen nicht."
+        short:
+          one: "Bei einem Gegenstand reicht der Bestand nicht."
+          other: "Bei %{count} Gegenständen reicht der Bestand nicht."
+        enough: Der Bestand reicht für alle Gegenstände im Inventar.
+        item: Gegenstand
+        stock: Bestand
+        need: Bedarf
+        difference: Differenz
+        missing: fehlt
+        size: "Größe %{size}"
+        size_unknown: Größe nicht bekannt (Helfer ohne Angabe)
+        size_open: Position noch unbesetzt
+        footnote: "Der Bedarf der Steigeisen nach Größe kommt aus den Angaben bei den Helfern. Unbesetzte Positionen und Helfer ohne Größe stehen in eigenen Zeilen."
+        unmatched:
+          one: "1 Gegenstand ohne Inventar"
+          other: "%{count} Gegenstände ohne Inventar"
+        unmatched_hint: "Diese Gegenstände stehen bei Positionen, sind aber nicht im Inventar. Tragst du sie mit genau diesem Namen ein, werden sie abgeglichen."
+        list_title: Bestand
+        size_column: Größe
+        quantity: Stück
+        location: Lagerort
+        notes: Notiz
+        actions: Aktionen
+        name_placeholder: z. B. Steigeisen
+        size_placeholder: z. B. 42
+        add: Hinzufügen
+        save: Speichern
+        delete: Löschen
+        delete_confirm: "%{name} aus dem Inventar löschen?"
+        empty: Noch nichts im Inventar.
+    settings:
+      show:
+        helpers_title: Helfer
+        helpers_hint: "Positionen sind die Vorlagen für den Einsatzplan (Beschreibung, Starterpaket, Ausrüstung). Das Inventar zeigt, ob Steigeisen, Funkgeräte und mehr für die besetzten Positionen reichen."
+        positions: Helfer-Positionen bearbeiten
+        inventory: Inventar Winterleiten
+  helper_contacts:
+    index:
+      positions: Position
+      add_position: Position wählen …
+      add_position_for: "Position für %{name} wählen"
+      unassign: Position entfernen
+      unassign_confirm: "%{name} von der Position %{position} entfernen?"
+      plan_hint: "%{free} Positionen sind noch frei."
+      no_plan: Für dieses Event gibt es noch keinen Einsatzplan.
+      to_plan: Zum Einsatzplan
+  flash:
+    inventory:
+      created: "%{name} wurde ins Inventar aufgenommen."
+      saved: "%{name} wurde gespeichert."
+      deleted: "%{name} wurde gelöscht."
+    helper_contacts:
+      assigned: "%{name} ist jetzt %{position}."
+      unassigned: "%{name} ist nicht mehr %{position}."
+      pick_position: Bitte eine Position wählen.
+      position_taken: Diese Position ist schon besetzt.
+  activerecord:
+    errors:
+      models:
+        inventory_item:
+          attributes:
+            base:
+              taken_per_size: Diesen Gegenstand gibt es in dieser Größe schon. Ändere dort die Stückzahl.

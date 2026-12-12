@@ -3,6 +3,17 @@
 <h1 class="font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
 <p class="mt-2 text-sm text-slate-600"><%= t(".account", email: current_user.email_address) %></p>
 
+<% if current_user.can?(:helpers) %>
+  <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-semibold"><%= t(".helpers_title") %></h2>
+    <p class="mt-2 text-sm text-slate-600"><%= t(".helpers_hint") %></p>
+    <div class="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+      <%= link_to t(".positions"), admin_helper_positions_path, class: "rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" %>
+      <%= link_to t(".inventory"), admin_inventory_items_path, class: "rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" %>
+    </div>
+  </section>
+<% end %>
+
 <section class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h2 class="text-lg font-semibold"><%= t(".atsx_title") %></h2>

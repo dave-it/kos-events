@@ -1,0 +1,76 @@
+en:
+  admin:
+    inventory_items:
+      index:
+        title: Winterleiten inventory
+        back: Back to settings
+        intro: "What is stored at the venue, for example crampons by size, radios or high-vis vests. The name must match how it is written in a position's starter pack or equipment (case does not matter) so it can be checked against the need."
+        check_title: Check against the helper plan
+        event: Event
+        no_plan: This event has no helper plan yet.
+        to_plan: Go to the helper plan
+        no_items: No inventory yet. Add the first items below.
+        check_intro: "%{positions} positions in the plan, %{filled} of them filled. Each position counts once; helpers' own crampons are not counted."
+        short:
+          one: "Stock is not enough for one item."
+          other: "Stock is not enough for %{count} items."
+        enough: Stock covers every item in the inventory.
+        item: Item
+        stock: Stock
+        need: Need
+        difference: Difference
+        missing: short
+        size: "Size %{size}"
+        size_unknown: Size unknown (helpers without a size)
+        size_open: Position not filled yet
+        footnote: "Crampon need by size comes from the details on the helpers. Unfilled positions and helpers without a size have their own lines."
+        unmatched:
+          one: "1 item not in the inventory"
+          other: "%{count} items not in the inventory"
+        unmatched_hint: "These items are listed on positions but are not in the inventory. Add them under exactly this name to include them in the check."
+        list_title: Stock
+        size_column: Size
+        quantity: Pieces
+        location: Location
+        notes: Note
+        actions: Actions
+        name_placeholder: e.g. Crampons
+        size_placeholder: e.g. 42
+        add: Add
+        save: Save
+        delete: Delete
+        delete_confirm: "Delete %{name} from the inventory?"
+        empty: Nothing in the inventory yet.
+    settings:
+      show:
+        helpers_title: Volunteers
+        helpers_hint: "Positions are the templates for the helper plan (description, starter pack, equipment). The inventory shows whether crampons, radios and more are enough for the filled positions."
+        positions: Edit volunteer positions
+        inventory: Winterleiten inventory
+  helper_contacts:
+    index:
+      positions: Position
+      add_position: Choose a position …
+      add_position_for: "Choose a position for %{name}"
+      unassign: Remove position
+      unassign_confirm: "Remove %{name} from %{position}?"
+      plan_hint: "%{free} positions are still free."
+      no_plan: This event has no helper plan yet.
+      to_plan: Go to the helper plan
+  flash:
+    inventory:
+      created: "%{name} was added to the inventory."
+      saved: "%{name} was saved."
+      deleted: "%{name} was deleted."
+    helper_contacts:
+      assigned: "%{name} is now %{position}."
+      unassigned: "%{name} is no longer %{position}."
+      pick_position: Please choose a position.
+      position_taken: This position is already filled.
+  activerecord:
+    errors:
+      models:
+        inventory_item:
+          attributes:
+            base:
+              taken_per_size: This item already exists in this size. Change its quantity instead.

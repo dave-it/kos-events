@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_130413) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -265,6 +265,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_130413) do
     t.datetime "updated_at", null: false
     t.index ["helper_area_id"], name: "index_helper_positions_on_helper_area_id"
     t.index ["legacy_title"], name: "index_helper_positions_on_legacy_title", unique: true, where: "(legacy_title IS NOT NULL)"
+  end
+
+  create_table "inventory_items", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "size"
+    t.integer "quantity", default: 0, null: false
+    t.string "location", default: "Winterleiten", null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_inventory_items_on_name"
   end
 
   create_table "invitations", force: :cascade do |t|

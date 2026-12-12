@@ -52,7 +52,11 @@ Rails.application.routes.draw do
 
   # Kontaktliste der Helfer (Admins, Subadmins mit Helfer-Recht, Teamleiter)
   resources :helper_contacts, path: "helfer-kontakte" do
-    post :invite, on: :member
+    member do
+      post :invite
+      patch :assign
+      patch "unassign/:assignment_id", action: :unassign, as: :unassign
+    end
   end
 
   # Eigener Zugang zum Athleten-WLAN
@@ -89,6 +93,7 @@ Rails.application.routes.draw do
     end
     resources :pages, except: :show
     resources :helper_positions, except: :show
+    resources :inventory_items, path: "inventar", only: %i[index create update destroy]
     resources :events do
       resource :helper_plan, only: :show do
         post :generate
