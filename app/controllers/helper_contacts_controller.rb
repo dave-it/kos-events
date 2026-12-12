@@ -22,10 +22,18 @@ class HelperContactsController < ApplicationController
     load_assignments
   end
 
-  # Weist dem Kontakt eine freie Position des Events zu (Mehrfachbesetzung, z. B. Freitag und Samstag, ist möglich).
+  # Weist dem Kontakt eine Position des Events zu (Mehrfachbesetzung, z. B. Freitag und Samstag, ist möglich).
+  # "a<id>" ist eine freie Besetzung im Einsatzplan, "p<id>" eine Vorlage, die dem Plan noch fehlt (wird angelegt).
   def assign
     event = Event.find(params[:event_id])
-    assignment = event.helper_assignments.find_by(id: params[:assignment_id])
+    choice = params[:choice].to_s
+    assignment =
+      case choice
+      when /\Aa(\d+)\z/ then event.helper_assignments.find_by(id: $1)
+      when /\Ap(\d+)\z/
+        position = HelperPosition.active.find_by(id: $1)
+        position && event.helper_assignments.create!(helper_position: position, day: position.default_day, meeting_at: HelperAssignment.meeting_at(event, position))
+      end
     return back_to_list(event, alert: t("flash.helper_contacts.pick_position")) unless assignment
     return back_to_list(event, alert: t("flash.helper_contacts.position_taken")) if assignment.helper_contact_id
 
@@ -82,17 +90,21 @@ class HelperContactsController < ApplicationController
   end
 
   private
-    # Positionen des Events: je Kontakt die eigenen, dazu die noch freien zur Auswahl.
+    # Positionen des Events: je Kontakt die eigenen, dazu zur Auswahl die freien Besetzungen und die Vorlagen,
+    # die dem Plan noch fehlen. @choices: { "Bereich" => [[Beschriftung, "a12" oder "p3"], ...] }
     def load_assignments
       @assignments_by_contact = {}
-      @free_assignments = []
+      @choices = {}
       return unless @event
 
       all = @event.helper_assignments.includes(helper_position: :area).to_a
       @assignments_by_contact = all.select(&:helper_contact_id).group_by(&:helper_contact_id)
-      @free_assignments = all.reject(&:helper_contact_id)
-                             .sort_by { |a| [ a.helper_position.area.position, a.helper_position.area.name, a.helper_position.position, a.id ] }
-                             .group_by { |a| a.helper_position.area.name }
+      taken = all.map(&:helper_position_id).to_set
+      entries = all.reject(&:helper_contact_id).map { |a| [ a.helper_position, a.day, "a#{a.id}" ] } +
+                HelperPosition.active.includes(:area).reject { |p| taken.include?(p.id) }.map { |p| [ p, p.default_day, "p#{p.id}" ] }
+      @choices = entries.sort_by { |position, _day, value| [ position.area.position, position.area.name, position.position, value ] }
+                        .group_by { |position, _day, _value| position.area.name }
+                        .transform_values { |list| list.map { |position, day, value| [ [ position.title, (I18n.t("admin.helper_plan.days.#{day}") if day) ].compact.join(" · "), value ] } }
     end
 
     def back_to_list(event, **flash)

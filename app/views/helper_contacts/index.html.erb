@@ -49,12 +49,8 @@
 
   <% if @manager && @event %>
     <p class="text-sm <%= ui[:muted] %>">
-      <% if @event.helper_assignments.exists? %>
-        <%= t(".plan_hint", free: @free_assignments.values.sum(&:size)) %>
-        <%= link_to t(".to_plan"), admin_event_helper_plan_path(@event), class: ui[:link] %>
-      <% else %>
-        <%= t(".no_plan") %> <%= link_to t(".to_plan"), admin_event_helper_plan_path(@event), class: ui[:link] %>
-      <% end %>
+      <%= t(".plan_hint", free: @choices.values.sum(&:size)) %>
+      <%= link_to t(".to_plan"), admin_event_helper_plan_path(@event), class: ui[:link] %>
     </p>
   <% end %>
 
@@ -65,8 +61,7 @@
           <tr>
             <th scope="col" class="px-4 py-3"><%= t(".name") %></th>
             <th scope="col" class="px-4 py-3"><%= t(".category") %></th>
-            <th scope="col" class="px-4 py-3"><%= t(".phone") %></th>
-            <th scope="col" class="px-4 py-3"><%= t(".email") %></th>
+            <th scope="col" class="px-4 py-3"><%= t(".contact") %></th>
             <th scope="col" class="px-4 py-3"><%= t(".account") %></th>
             <% if @manager %>
               <% if @event %><th scope="col" class="px-4 py-3"><%= t(".positions") %></th><% end %>
@@ -88,8 +83,10 @@
                 <% if @manager && contact.notes.present? %><span class="block text-xs <%= ui[:muted] %>"><%= contact.notes %></span><% end %>
               </td>
               <td class="px-4 py-3 <%= ui[:muted] %>"><%= contact.category %></td>
-              <td class="px-4 py-3 whitespace-nowrap"><% if contact.phone %><%= link_to contact.phone, "tel:#{contact.phone.gsub(/[^\d+]/, '')}", class: ui[:link] %><% end %></td>
-              <td class="px-4 py-3"><% if contact.email %><%= link_to contact.email, "mailto:#{contact.email}", class: "#{ui[:link]} break-all" %><% end %></td>
+              <td class="px-4 py-3">
+                <% if contact.phone %><%= link_to contact.phone, "tel:#{contact.phone.gsub(/[^\d+]/, '')}", class: "#{ui[:link]} block whitespace-nowrap" %><% end %>
+                <% if contact.email %><%= link_to contact.email, "mailto:#{contact.email}", class: "#{ui[:link]} block break-all" %><% end %>
+              </td>
               <td class="px-4 py-3">
                 <% if contact.account? %>
                   <span class="inline-flex items-center gap-1 text-emerald-600"><%= app_icon :check, "h-4 w-4" %><%= t(".has_account") %></span>
@@ -111,18 +108,16 @@
                               title: t(".unassign"), "aria-label": t(".unassign") do %>×<% end %>
                       </div>
                     <% end %>
-                    <% if @free_assignments.any? %>
+                    <% if @choices.any? %>
                       <%= form_with url: assign_helper_contact_path(contact), method: :patch, class: "contents" do |f| %>
                         <%= hidden_field_tag :event_id, @event.id, id: nil %>
                         <%= hidden_field_tag :q, @q, id: nil if @q.present? %>
                         <%= hidden_field_tag :category, @category, id: nil if @category %>
-                        <select name="assignment_id" aria-label="<%= t(".add_position_for", name: contact.name) %>" onchange="if (this.value) this.form.requestSubmit()" class="w-full max-w-64 <%= ui[:input] %> !py-1.5 text-sm">
+                        <select name="choice" aria-label="<%= t(".add_position_for", name: contact.name) %>" onchange="if (this.value) this.form.requestSubmit()" class="w-full max-w-64 <%= ui[:input] %> !py-1.5 text-sm">
                           <option value=""><%= t(".add_position") %></option>
-                          <% @free_assignments.each do |area, assignments| %>
+                          <% @choices.each do |area, options| %>
                             <optgroup label="<%= area %>">
-                              <% assignments.each do |assignment| %>
-                                <option value="<%= assignment.id %>"><%= assignment.helper_position.title %><%= " · #{t("admin.helper_plan.days.#{assignment.day}")}" if assignment.day %></option>
-                              <% end %>
+                              <% options.each do |label, value| %><option value="<%= value %>"><%= label %></option><% end %>
                             </optgroup>
                           <% end %>
                         </select>

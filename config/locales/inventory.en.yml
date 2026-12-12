@@ -50,6 +50,7 @@ en:
   helper_contacts:
     index:
       positions: Position
+      contact: Phone & email
       add_position: Choose a position …
       add_position_for: "Choose a position for %{name}"
       unassign: Remove position
