@@ -100,6 +100,7 @@ Rails.application.routes.draw do
       end
       resources :helper_assignments, only: %i[create update destroy]
       resource :atsx_sync, only: :create
+      resource :qualification_sheet, only: :show
       resources :waivers, only: %i[index show] do
         member do
           get :file

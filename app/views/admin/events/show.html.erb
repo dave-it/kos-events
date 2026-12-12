@@ -113,6 +113,11 @@
             class: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" do %>
         <%= app_icon :download, "h-4 w-4" %><span class="hidden sm:inline"><%= t("admin.lineup.export") %></span>
       <% end %>
+
+      <%= link_to admin_event_qualification_sheet_path(@event), title: t("admin.lineup.qualification_pdf_hint"), "aria-label": t("admin.lineup.qualification_pdf"),
+            class: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 hover:border-ink" do %>
+        <%= app_icon :download, "h-4 w-4" %><span class="hidden sm:inline"><%= t("admin.lineup.qualification_pdf") %></span>
+      <% end %>
     </div>
   </div>
 

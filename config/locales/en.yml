@@ -1007,6 +1007,8 @@ en:
       check_in_all: Check in all
       check_in_all_confirm: "Check in all riders (%{target}) who are not checked in yet?"
       export: Export CSV
+      qualification_pdf: Qualification PDF
+      qualification_pdf_hint: Download the qualification run times as PDF
       manage_categories: Manage categories
       empty: No riders registered yet.
       no_match: No riders match.

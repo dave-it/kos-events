@@ -1007,6 +1007,8 @@ de:
       check_in_all: Alle einchecken
       check_in_all_confirm: "Alle noch nicht eingecheckten Fahrer (%{target}) einchecken?"
       export: CSV exportieren
+      qualification_pdf: Qualifikation als PDF
+      qualification_pdf_hint: Zeiten der Qualifikationsläufe als PDF herunterladen
       manage_categories: Kategorien verwalten
       empty: Noch keine Fahrer angemeldet.
       no_match: Keine Fahrer gefunden.

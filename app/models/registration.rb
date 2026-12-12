@@ -15,10 +15,11 @@ class Registration < ApplicationRecord
 
   def valid_times = Array(qualification_times).compact.reject { |t| TIME_CODES.key?(t) || t <= 0 }.sort
 
-  # Sortierschlüssel fürs Zeitfahren: schnellste, dann zweitschnellste Zeit. nil ohne gültige Zeit.
+  # Sortierschlüssel fürs Zeitfahren nach ATSX-Regel 305: schnellste Zeit, bei Gleichstand die Summe
+  # beider Läufe (also die zweite Zeit). Wer nur eine gültige Zeit hat, steht dahinter. nil ohne gültige Zeit.
   def trial_sort_key
     times = valid_times
-    [ times[0], times[1] || times[0] ] if times.any?
+    [ times[0], times[1] || Float::INFINITY ] if times.any?
   end
 
   def checked_in? = checked_in_at.present?
