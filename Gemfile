@@ -72,6 +72,6 @@ gem "csv", "~> 3.3"
 # PDF-Export (reines Ruby, kein Browser auf dem Server nötig)
 gem "prawn", "~> 2.5"
 
-gem "commonmarker", "~> 2.10"
+gem "commonmarker", "~> 3.0"
 
 gem "web-push", "~> 3.1"
