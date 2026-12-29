@@ -30,6 +30,19 @@ class TrainingPaymentTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "ohne Zustimmung zu den Bedingungen wird nichts angelegt" do
+    post training_passes_path(kind: "single", training_id: @session.id)
+    assert_redirected_to new_training_pass_path(training_id: @session.id)
+    assert_equal 0, TrainingPass.count
+  end
+
+  test "Zahlungsunterlagen bleiben beim Löschen des Fahrers" do
+    rider = Rider.create!(firstname: "Kurz", lastname: "Da", email: "kurz@example.com", birthday: Date.new(1990, 1, 1))
+    pass = TrainingPass.build_for(rider, "single").tap(&:save!)
+    rider.destroy!
+    assert_nil pass.reload.rider_id
+  end
+
   test "Webhook mit gültiger Signatur bezahlt und bucht, Erstattung sperrt" do
     pass = TrainingPass.build_for(@rider, "single", session: @session)
     pass.stripe_session_id = "cs_1"

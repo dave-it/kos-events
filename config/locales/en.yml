@@ -449,7 +449,10 @@ en:
         single: One training session (2 hours).
         five: Five training sessions of your choice.
         season: "All official training days until %{date}."
-      buy: "Pay %{price}"
+      buy: "Book and pay %{price}"
+      accept: "I accept the booking terms. If I buy a pass without a fixed date, I expressly ask to be able to train before the 14-day withdrawal period ends; if I withdraw, I pay for attended sessions proportionately."
+      terms_link: Booking terms
+      privacy_link: Privacy policy
       terms: Payments are processed by Stripe. Cancel with credit up to 24 hours before the start; credit is not paid out in cash.
   trainings:
     index:
@@ -1162,6 +1165,7 @@ en:
       payment_pending: Your payment is still being processed. Please check again in a few minutes.
       payment_unavailable: Online payment is not available right now. Please try again later.
       pass_invalid: This pass cannot be bought. Please check your date of birth in your profile.
+      terms_missing: Please accept the booking terms first.
       too_late: You can only cancel up to 24 hours before the start.
       booked: You are signed up.
       cancelled_booking: Your sign-up was cancelled.

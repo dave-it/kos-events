@@ -12,18 +12,31 @@
     <p class="card"><%= t(".birthday_missing") %> <%= link_to t(".profile"), profile_hub_path, class: "underline" %></p>
   <% else %>
     <p class="text-sm text-white/60"><%= t(".tier.#{@passes.first.tier}") %></p>
-    <ul class="space-y-3">
-      <% @passes.each do |pass| %>
-        <li class="card flex flex-wrap items-center justify-between gap-3">
-          <div class="min-w-0 flex-1 basis-56">
-            <p class="font-semibold"><%= t("training_passes.kinds.#{pass.kind}") %></p>
-            <p class="text-sm text-white/60"><%= t(".hints.#{pass.kind}", date: (l(pass.valid_until) if pass.valid_until)) %></p>
-          </div>
-          <%= button_to t(".buy", price: number_to_currency(pass.amount_cents / 100.0, unit: "€", format: "%n %u")),
-                training_passes_path(kind: pass.kind, training_id: @session&.id), class: "btn-primary", form: { data: { turbo: false } } %>
-        </li>
-      <% end %>
-    </ul>
+    <%= form_with url: training_passes_path(training_id: @session&.id), class: "space-y-3", data: { turbo: false } do %>
+      <label class="card flex items-start gap-3 text-sm">
+        <%= check_box_tag :terms, "1", false, required: true, class: "mt-1 h-5 w-5 shrink-0" %>
+        <span>
+          <%= t(".accept") %>
+          <span class="mt-1 block text-white/60">
+            <%= link_to t(".terms_link"), content_page_path("buchungsbedingungen"), target: "_blank", class: "underline underline-offset-4" %> ·
+            <%= link_to t(".privacy_link"), content_page_path("datenschutz"), target: "_blank", class: "underline underline-offset-4" %>
+          </span>
+        </span>
+      </label>
+      <ul class="space-y-3">
+        <% @passes.each do |pass| %>
+          <li class="card flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1 basis-56">
+              <p class="font-semibold"><%= t("training_passes.kinds.#{pass.kind}") %></p>
+              <p class="text-sm text-white/60"><%= t(".hints.#{pass.kind}", date: (l(pass.valid_until) if pass.valid_until)) %></p>
+            </div>
+            <button type="submit" name="kind" value="<%= pass.kind %>" class="btn-primary">
+              <%= t(".buy", price: number_to_currency(pass.amount_cents / 100.0, unit: "€", format: "%n %u")) %>
+            </button>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
     <p class="text-xs text-white/50"><%= t(".terms") %></p>
   <% end %>
 </div>

@@ -12,9 +12,10 @@ class TrainingPass < ApplicationRecord
   # Abmelden mit Gutschrift nur bis so lange vor Beginn.
   CANCEL_DEADLINE = 24.hours
 
-  belongs_to :rider
+  belongs_to :rider, optional: true
   has_many :bookings, class_name: "TrainingBooking"
 
+  validates :rider, presence: true, on: :create
   validates :kind, inclusion: { in: CREDITS.keys }
   validates :tier, inclusion: { in: PRICES.keys }
 

@@ -449,7 +449,10 @@ de:
         single: Ein Training (2 Stunden).
         five: Fünf Trainings nach Wahl.
         season: "Alle offiziellen Trainingstage bis %{date}."
-      buy: "%{price} bezahlen"
+      buy: "%{price} zahlungspflichtig buchen"
+      accept: "Ich akzeptiere die Buchungsbedingungen. Kaufe ich eine Karte ohne festen Termin, verlange ich ausdrücklich, schon vor Ablauf der 14-tägigen Rücktrittsfrist trainieren zu können; trete ich zurück, zahle ich besuchte Trainings anteilig."
+      terms_link: Buchungsbedingungen
+      privacy_link: Datenschutzerklärung
       terms: Die Zahlung läuft über Stripe. Abmelden mit Gutschrift geht bis 24 Stunden vor Beginn; Guthaben wird nicht bar ausbezahlt.
   trainings:
     index:
@@ -1162,6 +1165,7 @@ de:
       payment_pending: Die Zahlung wird noch verarbeitet. Schau in ein paar Minuten noch einmal nach.
       payment_unavailable: Die Online-Zahlung ist gerade nicht erreichbar. Bitte versuche es später noch einmal.
       pass_invalid: Diese Karte kann nicht gekauft werden. Prüfe dein Geburtsdatum im Profil.
+      terms_missing: Bitte akzeptiere zuerst die Buchungsbedingungen.
       too_late: Abmelden geht nur bis 24 Stunden vor Beginn.
       booked: Du bist angemeldet.
       cancelled_booking: Du wurdest abgemeldet.

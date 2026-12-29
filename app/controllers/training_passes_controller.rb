@@ -17,6 +17,9 @@ class TrainingPassesController < ApplicationController
     pass = TrainingPass.build_for(current_user.rider, params[:kind].to_s, session: @session)
     return redirect_to new_training_pass_path(training_id: @session&.id), alert: t("flash.trainings.pass_invalid") unless pass.valid?
 
+    return redirect_to new_training_pass_path(training_id: @session&.id), alert: t("flash.trainings.terms_missing") unless params[:terms] == "1"
+
+    pass.terms_accepted_at = Time.current
     pass.save!
     checkout = StripeClient.new.create_checkout_session(checkout_params(pass))
     pass.update!(stripe_session_id: checkout.fetch("id"))
