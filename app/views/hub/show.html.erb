@@ -4,6 +4,8 @@
     <h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= t(".greeting", name: @rider.nickname.presence || @rider.firstname) %></h1>
   </header>
 
+  <%= render "shared/rider_switcher", rider: @rider %>
+
   <% if @next_event %>
     <% days = [ (@next_event.starts_at.to_date - Date.current).to_i, 0 ].max %>
     <section class="overflow-hidden rounded-2xl bg-signal">
@@ -25,7 +27,7 @@
               <li class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-semibold"><%= reg.category.name %> · <%= reg.start_number ? t(".number", number: reg.start_number) : t(".number_open") %></span>
                 <span class="flex gap-2 text-xs font-semibold">
-                  <%= link_to waiver_path(reg.event_id), class: "rounded-full px-2.5 py-1 #{@waiver_state == :done ? 'bg-white text-ink' : 'border border-white/60 hover:bg-white/10'}" do %><%= t(".waiver.#{@waiver_state}") %><% end %>
+                  <%= link_to waiver_path(reg.event_id, for: for_rider(@rider)), class: "rounded-full px-2.5 py-1 #{@waiver_state == :done ? 'bg-white text-ink' : 'border border-white/60 hover:bg-white/10'}" do %><%= t(".waiver.#{@waiver_state}") %><% end %>
                   <span class="rounded-full px-2.5 py-1 <%= reg.checked_in? ? 'bg-white text-ink' : 'border border-white/60' %>"><%= reg.checked_in? ? t(".checked_in") : t(".check_in_open") %></span>
                 </span>
               </li>

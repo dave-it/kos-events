@@ -8,11 +8,13 @@
     <% end %>
   </header>
 
+  <%= render "shared/rider_switcher", rider: @rider %>
+
   <% if @passes.empty? %>
-    <p class="card"><%= t(".birthday_missing") %> <%= link_to t(".profile"), profile_hub_path, class: "underline" %></p>
+    <p class="card"><%= t(".birthday_missing") %> <%= link_to t(".profile"), profile_hub_path(for: for_rider(@rider)), class: "underline" %></p>
   <% else %>
     <p class="text-sm text-white/60"><%= t(".tier.#{@passes.first.tier}") %></p>
-    <%= form_with url: training_passes_path(training_id: @session&.id), class: "space-y-3", data: { turbo: false } do %>
+    <%= form_with url: training_passes_path(training_id: @session&.id, for: for_rider(@rider)), class: "space-y-3", data: { turbo: false } do %>
       <label class="card flex items-start gap-3 text-sm">
         <%= check_box_tag :terms, "1", false, required: true, class: "mt-1 h-5 w-5 shrink-0" %>
         <span>

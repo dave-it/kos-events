@@ -27,14 +27,14 @@ class HubController < ApplicationController
   def update
     if @rider.update(profile_params)
       remember_locale(@rider.locale)
-      redirect_to profile_hub_path, notice: t("flash.hub.saved", locale: @rider.locale)
+      redirect_to profile_hub_path(for: for_rider(@rider)), notice: t("flash.hub.saved", locale: @rider.locale)
     else
       render :edit, status: :unprocessable_entity
     end
   end
 
   private
-    def set_rider = @rider = current_user.rider
+    def set_rider = @rider = acting_rider
 
     def profile_params
       params.expect(rider: %i[firstname lastname nickname nation birthday organization info public_profile locale])

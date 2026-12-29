@@ -1,0 +1,31 @@
+<% content_for :title, t(".title") %>
+<div class="mx-auto max-w-xl px-4 py-6">
+  <h1 class="font-display text-4xl uppercase leading-none"><%= t(".title") %></h1>
+  <p class="mt-2 text-sm text-white/60"><%= t(".intro") %></p>
+
+  <%= form_with model: @rider, url: children_path, scope: :rider, class: "mt-6 space-y-4" do |form| %>
+    <% if @rider.errors.any? %>
+      <div class="rounded-xl bg-red-500/15 px-4 py-3 text-red-200" role="alert"><%= @rider.errors.full_messages.to_sentence %></div>
+    <% end %>
+    <% %i[firstname lastname nation].each do |field| %>
+      <div>
+        <%= form.label field, t("riders.fields.#{field}"), class: "mb-1.5 block text-sm text-white/60" %>
+        <%= form.text_field field, class: "field", required: field != :nation %>
+      </div>
+    <% end %>
+    <div>
+      <%= form.label :birthday, t("riders.fields.birthday"), class: "mb-1.5 block text-sm text-white/60" %>
+      <%= form.date_field :birthday, required: true, class: "field [color-scheme:dark]" %>
+    </div>
+    <label class="flex items-center gap-3 text-sm"><%= form.check_box :female, class: "h-5 w-5 accent-signal" %> <%= t(".female") %></label>
+    <label class="flex items-start gap-3 rounded-xl bg-white/5 p-4 text-sm">
+      <%= check_box_tag :guardian_confirmed, "1", false, required: true, class: "mt-0.5 h-5 w-5 shrink-0 accent-signal" %>
+      <span><%= t(".confirm") %></span>
+    </label>
+    <label class="flex items-start gap-3 rounded-xl bg-white/5 p-4 text-sm">
+      <%= form.check_box :public_profile, class: "mt-0.5 h-5 w-5 shrink-0 accent-signal" %>
+      <span><%= t(".public_consent") %></span>
+    </label>
+    <%= form.submit t(".submit"), class: "btn-primary w-full" %>
+  <% end %>
+</div>

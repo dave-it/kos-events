@@ -11,10 +11,10 @@
 
   <% if session.open? %>
     <% if @rider && booked %>
-      <%= button_to t("trainings.index.unbook"), training_booking_path(session, from: "calendar"), method: :delete,
+      <%= button_to t("trainings.index.unbook"), training_booking_path(session, from: "calendar", for: for_rider(@rider)), method: :delete,
             form: { data: { turbo_confirm: t("trainings.index.unbook_confirm") } }, class: "mt-1 cursor-pointer underline underline-offset-2" %>
     <% elsif @rider && !session.full? %>
-      <%= button_to t("trainings.index.book"), training_booking_path(session, from: "calendar"), method: :post,
+      <%= button_to t("trainings.index.book"), training_booking_path(session, from: "calendar", for: for_rider(@rider)), method: :post,
             class: "mt-1 cursor-pointer rounded bg-signal px-2 py-1 font-semibold hover:bg-signal-dark" %>
     <% elsif !current_user && !session.full? %>
       <%= link_to t("training_calendar.show.sign_in"), training_calendar_sign_in_path(month: session.starts_at.strftime("%Y-%m")), class: "mt-1 inline-block underline underline-offset-2" %>

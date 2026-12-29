@@ -20,6 +20,7 @@ class ChatRoom < ApplicationRecord
 
   def self.readable_by(user)
     return all if user.chat_organizer?
+    return none if user.approval_pending?
 
     where("? = ANY(audience)", user.role)
       .where("NOT chat_rooms.restricted OR EXISTS (SELECT 1 FROM chat_memberships m WHERE m.chat_room_id = chat_rooms.id AND m.user_id = ?)", user.id)
@@ -27,6 +28,7 @@ class ChatRoom < ApplicationRecord
 
   def readable_by?(user)
     return false unless user
+    return false if user.approval_pending? && !user.chat_organizer?
 
     user.chat_organizer? || (audience.include?(user.role) && (!restricted? || memberships.exists?(user_id: user.id)))
   end

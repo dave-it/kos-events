@@ -5,6 +5,7 @@ module Admin
     require_permission :helpers, :riders, only: :index
     require_permission :helpers, only: %i[new create]
     require_permission :helpers, :riders, only: :destroy
+    require_permission :riders, only: :approve
     before_action :require_staff, only: %i[edit update trainer] # Team-Rollen und Rechte vergibt nur ein Admin
     before_action :set_user, only: %i[edit update]
 
@@ -16,13 +17,20 @@ module Admin
     def index
       @q = params[:q].to_s.strip
       @role = params[:role].presence_in(visible_roles)
-      all = User.where(role: visible_roles).includes(:push_subscriptions, :rider, :helper_contact).to_a
+      all = User.where(role: visible_roles).includes(:push_subscriptions, :rider, :children, :helper_contact).to_a
       @counts = all.map(&:role).tally
       @total = all.size
       users = @role ? all.select { |u| u.role == @role } : all
       users = users.select { |u| "#{u.full_name} #{u.email_address}".downcase.include?(@q.downcase) } if @q.present?
       @users = users.sort_by { |u| [ ROLE_ORDER.index(u.role), u.full_name.downcase ] }
       @invitations = Invitation.pending.where(role: @role || visible_roles).includes(:rider).order(created_at: :desc)
+    end
+
+    # Selbst registriertes Konto freischalten: danach Chat und Infos.
+    def approve
+      user = User.where(approval_pending: true).find(params[:id])
+      user.update!(approval_pending: false)
+      redirect_to admin_users_path, notice: t("flash.users.approved", email: user.email_address)
     end
 
     # Haken "Trainer": darf im Kalender Trainingstermine eintragen.

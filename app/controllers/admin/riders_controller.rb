@@ -40,6 +40,8 @@ module Admin
     def invite
       if !Rails.configuration.x.login_open
         redirect_to admin_rider_path(@rider), alert: t("flash.riders.login_closed")
+      elsif @rider.email.blank?
+        redirect_to admin_rider_path(@rider), alert: t("flash.riders.is_child")
       elsif @rider.registered?
         redirect_to admin_rider_path(@rider), alert: t("flash.riders.already_registered")
       else

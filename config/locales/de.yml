@@ -212,8 +212,53 @@ de:
         dnf: Nicht im Ziel (DNF)
         deq: Disqualifiziert (DEQ)
 
+  family:
+    switch: Profil wählen
+    title: Meine Kinder
+    none: Noch kein Kinderprofil angelegt.
+    add: Kind hinzufügen
+    guardian: Konto einer erziehungsberechtigten Person
+    pending: Chat und Infos werden freigeschaltet, sobald das Team dein Konto geprüft hat. Buchen kannst du schon jetzt.
+  children:
+    new:
+      title: Kind hinzufügen
+      intro: Das Profil hängt an deinem Konto. Du buchst Trainings, lädst die Verzichtserklärung hoch und pflegst die Daten.
+      female: Mädchen
+      confirm: Ich bin erziehungsberechtigt für dieses Kind und stimme der Verarbeitung seiner Daten zu.
+      public_consent: Name, Nation und Profil meines Kindes dürfen öffentlich angezeigt werden (freiwillig).
+      submit: Profil anlegen
+  signups:
+    new:
+      title: Registrieren
+      intro: Für Fahrerinnen, Fahrer und Eltern. Gib deine E-Mail-Adresse an, wir schicken dir einen Link.
+      email: E-Mail-Adresse
+      submit: Link anfordern
+      sign_in: Du hast schon ein Konto? Anmelden
+    show:
+      title: Konto anlegen
+      intro: "Für %{email}. Das Konto gehört einer volljährigen Person; Kinder fügst du danach hinzu."
+      rides: Ich fahre selbst (eigenes Fahrerprofil anlegen)
+      password: Passwort (mindestens 8 Zeichen)
+      password_confirmation: Passwort wiederholen
+      submit: Konto anlegen
+  signup_mailer:
+    confirm:
+      subject: Bestätige deine E-Mail-Adresse
+      title: Fast geschafft
+      intro: Mit diesem Link legst du dein Konto bei Ice Cross Austria an. Er gilt 24 Stunden.
+      link: Konto anlegen
+      ignore: Du hast das nicht angefordert? Dann ignoriere diese E-Mail, es wird nichts gespeichert.
+      link_fallback: "Funktioniert der Knopf nicht, kopiere diesen Link:"
+    existing:
+      subject: Du hast schon ein Konto
+      title: Du hast schon ein Konto
+      intro: Mit dieser Adresse gibt es bereits ein Konto. Falls du das Passwort nicht mehr weißt, setz es neu.
+      link: Passwort neu setzen
+      ignore: Du hast das nicht angefordert? Dann ignoriere diese E-Mail.
+      link_fallback: "Funktioniert der Knopf nicht, kopiere diesen Link:"
   sessions:
     new:
+      signup: Neu hier? Registrieren
       closed: Der Login ist derzeit nur für das Team freigeschaltet.
       title: Anmelden
       subtitle: Ein Login für alle beim Weltcup. Du landest automatisch in deinem Bereich.
@@ -607,6 +652,9 @@ de:
         visitor: Besucher
         rider: Fahrer
       index:
+        children: Kinder
+        pending: Wartet auf Freischaltung
+        approve: Freischalten
         wifi: "WLAN"
         wifi_on: "WLAN ✓"
         trainer_add: Zum Trainer machen
@@ -1102,6 +1150,15 @@ de:
       identity: Identität
       identity_value: dein Benutzername von oben (anonyme Identität leer lassen)
   flash:
+    children:
+      created: "Profil für %{name} angelegt."
+      too_many: Es sind schon zu viele Kinderprofile angelegt. Schreib uns bitte.
+    signups:
+      sent: Schau in dein Postfach. Wenn die Adresse stimmt, ist eine E-Mail unterwegs.
+      invalid_email: Bitte gib eine gültige E-Mail-Adresse an.
+      expired: Der Link ist abgelaufen oder ungültig. Fordere einen neuen an.
+      exists: Dieses Konto gibt es schon. Melde dich an.
+      welcome: Willkommen bei Ice Cross Austria!
     wifi:
       issued: WLAN-Zugang erzeugt. Er gilt in ein paar Minuten.
       revoked: WLAN-Zugang entfernt. Der Router löscht ihn in ein paar Minuten.
@@ -1135,6 +1192,7 @@ de:
       saved: Kanal gespeichert.
       deleted: Kanal gelöscht.
     users:
+      approved: "%{email} ist freigeschaltet."
       trainer_on: "%{email} darf jetzt Trainingstermine eintragen."
       trainer_off: "%{email} darf keine Trainingstermine mehr eintragen."
       invited: "Einladung an %{email} gesendet."
@@ -1181,6 +1239,7 @@ de:
         other: "Termin abgesagt. %{count} Fahrer bekommen eine E-Mail."
       participant_removed: Teilnehmer entfernt.
     riders:
+      is_child: Kinderprofile werden über das Konto der Eltern verwaltet.
       membership_saved: Mitgliedschaft gespeichert.
       created_without_invitation: Fahrer angelegt. Es wurde keine Einladung verschickt, weil der Login gesperrt ist.
       login_closed: Der Login ist gesperrt. Es werden keine Einladungen verschickt.

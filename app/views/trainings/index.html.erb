@@ -11,6 +11,8 @@
     <p class="mt-2 text-sm"><%= t(".membership") %> <span class="font-semibold"><%= membership_label(@rider) %></span></p>
   </header>
 
+  <%= render "shared/rider_switcher", rider: @rider %>
+
   <% if @online_payment %>
     <section class="card flex flex-wrap items-center justify-between gap-3">
       <div class="text-sm">
@@ -21,7 +23,7 @@
           <p class="font-semibold"><%= pass.season? ? t(".season_until", date: l(pass.valid_until)) : t(".credits", count: pass.remaining, kind: t("training_passes.kinds.#{pass.kind}")) %></p>
         <% end %>
       </div>
-      <%= link_to t(".buy_pass"), new_training_pass_path, class: "btn-ghost" %>
+      <%= link_to t(".buy_pass"), new_training_pass_path(for: for_rider(@rider)), class: "btn-ghost" %>
     </section>
   <% end %>
 
@@ -46,10 +48,10 @@
           </p>
         </div>
         <% if session.open? && booked %>
-          <%= button_to t(".unbook"), training_booking_path(session), method: :delete, class: "btn-ghost",
+          <%= button_to t(".unbook"), training_booking_path(session, for: for_rider(@rider)), method: :delete, class: "btn-ghost",
                 form: { data: { turbo_confirm: t(".unbook_confirm") } } %>
         <% elsif session.open? && !session.full? %>
-          <%= button_to t(".book"), training_booking_path(session), method: :post, class: "btn-primary" %>
+          <%= button_to t(".book"), training_booking_path(session, for: for_rider(@rider)), method: :post, class: "btn-primary" %>
         <% end %>
       </li>
     <% end %>

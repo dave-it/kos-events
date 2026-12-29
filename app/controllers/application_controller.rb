@@ -7,7 +7,7 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
-  helper_method :current_user
+  helper_method :current_user, :acting_rider, :for_rider
 
   # Nicht vorhandene Inhalte zeigen die "Umbau"-Seite statt einer nackten Fehlermeldung.
   rescue_from ActiveRecord::RecordNotFound, with: :render_under_construction
@@ -44,7 +44,7 @@ class ApplicationController < ActionController::Base
     end
 
     # Layout für Seiten, die öffentlich sind und eingeloggt in der App erscheinen.
-    def public_or_app_layout = current_user&.app_user? ? "app" : "public"
+    def public_or_app_layout = current_user&.app_user? || current_user&.family.present? ? "app" : "public"
 
     # Chat und Benachrichtigungen: Mitglieder und Helfer.
     def require_app_user
@@ -53,6 +53,20 @@ class ApplicationController < ActionController::Base
 
     def require_rider
       # Auch ein Team-Konto mit Fahrerprofil (z. B. zum Testen) kommt ins Fahrerlager.
-      head :forbidden unless current_user&.rider && (current_user.rider_role? || current_user.staff_role?)
+      return head :forbidden unless current_user && (current_user.rider_role? || current_user.staff_role?)
+      return if current_user.family.any?
+
+      current_user.rider_role? ? redirect_to(new_child_path) : head(:forbidden)
+    end
+
+    # ?for= nur mitgeben, wenn es überhaupt etwas zu wählen gibt.
+    def for_rider(rider) = (rider.id if current_user.family.size > 1)
+
+    # Für wen gerade gebucht oder geschaut wird: eigenes Profil oder eines der Kinder (?for=ID).
+    def acting_rider
+      family = current_user&.family.to_a
+      chosen = family.find { |r| r.id == (params[:for].presence || session[:rider_id]).to_i }
+      session[:rider_id] = chosen.id if chosen && params[:for].present?
+      chosen || family.first
     end
 end

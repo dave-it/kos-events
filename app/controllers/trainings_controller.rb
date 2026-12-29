@@ -4,7 +4,7 @@ class TrainingsController < ApplicationController
   before_action :require_rider
 
   def index
-    @rider = current_user.rider
+    @rider = acting_rider
     own = TrainingBooking.where(rider_id: @rider.id).pluck(:training_session_id).to_set
     sessions = TrainingSession.visible.upcoming.includes(:bookings).to_a
     # Abgesagte Termine nur zeigen, wenn man selbst angemeldet war.

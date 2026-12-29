@@ -1,6 +1,6 @@
 <h1 class="font-bold text-3xl"><%= @rider.name %></h1>
 <dl class="mt-4 grid grid-cols-2 gap-y-2 text-sm bg-white rounded-lg border border-gray-200 p-5">
-  <dt class="text-gray-500"><%= t(".email") %></dt><dd><%= @rider.email %></dd>
+  <dt class="text-gray-500"><%= t(".email") %></dt><dd><%= @rider.contact_email %><%= " · #{t("family.guardian")}" if @rider.guardian_user %></dd>
   <dt class="text-gray-500"><%= t("riders.fields.nickname") %></dt><dd><%= @rider.nickname.presence || "–" %></dd>
   <dt class="text-gray-500"><%= t("riders.fields.nation") %></dt><dd><%= @rider.nation.presence || "–" %></dd>
   <dt class="text-gray-500"><%= t("riders.fields.organization") %></dt><dd><%= @rider.organization.presence || "–" %></dd>

@@ -42,7 +42,7 @@ class WaiversController < ApplicationController
 
   private
     def set_event
-      @rider = current_user.rider
+      @rider = acting_rider
       @event = Event.published.find(params[:event_id])
       @registrations = @rider.registrations.where(event_id: @event.id).includes(:category).to_a
       raise ActiveRecord::RecordNotFound if @registrations.empty?

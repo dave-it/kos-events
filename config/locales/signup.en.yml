@@ -1,0 +1,24 @@
+en:
+  activerecord:
+    errors:
+      models:
+        rider:
+          attributes:
+            birthday:
+              not_minor: must be less than 18 years ago for child profiles
+            base:
+              guardian_unconfirmed: Please confirm that you are the parent or guardian.
+  activemodel:
+    errors:
+      models:
+        signup:
+          attributes:
+            birthday:
+              too_young: must be at least 18 years ago for account holders
+    attributes:
+      signup:
+        firstname: First name
+        lastname: Last name
+        birthday: Date of birth
+        password: Password
+        password_confirmation: Password confirmation

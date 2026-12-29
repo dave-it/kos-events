@@ -2,6 +2,7 @@ class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
   has_one :rider, dependent: :nullify
+  has_many :children, -> { order(:birthday, :id) }, class_name: "Rider", foreign_key: :guardian_user_id, dependent: :nullify
   has_many :chat_messages, dependent: :nullify
   has_many :chat_reads, dependent: :delete_all
   has_many :push_subscriptions, dependent: :destroy
@@ -82,7 +83,11 @@ class User < ApplicationRecord
   def notification_locale = rider&.locale || I18n.default_locale
 
   # Fahrer mit Profil und Organisatoren haben den vollen App-Bereich.
-  def member? = staff_role? || (rider_role? && rider.present?)
+  # Selbst registrierte Konten erst nach der Freischaltung durch das Team (schützt Chat und Infos).
+  def member? = staff_role? || (rider_role? && !approval_pending? && family.any?)
+
+  # Eigenes Fahrerprofil und die der Kinder.
+  def family = [ rider, *children ].compact
 
   # Alle, die die App mit Chat nutzen: Mitglieder und Helfer (Besucher nicht).
   def app_user? = member? || helper_role? || chat_organizer?
@@ -92,7 +97,7 @@ class User < ApplicationRecord
   def can_edit_training?(session) = can?(:trainings) || (trainer? && session.created_by_id == id)
 
   # Voller Name für die Verwaltung: aus Fahrerprofil oder Helferkontakt, sonst aus der E-Mail-Adresse.
-  def full_name = rider&.name || helper_contact&.name || display_name
+  def full_name = rider&.name || helper_contact&.name || Contact.find_by(user_id: id)&.name || display_name
 
   # Name im Chat: Fahrer nur mit abgekürztem Nachnamen (Schutz von Minderjährigen).
   def display_name

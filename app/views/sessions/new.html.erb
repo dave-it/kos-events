@@ -33,6 +33,10 @@
   <%= form.submit t(".submit"), class: "btn-primary w-full text-lg" %>
 <% end %>
 
+<% if Rails.configuration.x.login_open %>
+  <p class="mt-6 text-center"><%= link_to t(".signup"), new_signup_path, class: "btn-ghost w-full" %></p>
+<% end %>
+
 <p class="mt-6 flex gap-3 text-sm text-white/60">
   <span class="text-white/40"><%= app_icon :lock, "h-5 w-5" %></span>
   <span><%= t(".invite_only") %> <a href="mailto:info@ice-cross.at" class="underline underline-offset-4 hover:text-white">info@ice-cross.at</a></span>

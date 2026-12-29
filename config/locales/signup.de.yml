@@ -1,0 +1,24 @@
+de:
+  activerecord:
+    errors:
+      models:
+        rider:
+          attributes:
+            birthday:
+              not_minor: muss bei Kinderprofilen unter 18 Jahre zurückliegen
+            base:
+              guardian_unconfirmed: Bitte bestätige, dass du erziehungsberechtigt bist.
+  activemodel:
+    errors:
+      models:
+        signup:
+          attributes:
+            birthday:
+              too_young: muss bei Kontoinhabern mindestens 18 Jahre zurückliegen
+    attributes:
+      signup:
+        firstname: Vorname
+        lastname: Nachname
+        birthday: Geburtsdatum
+        password: Passwort
+        password_confirmation: Passwort-Wiederholung

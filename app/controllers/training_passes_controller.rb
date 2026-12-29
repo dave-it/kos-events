@@ -6,7 +6,7 @@ class TrainingPassesController < ApplicationController
   before_action :set_session, only: %i[new create]
 
   def new
-    @rider = current_user.rider
+    @rider = acting_rider
     @passes = TrainingPass::CREDITS.keys.filter_map do |kind|
       pass = TrainingPass.build_for(@rider, kind, session: @session)
       pass if pass.tier && (kind != "season" || !@session || pass.covers?(@session))
@@ -14,7 +14,7 @@ class TrainingPassesController < ApplicationController
   end
 
   def create
-    pass = TrainingPass.build_for(current_user.rider, params[:kind].to_s, session: @session)
+    pass = TrainingPass.build_for(acting_rider, params[:kind].to_s, session: @session)
     return redirect_to new_training_pass_path(training_id: @session&.id), alert: t("flash.trainings.pass_invalid") unless pass.valid?
 
     return redirect_to new_training_pass_path(training_id: @session&.id), alert: t("flash.trainings.terms_missing") unless params[:terms] == "1"
@@ -31,7 +31,7 @@ class TrainingPassesController < ApplicationController
 
   # Rückkehr von Stripe: gleich nachfragen, falls der Webhook noch nicht da war.
   def success
-    pass = TrainingPass.find_by!(rider: current_user.rider, stripe_session_id: params[:session_id].to_s)
+    pass = TrainingPass.find_by!(rider: current_user.family, stripe_session_id: params[:session_id].to_s)
     unless pass.paid_at
       checkout = StripeClient.new.checkout_session(pass.stripe_session_id)
       pass.fulfill!(checkout["payment_intent"]) if checkout["payment_status"] == "paid" && checkout["amount_total"] == pass.amount_cents

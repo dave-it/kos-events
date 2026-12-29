@@ -212,8 +212,53 @@ en:
         dnf: Did not finish (DNF)
         deq: Disqualified (DEQ)
 
+  family:
+    switch: Choose profile
+    title: My children
+    none: No child profile yet.
+    add: Add a child
+    guardian: Parent or guardian account
+    pending: Chat and info will be unlocked once the team has checked your account. You can already book.
+  children:
+    new:
+      title: Add a child
+      intro: The profile belongs to your account. You book trainings, upload the waiver and keep the details up to date.
+      female: Girl
+      confirm: I am this child's parent or legal guardian and agree to their data being processed.
+      public_consent: My child's name, nation and profile may be shown publicly (optional).
+      submit: Create profile
+  signups:
+    new:
+      title: Register
+      intro: For riders and parents. Enter your email address and we will send you a link.
+      email: Email address
+      submit: Send me the link
+      sign_in: Already have an account? Sign in
+    show:
+      title: Create account
+      intro: "For %{email}. The account belongs to an adult; you can add children afterwards."
+      rides: I ride myself (create my own rider profile)
+      password: Password (at least 8 characters)
+      password_confirmation: Repeat password
+      submit: Create account
+  signup_mailer:
+    confirm:
+      subject: Confirm your email address
+      title: Almost there
+      intro: Use this link to create your Ice Cross Austria account. It is valid for 24 hours.
+      link: Create account
+      ignore: You did not ask for this? Just ignore this email; nothing is stored.
+      link_fallback: "If the button does not work, copy this link:"
+    existing:
+      subject: You already have an account
+      title: You already have an account
+      intro: There is already an account for this address. If you forgot your password, set a new one.
+      link: Set a new password
+      ignore: You did not ask for this? Just ignore this email.
+      link_fallback: "If the button does not work, copy this link:"
   sessions:
     new:
+      signup: New here? Register
       closed: Sign-in is currently open to the team only.
       title: Sign in
       subtitle: One login for everyone at the World Cup. You land in your own area automatically.
@@ -607,6 +652,9 @@ en:
         visitor: Visitor
         rider: Rider
       index:
+        children: Children
+        pending: Waiting for approval
+        approve: Approve
         wifi: "Wi-Fi"
         wifi_on: "Wi-Fi ✓"
         trainer_add: Make trainer
@@ -1102,6 +1150,15 @@ en:
       identity: Identity
       identity_value: your username from above (leave anonymous identity empty)
   flash:
+    children:
+      created: "Profile for %{name} created."
+      too_many: There are already too many child profiles. Please write to us.
+    signups:
+      sent: Check your inbox. If the address is correct, an email is on its way.
+      invalid_email: Please enter a valid email address.
+      expired: The link has expired or is invalid. Please request a new one.
+      exists: This account already exists. Please sign in.
+      welcome: Welcome to Ice Cross Austria!
     wifi:
       issued: Wi-Fi access created. It works in a few minutes.
       revoked: Wi-Fi access removed. The router deletes it in a few minutes.
@@ -1135,6 +1192,7 @@ en:
       saved: Channel saved.
       deleted: Channel deleted.
     users:
+      approved: "%{email} has been approved."
       trainer_on: "%{email} may now enter training dates."
       trainer_off: "%{email} may no longer enter training dates."
       invited: "Invitation sent to %{email}."
@@ -1181,6 +1239,7 @@ en:
         other: "Session cancelled. %{count} riders get an email."
       participant_removed: Participant removed.
     riders:
+      is_child: Child profiles are managed through the parent's account.
       membership_saved: Membership saved.
       created_without_invitation: Rider created. No invitation was sent because sign-in is closed.
       login_closed: Sign-in is closed. No invitations are sent.

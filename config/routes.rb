@@ -3,6 +3,12 @@ Rails.application.routes.draw do
   patch "locale/:locale" => "locales#update", as: :locale
   resources :passwords, param: :token
 
+  # Offene Registrierung: Adresse angeben, Link aus der E-Mail bestätigen
+  get "registrieren" => "signups#new", as: :new_signup
+  post "registrieren" => "signups#create", as: :signup
+  get "registrieren/:token" => "signups#show", as: :confirm_signup
+  patch "registrieren/:token" => "signups#update"
+
   # Öffentlich: Events und Ergebnisse
   resources :events, only: %i[index show]
 
@@ -13,6 +19,8 @@ Rails.application.routes.draw do
   resource :hub, controller: "hub", only: %i[show edit update] do
     get :profile
   end
+
+  resources :children, path: "hub/kinder", only: %i[new create]
 
   # Verzichtserklärung (Waiver): Vorlage laden, unterschrieben hochladen
   get "waivers/:event_id" => "waivers#show", as: :waiver
@@ -92,6 +100,7 @@ Rails.application.routes.draw do
     resources :chat_rooms, except: :show
     resources :users, only: %i[index new create edit update destroy] do
       patch :trainer, on: :member
+      patch :approve, on: :member
       resource :wifi_access, path: "wlan", only: %i[show create destroy]
     end
     resources :riders, only: %i[index show new create update] do

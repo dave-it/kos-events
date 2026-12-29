@@ -1,0 +1,10 @@
+<%# Umschalten zwischen dem eigenen Profil und den Kindern. %>
+<% if current_user.family.size > 1 %>
+  <nav class="flex flex-wrap gap-2 text-sm font-semibold" aria-label="<%= t("family.switch") %>">
+    <% current_user.family.each do |member| %>
+      <%= link_to member.firstname, url_for(request.query_parameters.merge(for: member.id, only_path: true)),
+            class: "rounded-full px-3 py-1.5 #{member.id == rider.id ? "bg-white text-ink" : "border border-white/30 hover:bg-white/10"}",
+            "aria-current": (member.id == rider.id ? "true" : nil) %>
+    <% end %>
+  </nav>
+<% end %>

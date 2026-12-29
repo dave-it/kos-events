@@ -39,7 +39,7 @@
           <td class="px-4 py-3">
             <span class="font-semibold"><%= rider.name %></span>
             <% if rider.birthday && rider.minor?(on: @session.starts_at.to_date) %><span class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800">U18</span><% end %>
-            <span class="block text-xs text-slate-500"><%= rider.email %></span>
+            <span class="block text-xs text-slate-500"><%= rider.contact_email %></span>
           </td>
           <td class="px-4 py-3 <%= rider.membership_state == :active ? "text-emerald-700" : "text-slate-600" %>"><%= membership_label(rider) %></td>
           <td class="px-4 py-3 text-slate-600"><%= booking.training_pass ? t("training_passes.kinds.#{booking.training_pass.kind}") : "–" %></td>

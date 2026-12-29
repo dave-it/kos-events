@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -359,7 +359,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_130000) do
     t.boolean "female", default: false, null: false
     t.string "nation"
     t.date "birthday"
-    t.string "email", null: false
+    t.string "email"
     t.string "organization"
     t.text "info"
     t.bigint "user_id"
@@ -373,9 +373,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_130000) do
     t.string "membership", default: "none", null: false
     t.date "membership_until"
     t.bigint "contact_id"
+    t.bigint "guardian_user_id"
     t.index ["atsx_code"], name: "index_riders_on_atsx_code", unique: true, where: "(atsx_code IS NOT NULL)"
     t.index ["contact_id"], name: "index_riders_on_contact_id", unique: true
     t.index ["email"], name: "index_riders_on_email", unique: true
+    t.index ["guardian_user_id"], name: "index_riders_on_guardian_user_id"
     t.index ["legacy_id"], name: "index_riders_on_legacy_id", unique: true, where: "(legacy_id IS NOT NULL)"
     t.index ["public_profile"], name: "index_riders_on_public_profile"
     t.index ["user_id"], name: "index_riders_on_user_id", unique: true
@@ -454,6 +456,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_130000) do
     t.string "wifi_username"
     t.text "wifi_password"
     t.datetime "wifi_issued_at"
+    t.boolean "approval_pending", default: false, null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
     t.index ["role"], name: "index_users_on_role"
     t.index ["wifi_username"], name: "index_users_on_wifi_username", unique: true
@@ -506,6 +509,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_130000) do
   add_foreign_key "registrations", "riders"
   add_foreign_key "riders", "contacts", on_delete: :nullify
   add_foreign_key "riders", "users"
+  add_foreign_key "riders", "users", column: "guardian_user_id", on_delete: :nullify
   add_foreign_key "sessions", "users"
   add_foreign_key "training_bookings", "riders"
   add_foreign_key "training_bookings", "training_passes", on_delete: :nullify

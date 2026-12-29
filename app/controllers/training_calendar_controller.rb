@@ -13,7 +13,7 @@ class TrainingCalendarController < ApplicationController
     # Verborgene Termine sehen nur die, die sie ändern dürfen.
     sessions.select! { |s| s.published? || current_user&.can_edit_training?(s) }
     @sessions_by_day = sessions.group_by { |s| s.starts_at.to_date }
-    @rider = current_user&.rider if current_user && (current_user.rider_role? || current_user.staff_role?)
+    @rider = acting_rider if current_user && (current_user.rider_role? || current_user.staff_role?)
     @booked_ids = @rider ? TrainingBooking.where(rider_id: @rider.id).pluck(:training_session_id).to_set : Set.new
   end
 

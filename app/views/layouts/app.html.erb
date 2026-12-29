@@ -7,7 +7,7 @@
   </head>
 
   <%
-    rider = current_user.rider
+    rider = current_user.family.first
     helper = current_user.helper_role?
     home_path = helper ? guest_path : (rider ? hub_path : admin_landing_path)
     tabs = [
@@ -16,6 +16,7 @@
       [ :help, t("app.nav.info"), info_path, controller_name == "info" ],
       [ :trophy, t("app.nav.results"), events_path, controller_name == "events" ]
     ]
+    tabs.reject! { |tab| tab.first == :chat } unless current_user.app_user?
     tabs.reject! { |tab| tab.first == :help } unless current_user.member? # Fragen & Antworten gibt es bisher nur für Fahrer und Admins
     tabs << [ :user, t("app.nav.profile"), profile_hub_path, controller_name == "hub" && action_name != "show" ] if rider
     tabs << [ :settings, t("app.nav.admin"), admin_landing_path, false ] if rider && current_user.team?
