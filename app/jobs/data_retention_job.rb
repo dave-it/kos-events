@@ -15,7 +15,13 @@ class DataRetentionJob < ApplicationJob
     Invitation.where(accepted_at: nil, created_at: ...(now - OPEN_INVITATIONS)).in_batches.delete_all
     EmailLog.where(created_at: ...(now - EMAIL_LOGS)).in_batches.delete_all
     HelperContact.stale(now - HELPER_CONTACTS).find_each(&:destroy)
-    TrainingSession.where(ends_at: ...(now - TRAININGS)).find_each(&:destroy)
+    TrainingSession.where(ends_at: ...(now - TRAININGS)).find_each do |session|
+      # Verbrauchtes Guthaben bleibt verbraucht, auch wenn die Anmeldung gelöscht wird.
+      session.bookings.where.not(training_pass_id: nil).includes(:training_pass).each do |booking|
+        booking.training_pass.decrement!(:credits) if booking.training_pass.credits && !session.cancelled?
+      end
+      session.destroy
+    end
     WaiverUpload.joins(:event).where("COALESCE(events.ends_at, events.starts_at) < ?", now - WAIVER_UPLOADS).find_each(&:destroy)
   end
 end

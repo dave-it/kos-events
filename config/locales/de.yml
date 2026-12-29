@@ -431,8 +431,35 @@ de:
       edit: Bearbeiten
     form:
       published: Im öffentlichen Kalender sichtbar
+  training_passes:
+    kinds:
+      single: Einzeltraining
+      five: 5er-Karte
+      season: Saisonkarte
+    new:
+      title: Bezahlen
+      for_session: "Für das Training am %{date} um %{time} Uhr."
+      birthday_missing: Für den richtigen Preis brauchen wir dein Geburtsdatum.
+      profile: Zum Profil
+      tier:
+        child: "Preis für Kinder unter 16"
+        adult: "Preis für Erwachsene"
+        member: "Preis für Mitglieder"
+      hints:
+        single: Ein Training (2 Stunden).
+        five: Fünf Trainings nach Wahl.
+        season: "Alle offiziellen Trainingstage bis %{date}."
+      buy: "%{price} bezahlen"
+      terms: Die Zahlung läuft über Stripe. Abmelden mit Gutschrift geht bis 24 Stunden vor Beginn; Guthaben wird nicht bar ausbezahlt.
   trainings:
     index:
+      intro_online: Wähle ein Training und bezahle online mit Karte. Abmelden mit Gutschrift geht bis 24 Stunden vor Beginn.
+      no_pass: Du hast derzeit kein Guthaben.
+      buy_pass: Karte kaufen
+      season_until: "Saisonkarte, gültig bis %{date}"
+      credits:
+        one: "%{kind}: noch 1 Training"
+        other: "%{kind}: noch %{count} Trainings"
       eyebrow: Auf der Strecke
       title: Training
       intro: Melde dich zu einem Training an. Abmelden kannst du dich bis zum Beginn. Bezahlt wird wie bisher (Ticketshop oder vor Ort).
@@ -683,6 +710,7 @@ de:
         published: Für Fahrer sichtbar
         save: Speichern
       show:
+        payment: Bezahlt mit
         participants: angemeldet
         edit: Bearbeiten
         cancel: Termin absagen
@@ -1130,6 +1158,11 @@ de:
     hub:
       saved: Profil gespeichert.
     trainings:
+      paid: Zahlung eingegangen. Danke!
+      payment_pending: Die Zahlung wird noch verarbeitet. Schau in ein paar Minuten noch einmal nach.
+      payment_unavailable: Die Online-Zahlung ist gerade nicht erreichbar. Bitte versuche es später noch einmal.
+      pass_invalid: Diese Karte kann nicht gekauft werden. Prüfe dein Geburtsdatum im Profil.
+      too_late: Abmelden geht nur bis 24 Stunden vor Beginn.
       booked: Du bist angemeldet.
       cancelled_booking: Du wurdest abgemeldet.
       closed: Die Anmeldung für diesen Termin ist geschlossen.

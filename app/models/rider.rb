@@ -6,6 +6,7 @@ class Rider < ApplicationRecord
   has_many :registrations, dependent: :restrict_with_error
   has_many :waiver_uploads, dependent: :destroy
   has_many :training_bookings, dependent: :destroy
+  has_many :training_passes, dependent: :destroy
 
   # Mitgliedschaft bei Ice Cross Austria (pflegt das Team). Ohne Ablaufdatum gilt sie unbefristet.
   MEMBERSHIPS = %w[none regular supporting].freeze

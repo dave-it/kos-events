@@ -56,7 +56,8 @@ class TrainingSession < ApplicationRecord
   def open? = published? && !cancelled? && starts_at.future?
 
   # Sperrt den Termin, damit nicht mehr angemeldet werden als Plätze da sind.
-  def book!(rider)
+  # Mit paid: true braucht es eine Karte mit Guthaben (Fahrer buchen selbst, Online-Zahlung ist an).
+  def book!(rider, paid: false)
     with_lock do
       bookings.reload
       existing = bookings.find_by(rider_id: rider.id)
@@ -64,7 +65,14 @@ class TrainingSession < ApplicationRecord
       raise NotBookable, "closed" unless open?
       raise NotBookable, "full" if capacity && bookings.count >= capacity
 
-      bookings.create!(rider: rider)
+      pass = nil
+      if paid
+        rider.lock! # das letzte Guthaben nicht für zwei Termine gleichzeitig verwenden
+        pass = TrainingPass.usable_for(rider, self) or raise NotBookable, "unpaid"
+      else
+        pass = TrainingPass.usable_for(rider, self)
+      end
+      bookings.create!(rider: rider, training_pass: pass)
     end
   end
 

@@ -431,8 +431,35 @@ en:
       edit: Edit
     form:
       published: Visible in the public calendar
+  training_passes:
+    kinds:
+      single: Single training
+      five: 5 trainings
+      season: Season pass
+    new:
+      title: Payment
+      for_session: "For the training on %{date} at %{time}."
+      birthday_missing: We need your date of birth to show the right price.
+      profile: Go to profile
+      tier:
+        child: "Price for children under 16"
+        adult: "Price for adults"
+        member: "Price for members"
+      hints:
+        single: One training session (2 hours).
+        five: Five training sessions of your choice.
+        season: "All official training days until %{date}."
+      buy: "Pay %{price}"
+      terms: Payments are processed by Stripe. Cancel with credit up to 24 hours before the start; credit is not paid out in cash.
   trainings:
     index:
+      intro_online: Pick a training session and pay online by card. You can cancel with credit up to 24 hours before the start.
+      no_pass: You have no credit at the moment.
+      buy_pass: Buy a pass
+      season_until: "Season pass, valid until %{date}"
+      credits:
+        one: "%{kind}: 1 training left"
+        other: "%{kind}: %{count} trainings left"
       eyebrow: On the track
       title: Training
       intro: Sign up for a training session. You can cancel until it starts. Payment works as before (ticket shop or on site).
@@ -683,6 +710,7 @@ en:
         published: Visible to riders
         save: Save
       show:
+        payment: Paid with
         participants: signed up
         edit: Edit
         cancel: Cancel session
@@ -1130,6 +1158,11 @@ en:
     hub:
       saved: Profile saved.
     trainings:
+      paid: Payment received. Thank you!
+      payment_pending: Your payment is still being processed. Please check again in a few minutes.
+      payment_unavailable: Online payment is not available right now. Please try again later.
+      pass_invalid: This pass cannot be bought. Please check your date of birth in your profile.
+      too_late: You can only cancel up to 24 hours before the start.
       booked: You are signed up.
       cancelled_booking: Your sign-up was cancelled.
       closed: Sign-up for this session is closed.

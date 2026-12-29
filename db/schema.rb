@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -395,9 +395,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_100000) do
     t.bigint "rider_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "training_pass_id"
     t.index ["rider_id"], name: "index_training_bookings_on_rider_id"
+    t.index ["training_pass_id"], name: "index_training_bookings_on_training_pass_id"
     t.index ["training_session_id", "rider_id"], name: "index_training_bookings_on_training_session_id_and_rider_id", unique: true
     t.index ["training_session_id"], name: "index_training_bookings_on_training_session_id"
+  end
+
+  create_table "training_passes", force: :cascade do |t|
+    t.bigint "rider_id", null: false
+    t.string "kind", null: false
+    t.string "tier", null: false
+    t.integer "amount_cents", null: false
+    t.integer "credits"
+    t.date "valid_until"
+    t.bigint "requested_session_id"
+    t.string "stripe_session_id"
+    t.string "stripe_payment_intent"
+    t.datetime "paid_at"
+    t.datetime "refunded_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["rider_id"], name: "index_training_passes_on_rider_id"
+    t.index ["stripe_payment_intent"], name: "index_training_passes_on_stripe_payment_intent"
+    t.index ["stripe_session_id"], name: "index_training_passes_on_stripe_session_id", unique: true
   end
 
   create_table "training_sessions", force: :cascade do |t|
@@ -486,7 +507,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_100000) do
   add_foreign_key "riders", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "training_bookings", "riders"
+  add_foreign_key "training_bookings", "training_passes", on_delete: :nullify
   add_foreign_key "training_bookings", "training_sessions"
+  add_foreign_key "training_passes", "riders"
   add_foreign_key "training_sessions", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "waiver_uploads", "events"
   add_foreign_key "waiver_uploads", "riders"

@@ -12,7 +12,7 @@ module Admin
     end
 
     def show
-      @bookings = @session.bookings.includes(:rider).sort_by { |b| [ b.rider.lastname.downcase, b.rider.firstname.downcase ] }
+      @bookings = @session.bookings.includes(:rider, :training_pass).sort_by { |b| [ b.rider.lastname.downcase, b.rider.firstname.downcase ] }
     end
 
     def new

@@ -28,6 +28,12 @@ Rails.application.routes.draw do
   end
 
   # Training auf der Strecke: Termine ansehen, anmelden, abmelden (/training ist die öffentliche Infoseite)
+  # Trainingskarten kaufen (Stripe Checkout) und Meldungen von Stripe
+  resources :training_passes, path: "hub/karten", only: %i[new create] do
+    get :success, on: :collection
+  end
+  post "stripe/webhook" => "stripe_webhooks#create"
+
   resources :trainings, path: "hub/training", only: :index do
     resource :booking, controller: "training_bookings", only: %i[create destroy]
   end

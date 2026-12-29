@@ -3,16 +3,23 @@ class TrainingBookingsController < ApplicationController
   before_action :set_session
 
   def create
-    @session.book!(current_user.rider)
+    @session.book!(current_user.rider, paid: StripeClient.enabled?)
     redirect_to back_path, notice: t("flash.trainings.booked"), status: :see_other
   rescue TrainingSession::NotBookable => e
+    return redirect_to new_training_pass_path(training_id: @session.id), status: :see_other if e.message == "unpaid"
+
     redirect_to back_path, alert: t("flash.trainings.#{e.message}"), status: :see_other
   end
 
   def destroy
     return redirect_to back_path, alert: t("flash.trainings.closed"), status: :see_other unless @session.starts_at.future?
 
-    @session.bookings.where(rider_id: current_user.rider.id).destroy_all
+    booking = @session.bookings.find_by(rider_id: current_user.rider.id)
+    if booking&.training_pass && !@session.cancelled? && @session.starts_at < TrainingPass::CANCEL_DEADLINE.from_now
+      return redirect_to back_path, alert: t("flash.trainings.too_late"), status: :see_other
+    end
+
+    booking&.destroy
     redirect_to back_path, notice: t("flash.trainings.cancelled_booking"), status: :see_other
   end
 

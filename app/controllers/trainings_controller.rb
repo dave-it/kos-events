@@ -10,5 +10,7 @@ class TrainingsController < ApplicationController
     # Abgesagte Termine nur zeigen, wenn man selbst angemeldet war.
     @sessions = sessions.reject { |s| s.cancelled? && !own.include?(s.id) }
     @booked_ids = own
+    @online_payment = StripeClient.enabled?
+    @passes = TrainingPass.where(rider: @rider).paid.order(:paid_at).to_a.select { |p| p.season? ? p.valid_until >= Date.current : p.remaining.positive? }
   end
 end

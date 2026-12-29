@@ -4,12 +4,26 @@
     <p class="eyebrow"><%= t(".eyebrow") %></p>
     <h1 class="mt-1 font-display text-5xl uppercase leading-none"><%= t(".title") %></h1>
     <p class="mt-2 text-sm text-white/60">
-      <%= t(".intro") %>
+      <%= t(@online_payment ? ".intro_online" : ".intro") %>
       <%= link_to t(".prices"), content_page_path("preise"), class: "underline underline-offset-4 hover:text-white" if Page.published.exists?(slug: "preise") %>
     </p>
     <p class="mt-2 text-sm"><%= link_to t("training_calendar.show.title"), training_calendar_path, class: "font-semibold text-signal underline underline-offset-4" %></p>
     <p class="mt-2 text-sm"><%= t(".membership") %> <span class="font-semibold"><%= membership_label(@rider) %></span></p>
   </header>
+
+  <% if @online_payment %>
+    <section class="card flex flex-wrap items-center justify-between gap-3">
+      <div class="text-sm">
+        <% if @passes.empty? %>
+          <p class="text-white/60"><%= t(".no_pass") %></p>
+        <% end %>
+        <% @passes.each do |pass| %>
+          <p class="font-semibold"><%= pass.season? ? t(".season_until", date: l(pass.valid_until)) : t(".credits", count: pass.remaining, kind: t("training_passes.kinds.#{pass.kind}")) %></p>
+        <% end %>
+      </div>
+      <%= link_to t(".buy_pass"), new_training_pass_path, class: "btn-ghost" %>
+    </section>
+  <% end %>
 
   <% if @sessions.empty? %>
     <p class="card text-white/60"><%= t(".empty") %></p>

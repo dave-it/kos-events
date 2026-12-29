@@ -27,6 +27,7 @@
       <tr>
         <th scope="col" class="px-4 py-3"><%= t(".name") %></th>
         <th scope="col" class="px-4 py-3"><%= t(".membership") %></th>
+        <th scope="col" class="px-4 py-3"><%= t(".payment") %></th>
         <th scope="col" class="hidden px-4 py-3 sm:table-cell"><%= t(".booked_at") %></th>
         <th scope="col" class="px-4 py-3"><span class="sr-only"><%= t(".remove") %></span></th>
       </tr>
@@ -41,6 +42,7 @@
             <span class="block text-xs text-slate-500"><%= rider.email %></span>
           </td>
           <td class="px-4 py-3 <%= rider.membership_state == :active ? "text-emerald-700" : "text-slate-600" %>"><%= membership_label(rider) %></td>
+          <td class="px-4 py-3 text-slate-600"><%= booking.training_pass ? t("training_passes.kinds.#{booking.training_pass.kind}") : "–" %></td>
           <td class="hidden px-4 py-3 text-slate-600 sm:table-cell"><%= l booking.created_at, format: :short %></td>
           <td class="px-4 py-3 text-right">
             <%= button_to t(".remove"), admin_training_booking_path(@session, booking), method: :delete,
