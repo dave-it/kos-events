@@ -67,7 +67,7 @@ end
 
 gem "rails-i18n", "~> 8.1"
 
-gem "csv", "~> 3.3"
+gem "csv", "~> 3.4"
 
 # PDF-Export (reines Ruby, kein Browser auf dem Server nötig)
 gem "prawn", "~> 2.5"
